@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda · Tienda de crochet</title>
+<style>
+  :root { color-scheme: light; --primario: #c4655a; --fondo: #fbf6ef; --texto: #3b2f2a; --suave: #7d6d66; --borde: #eadfd3; --superficie: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); background: var(--fondo); }
+  .barra { position: sticky; top: 0; z-index: 5; background: var(--superficie); border-bottom: 1px solid var(--borde); padding: 10px 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .barra strong { margin-right: 8px; }
+  .barra a { text-decoration: none; color: var(--texto); background: var(--fondo); border: 1px solid var(--borde); padding: 6px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+  .barra a:hover { border-color: var(--primario); color: var(--primario); }
+  main { max-width: 860px; margin: 0 auto; padding: 16px 16px 80px; }
+  .doc { background: var(--superficie); border-radius: 16px; padding: clamp(16px, 4vw, 40px); margin-bottom: 32px; box-shadow: 0 8px 24px rgba(59,47,42,.06); }
+  .doc__archivo { color: var(--suave); font-size: .85rem; margin: 0 0 8px; }
+  h1 { font-size: clamp(1.6rem, 3vw + .8rem, 2.2rem); line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.35rem; margin: 32px 0 10px; }
+  h3 { font-size: 1.05rem; margin: 24px 0 6px; }
+  p { margin: 0 0 12px; }
+  ul, ol { padding-left: 24px; margin: 0 0 12px; }
+  li { margin: 4px 0; }
+  li ul { margin: 4px 0 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #f4ebe1; padding: 1px 6px; border-radius: 6px; }
+  pre { background: #f4ebe1; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: .88rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; }
+  blockquote { margin: 12px 0; padding: 10px 16px; border-left: 4px solid var(--primario); background: #fdf3ef; border-radius: 0 10px 10px 0; }
+  blockquote p { margin: 0; }
+  hr { border: 0; border-top: 1px solid var(--borde); margin: 24px 0; }
+  a { color: var(--primario); }
+  .tabla { overflow-x: auto; margin: 0 0 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { border: 1px solid var(--borde); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f4ebe1; }
+  .indice { background: var(--fondo); border-radius: 10px; padding: 12px 16px; margin: 0 0 20px; font-size: .93rem; }
+  .indice ul { margin: 6px 0 0; columns: 2; column-gap: 24px; }
+  .indice a { text-decoration: none; }
+  .indice a:hover { text-decoration: underline; }
+  input[type=checkbox] { transform: scale(1.2); margin-right: 6px; }
+  @media (max-width: 600px) { .indice ul { columns: 1; } }
+  @media print { .barra { display: none; } .doc { box-shadow: none; page-break-before: always; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<div class="barra"><strong>🧶 Ayuda de la tienda</strong><a href="#doc-manual">1 · Instalar en otro computador</a><a href="#doc-leeme">2 · Uso diario (productos, fotos, datos)</a><a href="#doc-publicar">3 · Publicar en internet</a></div>
+<main>
+<section class="doc" id="doc-manual"><p class="doc__archivo">Archivo: <code>MANUAL-COMPUTADOR-DESTINO.md</code></p><nav class="indice"><strong>En esta guía:</strong><ul><li><a href="#manual-0-que-necesitas">0. Qué necesitas</a></li><li><a href="#manual-1-recibir-y-guardar-el-archivo">1. Recibir y guardar el archivo</a></li><li><a href="#manual-2-desbloquear-el-archivo-evita-el-aviso-windows-protegio-su-pc">2. Desbloquear el archivo (evita el aviso &quot;Windows protegió su PC&quot;)</a></li><li><a href="#manual-3-descomprimir-en-el-lugar-correcto">3. Descomprimir en el lugar correcto</a></li><li><a href="#manual-4-primera-prueba-ver-la-tienda">4. Primera prueba: ver la tienda</a></li><li><a href="#manual-5-instalar-node-js-una-sola-vez-3-minutos">5. Instalar Node.js (una sola vez, 3 minutos)</a></li><li><a href="#manual-6-poner-tu-numero-de-whatsapp-y-el-nombre-de-tu-tienda">6. Poner tu número de WhatsApp (y el nombre de tu tienda)</a></li><li><a href="#manual-7-tus-piezas-y-tus-fotos">7. Tus piezas y tus fotos</a></li><li><a href="#manual-8-publicar-en-internet">8. Publicar en internet</a></li><li><a href="#manual-9-respaldos-haz-uno-antes-de-cambios-grandes">9. Respaldos (haz uno antes de cambios grandes)</a></li><li><a href="#manual-10-si-algo-sale-mal">10. Si algo sale mal</a></li><li><a href="#manual-11-si-el-computador-es-mac-o-linux">11. Si el computador es Mac o Linux</a></li><li><a href="#manual-lista-de-comprobacion-final">Lista de comprobación final</a></li></ul></nav><h1 id="manual-manual-poner-en-marcha-la-tienda-en-otro-computador">Manual: poner en marcha la tienda en otro computador</h1>
+<p>Este manual es para la persona que recibe la carpeta <code>tienda-crochet</code> (o el archivo <code>.zip</code>) y va a usarla en su propio computador. Sigue los pasos en orden; cada uno dice qué debes ver para saber que salió bien (✔).</p>
+<hr>
+<h2 id="manual-0-que-necesitas">0. Qué necesitas</h2>
+<div class="tabla"><table><thead><tr><th>Necesitas</th><th>Para qué</th><th>¿Obligatorio?</th></tr></thead><tbody><tr><td>Windows 10 u 11</td><td>Los archivos <code>.cmd</code> de doble clic</td><td>Sí (en Mac ver el final del manual)</td></tr><tr><td>Google Chrome o Microsoft Edge actualizado</td><td>Ver la tienda</td><td>Sí (cualquier versión de 2023 en adelante)</td></tr><tr><td>Internet</td><td>Publicar la tienda, ver las letras bonitas (sin internet la página igual funciona con letras normales)</td><td>Solo para publicar</td></tr><tr><td>Node.js (gratis)</td><td>Los botones <code>VALIDAR.cmd</code> y <code>PREPARAR-PUBLICACION.cmd</code></td><td>No para ver la página; sí para validar y publicar (paso 5)</td></tr><tr><td>Tu número de WhatsApp</td><td>Recibir los pedidos</td><td>Sí</td></tr></tbody></table></div>
+<hr>
+<h2 id="manual-1-recibir-y-guardar-el-archivo">1. Recibir y guardar el archivo</h2>
+<p>Vas a recibir un archivo llamado parecido a <strong><code>tienda-crochet_2026-09-14.zip</code></strong> (por WhatsApp, correo, Google Drive o USB).</p>
+<ol><li>Guárdalo en la carpeta <strong>Descargas</strong> (si llegó por WhatsApp Web o correo, haz clic en <em>Descargar</em>).</li><li>Abre el <strong>Explorador de archivos</strong> (tecla Windows + E) y entra a <strong>Descargas</strong>.</li><li>✔ Debes ver el archivo <code>.zip</code> con el ícono de carpeta con cremallera.</li></ol>
+<hr>
+<h2 id="manual-2-desbloquear-el-archivo-evita-el-aviso-windows-protegio-su-pc">2. Desbloquear el archivo (evita el aviso &quot;Windows protegió su PC&quot;)</h2>
+<p>Windows marca todo lo que llega de internet y puede impedir que los botones <code>.cmd</code> se ejecuten. Se quita así, <strong>antes de descomprimir</strong>:</p>
+<ol><li>Clic <strong>derecho</strong> sobre el archivo <code>.zip</code> → <strong>Propiedades</strong>.</li><li>Abajo del todo, en la pestaña <em>General</em>, busca la casilla <strong>&quot;Desbloquear&quot;</strong> (junto al texto <em>&quot;Este archivo proviene de otro equipo…&quot;</em>).</li><li>Marca la casilla → <strong>Aplicar</strong> → <strong>Aceptar</strong>.</li><li>✔ Al volver a abrir Propiedades, la casilla ya no aparece.</li></ol>
+<blockquote><p>Si no ves la casilla, no pasa nada: el archivo no estaba marcado. Sigue al paso 3.</p></blockquote>
+<hr>
+<h2 id="manual-3-descomprimir-en-el-lugar-correcto">3. Descomprimir en el lugar correcto</h2>
+<p><strong>Importante:</strong> no abras los archivos desde dentro del <code>.zip</code> (la página se vería sin colores y sin productos). Hay que extraerlo.</p>
+<ol><li>Clic <strong>derecho</strong> sobre el <code>.zip</code> → <strong>Extraer todo…</strong></li><li>Pulsa <strong>Examinar…</strong> y elige la carpeta <strong>Documentos</strong> (<code>C:\Users\TU-USUARIO\Documents</code>). Pulsa <strong>Seleccionar carpeta</strong>.</li><li>Deja marcada la casilla <em>&quot;Mostrar los archivos extraídos al completar&quot;</em> y pulsa <strong>Extraer</strong>.</li><li>✔ Se abre una ventana con la carpeta <strong><code>tienda-crochet</code></strong>. Dentro debes ver, entre otros:<br><code>ABRIR.cmd</code>, <code>VALIDAR.cmd</code>, <code>PREPARAR-PUBLICACION.cmd</code>, <code>RESPALDAR.cmd</code>, <code>AYUDA.html</code>, <code>index.html</code><br>y las carpetas <code>datos</code>, <code>imagenes</code>, <code>css</code>, <code>js</code>.</li></ol>
+<blockquote><p>Si al extraer se creó una carpeta dentro de otra (<code>tienda-crochet\tienda-crochet</code>), entra hasta donde estén los archivos: esa es la carpeta que usarás. Puedes arrastrarla a Documentos para dejarla ordenada.</p></blockquote>
+<hr>
+<h2 id="manual-4-primera-prueba-ver-la-tienda">4. Primera prueba: ver la tienda</h2>
+<ol><li>Dentro de <code>tienda-crochet</code>, haz <strong>doble clic en <code>ABRIR.cmd</code></strong>.</li><li>Si aparece una ventana azul que dice <strong>&quot;Windows protegió su PC&quot;</strong>: pulsa <strong>&quot;Más información&quot;</strong> y luego <strong>&quot;Ejecutar de todas formas&quot;</strong>. (Pasa solo la primera vez y solo si no hiciste el paso 2.)</li><li>✔ Se abre el navegador con la tienda <strong>&quot;Hebra&quot;</strong> y <strong>8 piezas de ejemplo</strong> (bolso, gorro, cárdigan, posavasos…).</li><li>Toca una pieza → elige un color → <strong>Agregar al pedido</strong>. ✔ Arriba a la derecha el carrito muestra un <strong>1</strong>.</li><li>Toca el carrito. ✔ Ves la pieza, el total y el botón verde <strong>&quot;Enviar pedido por WhatsApp&quot;</strong>.</li></ol>
+<blockquote><p>⚠️ <strong>No pulses todavía el botón verde</strong>: el número de WhatsApp que viene de ejemplo no es el tuyo. Lo cambias en el paso 6.</p></blockquote>
+<p>Si el navegador que se abrió es muy antiguo y la página se ve rota, instala Google Chrome desde <a href="https://www.google.com/chrome" target="_blank" rel="noopener">https://www.google.com/chrome</a> y vuelve a hacer doble clic en <code>ABRIR.cmd</code>.</p>
+<hr>
+<h2 id="manual-5-instalar-node-js-una-sola-vez-3-minutos">5. Instalar Node.js (una sola vez, 3 minutos)</h2>
+<p>Sirve para que <code>VALIDAR.cmd</code> revise tus datos y <code>PREPARAR-PUBLICACION.cmd</code> prepare la publicación.</p>
+<ol><li>Entra a <a href="https://nodejs.org" target="_blank" rel="noopener">https://nodejs.org</a>.</li><li>Pulsa el botón grande que dice <strong>LTS</strong> (recomendado). Se descarga <code>node-vXX-x64.msi</code>.</li><li>Abre el archivo descargado. En el instalador: <strong>Next</strong> → acepta la licencia → <strong>Next</strong> → <strong>Next</strong> → <strong>Next</strong> → <strong>Install</strong> (di <em>Sí</em> si Windows pide permiso) → <strong>Finish</strong>.</li><li>Comprobación: en <code>tienda-crochet</code> haz doble clic en <strong><code>VALIDAR.cmd</code></strong>.<br>✔ Aparece una ventana negra que termina con <strong><code>✔ Todo en orden: 8 producto(s) en 4 categoría(s).</code></strong> y un aviso de que el WhatsApp es el de ejemplo.<br>✖ Si dice <em>&quot;hace falta Node.js&quot;</em>, cierra la ventana, reinicia el computador y prueba de nuevo.</li></ol>
+<hr>
+<h2 id="manual-6-poner-tu-numero-de-whatsapp-y-el-nombre-de-tu-tienda">6. Poner tu número de WhatsApp (y el nombre de tu tienda)</h2>
+<p>Necesitas un editor de texto. Sirve el <strong>Bloc de notas</strong> que ya trae Windows. Mejor aún, <strong>Visual Studio Code</strong> (gratis, <a href="https://code.visualstudio.com" target="_blank" rel="noopener">https://code.visualstudio.com</a>), que te colorea el texto y marca errores.</p>
+<blockquote><p>⚠️ <strong>Nunca</strong> edites estos archivos con <strong>Word</strong> ni <strong>WordPad</strong>: cambian las comillas rectas <code>&quot;</code> por comillas curvas <code>“ ”</code> y la página deja de funcionar.</p></blockquote>
+<ol><li>Entra a la carpeta <code>datos</code>. Clic derecho en <strong><code>config.js</code></strong> → <strong>Abrir con</strong> → <strong>Bloc de notas</strong> (o <em>Visual Studio Code</em>).</li><li>Busca la línea <code>numero: &quot;573001234567&quot;,</code> y cambia el número por el tuyo: <strong>indicativo del país + tu celular, sin +, sin espacios</strong>.<br>Colombia: <code>57</code> + 10 dígitos → <code>&quot;573101234567&quot;</code>.</li><li>Unas líneas más arriba, en <code>nombre: &quot;Hebra&quot;,</code> escribe el nombre de tu tienda.</li><li>Guarda con <strong>Ctrl + S</strong>. Si el Bloc de notas pregunta la codificación, elige <strong>UTF-8</strong>.</li><li>Doble clic en <strong><code>VALIDAR.cmd</code></strong>. ✔ <code>Todo en orden</code>, ya sin el aviso del número de ejemplo.</li><li>Doble clic en <strong><code>ABRIR.cmd</code></strong> (o recarga con <strong>F5</strong>). ✔ Arriba a la izquierda sale el nombre de tu tienda.</li><li><strong>Prueba real:</strong> agrega una pieza al pedido, abre el carrito y pulsa <strong>&quot;Enviar pedido por WhatsApp&quot;</strong>.<br>✔ Se abre WhatsApp (o WhatsApp Web) con el mensaje escrito y tu número como destinatario. Envíalo: te llegará a tu propio celular. Así se verá cada pedido.</li></ol>
+<p>Los demás textos (eslogan, &quot;sobre mí&quot;, envíos, pagos, preguntas, colores, Instagram) están en el mismo <code>config.js</code>, cada uno con su explicación. La guía completa es <strong><a href="#doc-leeme"><code>LEEME.md</code></a></strong> (o <code>AYUDA.html</code>, que se lee más cómodo).</p>
+<hr>
+<h2 id="manual-7-tus-piezas-y-tus-fotos">7. Tus piezas y tus fotos</h2>
+<p>Sigue <strong><a href="#doc-leeme"><code>LEEME.md</code></a> → sección 4</strong> (también está en <code>AYUDA.html</code>). Resumen:</p>
+<ol><li>Fotos cuadradas, reducidas a 1000 px y menos de 300 KB (en <a href="https://squoosh.app" target="_blank" rel="noopener">https://squoosh.app</a>), con nombre en minúsculas sin espacios ni tildes: <code>bolso-azul-1.jpg</code>.</li><li>Cópialas a <code>imagenes/productos/</code>.</li><li>En <code>datos/productos.js</code> copia la plantilla que está arriba del archivo, pégala y rellena los campos.</li><li><strong><code>VALIDAR.cmd</code></strong> → ✔ <code>Todo en orden</code>. → <strong>F5</strong> en la página.</li><li>Cuando tengas las tuyas, borra los 8 productos de ejemplo y las fotos <code>ejemplo-*.svg</code>.</li></ol>
+<hr>
+<h2 id="manual-8-publicar-en-internet">8. Publicar en internet</h2>
+<p>Cuando la tienda tenga tu número y tus piezas, sigue <strong><a href="#doc-publicar"><code>GUIA-PUBLICAR.md</code></a></strong> (Netlify, gratis, ~10 minutos). Empieza con doble clic en <strong><code>PREPARAR-PUBLICACION.cmd</code></strong>.</p>
+<hr>
+<h2 id="manual-9-respaldos-haz-uno-antes-de-cambios-grandes">9. Respaldos (haz uno antes de cambios grandes)</h2>
+<ol><li>Doble clic en <strong><code>RESPALDAR.cmd</code></strong>.</li><li>✔ Dice <code>Respaldo creado: …\respaldos-tienda-crochet\tienda-crochet_FECHA.zip</code>.</li><li>Copia ese <code>.zip</code> a un USB o a Google Drive de vez en cuando. Si algo se daña, extraes ese zip y recuperas todo.</li></ol>
+<p>Para pasar la tienda a <strong>otro</strong> computador más adelante: <code>RESPALDAR.cmd</code> → envía el <code>.zip</code> → en el otro computador se repiten los pasos 1 a 4 de este manual.</p>
+<hr>
+<h2 id="manual-10-si-algo-sale-mal">10. Si algo sale mal</h2>
+<div class="tabla"><table><thead><tr><th>Qué pasa</th><th>Por qué</th><th>Solución</th></tr></thead><tbody><tr><td>&quot;Windows protegió su PC&quot; al abrir un <code>.cmd</code></td><td>El archivo venía marcado de internet</td><td><em>Más información</em> → <em>Ejecutar de todas formas</em>. O clic derecho en el <code>.cmd</code> → Propiedades → <strong>Desbloquear</strong></td></tr><tr><td>La página se ve sin colores ni productos</td><td>La abriste desde dentro del <code>.zip</code></td><td>Haz el paso 3 (Extraer todo) y abre desde la carpeta extraída</td></tr><tr><td>Pantalla &quot;No se pudo leer datos/config.js&quot;</td><td>Falta una coma o una comilla</td><td><code>VALIDAR.cmd</code> te dice la línea exacta</td></tr><tr><td><code>VALIDAR.cmd</code> dice &quot;hace falta Node.js&quot;</td><td>No está instalado o falta reiniciar</td><td>Paso 5; reinicia el computador tras instalar</td></tr><tr><td>Se ven símbolos raros en vez de tildes</td><td>El editor guardó en otra codificación</td><td>Al guardar en el Bloc de notas elige <strong>UTF-8</strong>; en VS Code, abajo a la derecha debe decir <em>UTF-8</em></td></tr><tr><td>Todo dejó de funcionar tras editar</td><td>Comillas curvas (Word) o llave borrada</td><td>Abre con Bloc de notas, revisa la línea que marca <code>VALIDAR.cmd</code>, o restaura desde el último respaldo</td></tr><tr><td>El botón verde no aparece</td><td>Número de WhatsApp inválido</td><td>Solo dígitos con indicativo, ej. <code>&quot;573101234567&quot;</code></td></tr><tr><td>Cambié algo y no se ve</td><td>El navegador guardó la versión vieja</td><td><strong>Ctrl + F5</strong></td></tr><tr><td>La carpeta está en OneDrive y aparecen nubes en los íconos</td><td>Archivos &quot;solo en la nube&quot;</td><td>Clic derecho en la carpeta <code>tienda-crochet</code> → <em>Conservar siempre en este dispositivo</em></td></tr></tbody></table></div>
+<hr>
+<h2 id="manual-11-si-el-computador-es-mac-o-linux">11. Si el computador es Mac o Linux</h2>
+<ul><li>La página funciona igual: doble clic en <code>index.html</code>.</li><li>Los <code>.cmd</code> no existen allí. Para validar: instala Node.js, abre <em>Terminal</em>, escribe <code>cd </code> (con espacio), arrastra la carpeta <code>tienda-crochet</code> a la ventana, pulsa Enter, y luego escribe <code>node herramientas/validar.mjs</code> y Enter.</li><li>Para preparar la publicación: <code>node herramientas/sincronizar-metadatos.mjs</code>.</li></ul>
+<hr>
+<h2 id="manual-lista-de-comprobacion-final">Lista de comprobación final</h2>
+<ul><li><input type="checkbox" disabled> Extraje el <code>.zip</code> en Documentos y abro la tienda desde la carpeta <code>tienda-crochet</code> (no desde el zip).</li><li><input type="checkbox" disabled> <code>ABRIR.cmd</code> muestra la tienda con mi nombre.</li><li><input type="checkbox" disabled> Instalé Node.js y <code>VALIDAR.cmd</code> dice <code>Todo en orden</code>.</li><li><input type="checkbox" disabled> Puse mi número de WhatsApp y me llegó un pedido de prueba a mi celular.</li><li><input type="checkbox" disabled> Hice un respaldo con <code>RESPALDAR.cmd</code>.</li><li><input type="checkbox" disabled> Siguiente: agregar mis piezas (<a href="#doc-leeme"><code>LEEME.md</code></a>) y publicar (<a href="#doc-publicar"><code>GUIA-PUBLICAR.md</code></a>).</li></ul></section>
+<section class="doc" id="doc-leeme"><p class="doc__archivo">Archivo: <code>LEEME.md</code></p><nav class="indice"><strong>En esta guía:</strong><ul><li><a href="#leeme-1-ver-la-pagina-en-tu-computador">1. Ver la página en tu computador</a></li><li><a href="#leeme-2-que-archivos-tocas-y-cuales-no">2. Qué archivos tocas y cuáles no</a></li><li><a href="#leeme-3-poner-tus-datos-nombre-whatsapp-redes-textos-colores">3. Poner tus datos (nombre, WhatsApp, redes, textos, colores)</a></li><li><a href="#leeme-4-agregar-una-pieza-al-catalogo">4. Agregar una pieza al catálogo</a></li><li><a href="#leeme-5-logo-y-foto-de-portada">5. Logo y foto de portada</a></li><li><a href="#leeme-6-como-llega-un-pedido">6. Cómo llega un pedido</a></li><li><a href="#leeme-7-compartir-el-enlace-de-una-pieza">7. Compartir el enlace de una pieza</a></li><li><a href="#leeme-8-publicar-en-internet">8. Publicar en internet</a></li><li><a href="#leeme-9-llevar-la-tienda-a-otro-computador">9. Llevar la tienda a otro computador</a></li><li><a href="#leeme-10-problemas-frecuentes">10. Problemas frecuentes</a></li></ul></nav><h1 id="leeme-tienda-de-crochet-guia-de-uso">Tienda de crochet — guía de uso</h1>
+<p>Página web para mostrar tus piezas tejidas y recibir pedidos por WhatsApp. Funciona en celulares y computadores, no necesita instalar nada para verla, y se copia a otro computador arrastrando esta carpeta completa.</p>
+<hr>
+<h2 id="leeme-1-ver-la-pagina-en-tu-computador">1. Ver la página en tu computador</h2>
+<ol><li>Abre la carpeta <code>tienda-crochet</code>.</li><li>Haz doble clic en <strong><code>ABRIR.cmd</code></strong> (o en <code>index.html</code>).</li><li>Se abre tu navegador con la tienda. ✔ Si ves el catálogo con las piezas de ejemplo, todo está bien.</li></ol>
+<p>Para ver cómo se ve en celular sin publicarla:</p>
+<ol><li>Con la página abierta en Chrome o Edge, pulsa <strong>F12</strong>.</li><li>Pulsa <strong>Ctrl + Shift + M</strong> (o el ícono de celular/tableta arriba a la izquierda del panel que apareció).</li><li>Arriba elige un modelo, por ejemplo <em>iPhone 12 Pro</em> o <em>Samsung Galaxy S20</em>.</li></ol>
+<hr>
+<h2 id="leeme-2-que-archivos-tocas-y-cuales-no">2. Qué archivos tocas y cuáles no</h2>
+<pre><code>tienda-crochet/
+├── AYUDA.html                 ← 📖 doble clic: todas las guías en una página cómoda de leer
+├── ABRIR.cmd                  ← doble clic: abre la página
+├── VALIDAR.cmd                ← doble clic: revisa que los datos estén bien escritos
+├── PREPARAR-PUBLICACION.cmd   ← doble clic antes de subir la página a internet
+├── RESPALDAR.cmd              ← doble clic: crea un .zip de respaldo con fecha
+├── LEEME.md                   ← esta guía
+├── GUIA-PUBLICAR.md           ← cómo ponerla en internet, paso a paso
+├── MANUAL-COMPUTADOR-DESTINO.md ← cómo instalarla en otro computador
+│
+├── datos/
+│   ├── config.js              ← ✏️ TÚ EDITAS: nombre, WhatsApp, redes, textos, colores
+│   └── productos.js           ← ✏️ TÚ EDITAS: el catálogo
+│
+├── imagenes/
+│   ├── productos/             ← 📷 AQUÍ VAN las fotos de las piezas
+│   ├── logo.svg               ← logo (puedes reemplazarlo por logo.png, ver abajo)
+│   ├── portada.jpg            ← 📷 foto que sale al compartir el enlace (tú la agregas)
+│   └── sin-foto.svg           ← marcador cuando una pieza no tiene foto
+│
+├── index.html, css/, js/      ← el código de la página: NO hace falta tocarlo
+├── herramientas/, pruebas/    ← utilidades técnicas: NO hace falta tocarlas
+└── manifest.webmanifest       ← se actualiza solo con PREPARAR-PUBLICACION.cmd</code></pre>
+<p><strong>Para editar <code>config.js</code> y <code>productos.js</code></strong> usa el Bloc de notas (clic derecho → <em>Abrir con</em> → <em>Bloc de notas</em>) o, mejor, <a href="https://code.visualstudio.com" target="_blank" rel="noopener">Visual Studio Code</a> que te colorea el texto y avisa si algo quedó mal.</p>
+<hr>
+<h2 id="leeme-3-poner-tus-datos-nombre-whatsapp-redes-textos-colores">3. Poner tus datos (nombre, WhatsApp, redes, textos, colores)</h2>
+<ol><li>Abre <code>datos/config.js</code>.</li><li>Cambia los textos que están entre comillas dobles. Cada línea tiene un comentario que explica qué es.</li><li>Lo más importante:<ul><li><code>negocio → nombre</code>: el nombre de la tienda.</li><li><code>whatsapp → numero</code>: <strong>tu número con indicativo, sin +, sin espacios</strong>. Colombia: <code>&quot;57&quot;</code> + tu celular, ej. <code>&quot;573001234567&quot;</code>.</li><li><code>redes → instagram</code>: la dirección completa <code>https://www.instagram.com/tu_usuario</code>, o <code>&quot;&quot;</code> si no tienes.</li><li><code>colores</code>: si quieres otros colores, cambia los códigos <code>#rrggbb</code> (elige en <a href="https://htmlcolorcodes.com" target="_blank" rel="noopener">https://htmlcolorcodes.com</a>).</li></ul></li><li>Guarda con <strong>Ctrl + S</strong>.</li><li>Haz doble clic en <strong><code>VALIDAR.cmd</code></strong>. ✔ Debe decir <code>Todo en orden</code>. Si dice <code>ERROR</code>, te indica el archivo, la línea y qué revisar.</li><li>Abre la página (<code>ABRIR.cmd</code>) o recárgala con <strong>F5</strong> para ver los cambios.</li></ol>
+<hr>
+<h2 id="leeme-4-agregar-una-pieza-al-catalogo">4. Agregar una pieza al catálogo</h2>
+<h3 id="leeme-paso-a-la-foto">Paso A — la foto</h3>
+<ol><li>Toma la foto <strong>cuadrada</strong> si puedes (en el celular, elige formato 1:1). Fondo claro y luz natural funcionan muy bien.</li><li>Redúcela para que cargue rápido: entra a <a href="https://squoosh.app" target="_blank" rel="noopener">https://squoosh.app</a>, arrastra la foto, a la derecha en <em>Resize</em> pon ancho <strong>1000</strong>, en <em>Compress</em> deja <em>MozJPEG</em> con calidad <strong>75</strong>, y toca el botón de descarga (abajo a la derecha). Debe pesar menos de 300 KB.</li><li>Renómbrala <strong>en minúsculas, sin espacios ni tildes</strong>, con guiones: <code>bolso-margarita-1.jpg</code>, <code>bolso-margarita-2.jpg</code>…</li><li>Cópiala a la carpeta <code>imagenes/productos/</code>.</li></ol>
+<blockquote><p>⚠️ En internet <code>Bolso.JPG</code> y <code>bolso.jpg</code> son archivos distintos. Escribe el nombre en <code>productos.js</code> <strong>exactamente</strong> como se llama el archivo. <code>VALIDAR.cmd</code> te avisa si no coincide.</p></blockquote>
+<h3 id="leeme-paso-b-los-datos">Paso B — los datos</h3>
+<ol><li>Abre <code>datos/productos.js</code>.</li><li>Arriba del archivo hay una <strong>plantilla para copiar</strong>. Cópiala completa, desde <code>{</code> hasta <code>},</code>.</li><li>Pégala justo antes de la línea final <code>];</code> (o entre dos productos existentes).</li><li>Rellena los campos:</li></ol>
+<pre><code>  {
+    id: &quot;bolso-margarita&quot;,          // único, minúsculas, sin tildes ni espacios
+    nombre: &quot;Bolso Margarita&quot;,
+    categoria: &quot;accesorios&quot;,        // uno de los id de categorías de config.js
+    precio: 95000,                  // número sin puntos; null si es &quot;consultar precio&quot;
+    precioAntes: null,              // o un número mayor que precio para mostrar descuento
+    descripcion: &quot;Bolso de mano tejido en punto margarita con forro interior.&quot;,
+    imagenes: [&quot;bolso-margarita-1.jpg&quot;, &quot;bolso-margarita-2.jpg&quot;],
+    opciones: [
+      { nombre: &quot;Color&quot;, valores: [&quot;Beige&quot;, &quot;Rosa palo&quot;, &quot;Verde salvia&quot;] },
+    ],
+    disponibilidad: &quot;disponible&quot;,   // &quot;disponible&quot; | &quot;a-pedido&quot; | &quot;agotado&quot;
+    tiempoElaboracion: &quot;3 a 5 días&quot;,
+    medidas: &quot;28 × 22 cm&quot;,
+    materiales: &quot;Hilo de algodón 100 %&quot;,
+    destacado: true,                // true = aparece en &quot;Los favoritos&quot;
+    etiquetas: [&quot;nuevo&quot;],           // &quot;nuevo&quot;, &quot;oferta&quot;, &quot;personalizable&quot; o []
+  },</code></pre>
+<ol start="5"><li>Guarda (<strong>Ctrl + S</strong>) y haz doble clic en <strong><code>VALIDAR.cmd</code></strong>. ✔ <code>Todo en orden: N producto(s)</code>.</li><li>Recarga la página con <strong>F5</strong>.</li></ol>
+<p><strong>Para borrar una pieza:</strong> borra su bloque completo, desde <code>{</code> hasta <code>},</code>. <strong>Para marcarla agotada:</strong> cambia <code>disponibilidad: &quot;agotado&quot;</code> (se ve en gris y no se puede agregar al pedido). <strong>Piezas sin opciones</strong> (sin colores ni tallas): deja <code>opciones: [],</code>.</p>
+<p>Cuando ya tengas tus piezas, <strong>borra los 8 productos de ejemplo</strong> y las fotos <code>ejemplo-*.svg</code> de <code>imagenes/productos/</code>.</p>
+<hr>
+<h2 id="leeme-5-logo-y-foto-de-portada">5. Logo y foto de portada</h2>
+<ul><li><strong>Logo:</strong> guarda tu logo como <code>imagenes/logo.png</code> (cuadrado, fondo transparente o del color de la marca, mínimo 200 × 200).<br>Luego abre <code>index.html</code> con el Bloc de notas, busca <code>imagenes/logo.svg</code> y cámbialo por <code>imagenes/logo.png</code>. Para el ícono de la pestaña y del celular, haz lo mismo con <code>imagenes/icono.svg</code> → <code>imagenes/icono.png</code> (512 × 512).</li><li><strong>Foto al compartir el enlace:</strong> guarda una foto bonita como <code>imagenes/portada.jpg</code> (1200 × 630 recomendado). Es la que sale en WhatsApp/Instagram cuando alguien pega tu enlace.</li><li><strong>Foto de fondo de la portada (opcional):</strong> en <code>config.js → portada → imagen</code> escribe <code>&quot;portada.jpg&quot;</code> (o cualquier foto que hayas copiado a <code>imagenes/</code>).</li><li><strong>Tu foto en &quot;Sobre mí&quot; (opcional):</strong> copia <code>sobre-mi.jpg</code> a <code>imagenes/</code> y escribe <code>&quot;sobre-mi.jpg&quot;</code> en <code>config.js → sobreMi → imagen</code>.</li></ul>
+<hr>
+<h2 id="leeme-6-como-llega-un-pedido">6. Cómo llega un pedido</h2>
+<ol><li>El cliente toca una pieza, elige color/talla y cantidad, y pulsa <strong>Agregar al pedido</strong>.</li><li>Arriba a la derecha aparece el carrito con el número de piezas.</li><li>En el carrito escribe su nombre y notas, y pulsa <strong>Enviar pedido por WhatsApp</strong>.</li><li>Se abre WhatsApp (la app en el celular, WhatsApp Web en el computador) con este mensaje ya escrito, dirigido a tu número:</li></ol>
+<pre><code>¡Hola Hebra! 🧶 Quiero hacer este pedido:
+
+1. Bolso Margarita (Color: Rosa palo) × 2 — $ 190.000
+2. Gorro Nube (Talla: Adulto, Color: Vino) × 1 — $ 48.000
+
+*Total productos:* $ 238.000
+_(El costo de envío se confirma por este medio)_
+
+*Mi nombre:* Ana Pérez
+*Notas:* Envío a Cali</code></pre>
+<ol start="5"><li>Tú respondes por WhatsApp como siempre: confirmas envío, pago y tiempos.</li></ol>
+<p>El pedido se guarda en el navegador del cliente: si cierra la página y vuelve, sigue ahí.</p>
+<hr>
+<h2 id="leeme-7-compartir-el-enlace-de-una-pieza">7. Compartir el enlace de una pieza</h2>
+<p>Cada pieza tiene su propio enlace: <code>https://tu-sitio/#p/</code> + el <code>id</code> del producto. Ejemplo: <code>https://hebra.netlify.app/#p/bolso-margarita</code>. Al abrirlo, la pieza aparece directamente. Sirve para historias de Instagram o para responder &quot;¿cuánto vale el bolso?&quot;.</p>
+<hr>
+<h2 id="leeme-8-publicar-en-internet">8. Publicar en internet</h2>
+<p>Sigue <strong><a href="#doc-publicar"><code>GUIA-PUBLICAR.md</code></a></strong>: son unos 10 minutos y es gratis.</p>
+<hr>
+<h2 id="leeme-9-llevar-la-tienda-a-otro-computador">9. Llevar la tienda a otro computador</h2>
+<ol><li>Copia la carpeta <strong><code>tienda-crochet</code> completa</strong> (USB, Drive, WhatsApp comprimida en .zip…).</li><li>En el otro computador, <code>ABRIR.cmd</code> funciona de inmediato: no hay que instalar nada.</li><li>Solo para <code>VALIDAR.cmd</code> y <code>PREPARAR-PUBLICACION.cmd</code> hace falta <strong>Node.js</strong>: descarga la versión <em>LTS</em> en <a href="https://nodejs.org" target="_blank" rel="noopener">https://nodejs.org</a>, instálala con <em>Siguiente → Siguiente → Instalar</em> y listo. Los <code>.cmd</code> te avisan si falta.</li></ol>
+<hr>
+<h2 id="leeme-10-problemas-frecuentes">10. Problemas frecuentes</h2>
+<div class="tabla"><table><thead><tr><th>Qué ves</th><th>Causa probable</th><th>Qué hacer</th></tr></thead><tbody><tr><td>Pantalla &quot;No se pudo leer datos/productos.js&quot;</td><td>Falta una coma, comilla o corchete</td><td>Doble clic en <code>VALIDAR.cmd</code>: te dice la línea</td></tr><tr><td>Una pieza muestra &quot;Foto en camino&quot;</td><td>El nombre de la foto no coincide</td><td>Revisa mayúsculas/minúsculas y la carpeta <code>imagenes/productos/</code></td></tr><tr><td>No aparece el botón verde de WhatsApp</td><td>El número en <code>config.js</code> no es válido</td><td>Solo dígitos con indicativo, ej. <code>&quot;573001234567&quot;</code></td></tr><tr><td>No aparece una categoría</td><td>No tiene productos</td><td>Las categorías vacías se ocultan solas</td></tr><tr><td>Cambié algo y no se ve</td><td>El navegador guardó la versión anterior</td><td>Recarga con <strong>Ctrl + F5</strong></td></tr><tr><td>Al compartir el enlace no sale foto</td><td>Falta <code>imagenes/portada.jpg</code> o <code>publicacion.url</code></td><td>Ver <a href="#doc-publicar"><code>GUIA-PUBLICAR.md</code></a>, paso 5</td></tr></tbody></table></div></section>
+<section class="doc" id="doc-publicar"><p class="doc__archivo">Archivo: <code>GUIA-PUBLICAR.md</code></p><nav class="indice"><strong>En esta guía:</strong><ul><li><a href="#publicar-paso-1-deja-lista-la-carpeta">Paso 1 — Deja lista la carpeta</a></li><li><a href="#publicar-paso-2-crea-tu-cuenta-en-netlify-solo-la-primera-vez">Paso 2 — Crea tu cuenta en Netlify (solo la primera vez)</a></li><li><a href="#publicar-paso-3-sube-la-carpeta">Paso 3 — Sube la carpeta</a></li><li><a href="#publicar-paso-4-ponle-un-nombre-bonito-a-la-direccion">Paso 4 — Ponle un nombre bonito a la dirección</a></li><li><a href="#publicar-paso-5-que-al-compartir-el-enlace-salga-con-foto">Paso 5 — Que al compartir el enlace salga con foto</a></li><li><a href="#publicar-paso-6-cada-vez-que-cambies-algo-productos-fotos-precios">Paso 6 — Cada vez que cambies algo (productos, fotos, precios)</a></li><li><a href="#publicar-paso-7-ponla-en-tus-redes">Paso 7 — Ponla en tus redes</a></li><li><a href="#publicar-y-si-quiero-mi-propio-dominio-mitienda-com">¿Y si quiero mi propio dominio (mitienda.com)?</a></li><li><a href="#publicar-y-si-prefiero-github-pages-u-otro-hosting">¿Y si prefiero GitHub Pages u otro hosting?</a></li></ul></nav><h1 id="publicar-publicar-la-tienda-en-internet-gratis-10-minutos">Publicar la tienda en internet (gratis, ~10 minutos)</h1>
+<p>Usaremos <strong>Netlify</strong>: es gratis para páginas como esta, no necesita tarjeta de crédito y publicar es arrastrar la carpeta. Te queda una dirección tipo <code>https://hebra-crochet.netlify.app</code> que puedes poner en tu Instagram y compartir por WhatsApp.</p>
+<blockquote><p>Los nombres de los botones pueden variar un poco si Netlify cambia su diseño, pero el orden es este.</p></blockquote>
+<hr>
+<h2 id="publicar-paso-1-deja-lista-la-carpeta">Paso 1 — Deja lista la carpeta</h2>
+<ol><li>Pon tus datos reales en <code>datos/config.js</code> (sobre todo <code>whatsapp → numero</code>) y tus piezas en <code>datos/productos.js</code>.</li><li>Borra los productos de ejemplo y las fotos <code>ejemplo-*.svg</code> de <code>imagenes/productos/</code>.</li><li>Haz doble clic en <strong><code>PREPARAR-PUBLICACION.cmd</code></strong>.<br>✔ Debe terminar con <code>Listo. Ahora sube la carpeta completa</code>. Si marca errores, corrígelos y repite.</li></ol>
+<h2 id="publicar-paso-2-crea-tu-cuenta-en-netlify-solo-la-primera-vez">Paso 2 — Crea tu cuenta en Netlify (solo la primera vez)</h2>
+<ol><li>Entra a <a href="https://app.netlify.com/signup" target="_blank" rel="noopener">https://app.netlify.com/signup</a>.</li><li>Elige <strong>Sign up with Email</strong> (o con Google si prefieres). Usa el correo de la tienda.</li><li>Confirma el correo que te llega y entra a <a href="https://app.netlify.com" target="_blank" rel="noopener">https://app.netlify.com</a>.</li><li>Si te pregunta datos del equipo o proyecto, puedes poner el nombre de la tienda y &quot;Personal / Hobby&quot;.</li></ol>
+<h2 id="publicar-paso-3-sube-la-carpeta">Paso 3 — Sube la carpeta</h2>
+<ol><li>Entra a <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">https://app.netlify.com/drop</a>.</li><li>Abre el Explorador de Windows en <code>Documentos\IA JL</code> (o donde tengas la carpeta).</li><li><strong>Arrastra la carpeta <code>tienda-crochet</code> completa</strong> y suéltala sobre el recuadro que dice<br><em>&quot;Drag and drop your project output folder here&quot;</em>.</li><li>Espera unos segundos. ✔ Aparece un mensaje de éxito y una dirección rara del tipo<br><code>https://nombre-aleatorio-123abc.netlify.app</code>. Ábrela: es tu tienda, ya en internet.</li></ol>
+<h2 id="publicar-paso-4-ponle-un-nombre-bonito-a-la-direccion">Paso 4 — Ponle un nombre bonito a la dirección</h2>
+<ol><li>En la página de tu sitio en Netlify, en el menú de la izquierda entra a <strong>Site configuration</strong><br>(o <em>Site settings</em>).</li><li>En <strong>Site details</strong> (<em>General</em>), pulsa <strong>Change site name</strong>.</li><li>Escribe el nombre que quieras, en minúsculas y sin espacios, por ejemplo <code>hebra-crochet</code>.</li><li>Pulsa <strong>Save</strong>. ✔ Tu dirección ahora es <code>https://hebra-crochet.netlify.app</code>.<br>(Si dice que el nombre ya existe, prueba otro: <code>hebra-tejidos</code>, <code>hebra-co</code>…)</li></ol>
+<h2 id="publicar-paso-5-que-al-compartir-el-enlace-salga-con-foto">Paso 5 — Que al compartir el enlace salga con foto</h2>
+<ol><li>Guarda una foto bonita de tus piezas como <code>imagenes/portada.jpg</code> (horizontal, 1200 × 630 recomendado; en <a href="https://squoosh.app" target="_blank" rel="noopener">https://squoosh.app</a> puedes redimensionar).</li><li>Abre <code>datos/config.js</code>, busca <code>publicacion</code> y escribe tu dirección:<br><code>url: &quot;https://hebra-crochet.netlify.app&quot;,</code></li><li>Haz doble clic en <strong><code>PREPARAR-PUBLICACION.cmd</code></strong>. ✔ Dice <code>Actualizado: index.html…</code>.</li><li>Vuelve a subir la carpeta (Paso 6).</li><li>Compruébalo: envíate el enlace por WhatsApp a ti misma. Debe verse el nombre, la descripción y la foto.<br>(WhatsApp guarda la vista previa un tiempo; si no cambia de inmediato, prueba en un chat distinto.)</li></ol>
+<h2 id="publicar-paso-6-cada-vez-que-cambies-algo-productos-fotos-precios">Paso 6 — Cada vez que cambies algo (productos, fotos, precios)</h2>
+<ol><li>Edita los archivos en tu computador y verifica con <strong><code>VALIDAR.cmd</code></strong>.</li><li>Entra a <a href="https://app.netlify.com" target="_blank" rel="noopener">https://app.netlify.com</a>, abre tu sitio y pulsa la pestaña <strong>Deploys</strong> (arriba).</li><li>Baja hasta el recuadro que dice <em>&quot;Need to update your site? Drag and drop your site output folder here&quot;</em>.</li><li>Arrastra otra vez la carpeta <code>tienda-crochet</code> completa.</li><li>Espera hasta que el primer renglón de la lista diga <strong>Published</strong> (verde). ✔ Los cambios ya están en internet.<br>Si en el celular sigues viendo lo anterior, recarga la página o ciérrala y ábrela de nuevo.</li></ol>
+<h2 id="publicar-paso-7-ponla-en-tus-redes">Paso 7 — Ponla en tus redes</h2>
+<ul><li><strong>Instagram:</strong> <em>Editar perfil</em> → <em>Enlaces</em> → <em>Agregar enlace externo</em> → pega tu dirección.</li><li><strong>WhatsApp Business:</strong> <em>Ajustes</em> → <em>Herramientas para la empresa</em> → <em>Perfil de empresa</em> → <em>Sitio web</em>.</li><li><strong>Historias:</strong> comparte el enlace de una pieza concreta: <code>https://hebra-crochet.netlify.app/#p/bolso-margarita</code><br>(el final es el <code>id</code> del producto en <code>productos.js</code>).</li></ul>
+<hr>
+<h2 id="publicar-y-si-quiero-mi-propio-dominio-mitienda-com">¿Y si quiero mi propio dominio (mitienda.com)?</h2>
+<p>Se puede: compras el dominio (unos 40–60 mil pesos al año en sitios como Namecheap, GoDaddy o Hostinger; para <code>.com.co</code>, en cualquier registrador colombiano) y en Netlify entras a <strong>Domain management → Add a domain</strong> y sigues las instrucciones para apuntarlo. Netlify pone el candado (HTTPS) solo. Cuando llegues a este punto, pídeme la guía paso a paso con el registrador que elijas.</p>
+<h2 id="publicar-y-si-prefiero-github-pages-u-otro-hosting">¿Y si prefiero GitHub Pages u otro hosting?</h2>
+<p>La carpeta es una página estática normal: sirve en GitHub Pages, Vercel, Cloudflare Pages o cualquier hosting con FTP (sube el contenido de la carpeta a <code>public_html</code>). Si eliges uno de estos, dime cuál y te doy los pasos exactos.</p></section>
+</main>
+</body>
+</html>

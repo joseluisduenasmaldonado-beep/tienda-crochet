@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- El título, la descripción y los colores se completan solos desde datos/config.js -->
+  <title>Hebra · Tejido a mano, hecho con calma</title>
+  <meta name="description" content="Prendas, accesorios y decoración para el hogar tejidos a mano en crochet. Piezas únicas hechas a pedido con hilos de calidad.">
+  <meta name="theme-color" content="#c4655a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hebra · Tejido a mano, hecho con calma">
+  <meta property="og:description" content="Prendas, accesorios y decoración para el hogar tejidos a mano en crochet. Piezas únicas hechas a pedido con hilos de calidad.">
+  <meta property="og:image" content="imagenes/portada.jpg">
+  <link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/secciones.css">
+  <!-- Datos que edita la dueña de la tienda -->
+  <script src="datos/config.js"></script>
+  <script src="datos/productos.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="#inicio" class="marca" aria-label="Ir al inicio">
+        <img src="imagenes/logo.svg" alt="" class="marca__logo" width="40" height="40">
+        <span class="marca__nombre" data-negocio-nombre>Tienda</span>
+      </a>
+      <nav class="navegacion" aria-label="Secciones de la página">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <button type="button" class="boton-carrito" id="boton-carrito" aria-label="Ver mi pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h14l-1.5 9h-11z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>
+        </svg>
+        <span class="boton-carrito__contador" id="carrito-contador" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- PORTADA -->
+    <section class="portada" aria-labelledby="portada-titulo">
+      <div class="portada__fondo" id="portada-fondo" hidden aria-hidden="true">
+        <img id="portada-imagen" alt="">
+      </div>
+      <div class="contenedor">
+        <div class="portada__contenido">
+        <p class="portada__etiqueta">🧶 Hecho a mano, pieza por pieza</p>
+        <h1 id="portada-titulo" data-portada-titulo>Piezas únicas tejidas a mano</h1>
+        <p class="portada__subtitulo" data-portada-subtitulo></p>
+        <div class="portada__acciones">
+          <a href="#catalogo" class="boton boton--primario" data-portada-boton>Ver catálogo</a>
+          <a href="#" class="boton boton--secundario" id="enlace-whatsapp-portada" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-whatsapp"/></svg>
+            Escríbeme
+          </a>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITOS (solo aparece si hay productos con destacado: true) -->
+    <section class="seccion favoritos" id="favoritos" hidden aria-labelledby="favoritos-titulo">
+      <div class="contenedor">
+        <h2 id="favoritos-titulo" class="titulo-seccion">Los favoritos</h2>
+        <p class="subtitulo-seccion">Las piezas que más piden.</p>
+        <div class="favoritos__lista" id="favoritos-lista"></div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="seccion catalogo" id="catalogo" aria-labelledby="catalogo-titulo">
+      <div class="contenedor">
+        <h2 id="catalogo-titulo" class="titulo-seccion">Catálogo</h2>
+        <p class="subtitulo-seccion">Toca cualquier pieza para ver fotos, colores y tallas.</p>
+        <div class="catalogo__controles">
+          <label class="buscador">
+            <span class="visualmente-oculto">Buscar producto</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="buscador" placeholder="Buscar: bolso, gorro, manta…" autocomplete="off">
+          </label>
+          <div class="chips" id="chips-categorias" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+        <p class="catalogo__resumen" id="catalogo-resumen" aria-live="polite"></p>
+        <div class="rejilla" id="rejilla-productos"></div>
+        <p class="vacio" id="catalogo-vacio" hidden>No encontré piezas con ese filtro. Prueba con otra palabra u otra categoría.</p>
+      </div>
+    </section>
+
+    <!-- CÓMO PEDIR -->
+    <section class="seccion como-pedir" id="como-pedir" aria-labelledby="como-pedir-titulo">
+      <div class="contenedor">
+        <h2 id="como-pedir-titulo" class="titulo-seccion">Cómo pedir</h2>
+        <p class="subtitulo-seccion">Tres pasos y tu pedido llega directo a mi WhatsApp.</p>
+        <ol class="pasos" id="pasos-pedido"></ol>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="seccion sobre-mi" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <div class="contenedor sobre-mi__cuerpo">
+        <figure class="sobre-mi__figura" id="sobre-mi-figura" hidden>
+          <img id="sobre-mi-imagen" alt="" loading="lazy">
+        </figure>
+        <div class="sobre-mi__texto">
+          <h2 id="sobre-mi-titulo" class="titulo-seccion"></h2>
+          <div id="sobre-mi-parrafos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENVÍOS Y PAGOS -->
+    <section class="seccion envios-pagos" id="envios" aria-labelledby="envios-titulo">
+      <div class="contenedor">
+        <h2 id="envios-titulo" class="titulo-seccion">Envíos y pagos</h2>
+        <div class="tarjetas-info">
+          <article class="tarjeta-info">
+            <h3>📦 Envíos</h3>
+            <div id="envios-texto"></div>
+          </article>
+          <article class="tarjeta-info">
+            <h3>💳 Medios de pago</h3>
+            <ul id="pagos-lista"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="seccion preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="contenedor">
+        <h2 id="preguntas-titulo" class="titulo-seccion">Preguntas frecuentes</h2>
+        <div class="preguntas__lista" id="preguntas-lista"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__cuerpo">
+      <div>
+        <p class="pie__marca" data-negocio-nombre>Tienda</p>
+        <p class="pie__eslogan" data-negocio-eslogan></p>
+        <p class="pie__eslogan" data-negocio-ciudad></p>
+      </div>
+      <div class="pie__redes" id="pie-redes">
+        <a id="pie-whatsapp" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-whatsapp"/></svg> WhatsApp
+        </a>
+        <a id="pie-instagram" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> Instagram
+        </a>
+        <a id="pie-facebook" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+        </a>
+        <a id="pie-tiktok" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-1.99 6.15-1.59.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg> TikTok
+        </a>
+      </div>
+      <p class="pie__copia">© <span id="pie-anio"></span> <span data-negocio-nombre>Tienda</span> · Tejido a mano con 🧶</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="whatsapp-flotante" id="whatsapp-flotante" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" hidden>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-whatsapp"/></svg>
+  </a>
+
+  <!-- DIÁLOGO: detalle de producto -->
+  <dialog class="dialogo dialogo--producto" id="dialogo-producto" aria-labelledby="producto-nombre">
+    <div class="dialogo__contenido">
+      <button type="button" class="dialogo__cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      <div class="producto">
+        <div class="producto__galeria">
+          <img class="producto__imagen" id="producto-imagen" alt="" decoding="async">
+          <div class="producto__miniaturas" id="producto-miniaturas"></div>
+        </div>
+        <div class="producto__info">
+          <div><span class="etiqueta" id="producto-disponibilidad"></span></div>
+          <h2 id="producto-nombre"></h2>
+          <p class="producto__precio"><span id="producto-precio"></span> <s id="producto-precio-antes" hidden></s></p>
+          <p class="producto__descripcion" id="producto-descripcion"></p>
+          <dl class="producto__detalles" id="producto-detalles"></dl>
+          <form id="producto-formulario" class="producto__acciones" novalidate>
+            <div id="producto-opciones" class="producto__opciones"></div>
+            <div class="producto__compra">
+              <div class="cantidad" role="group" aria-label="Cantidad">
+                <button type="button" data-cantidad="-1" aria-label="Quitar uno">−</button>
+                <input type="number" id="producto-cantidad" value="1" min="1" max="99" inputmode="numeric" aria-label="Cantidad">
+                <button type="button" data-cantidad="1" aria-label="Agregar uno">+</button>
+              </div>
+              <button type="submit" class="boton boton--primario" id="producto-agregar">Agregar al pedido</button>
+            </div>
+            <a class="boton boton--secundario boton--bloque" id="producto-consultar" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-whatsapp"/></svg>
+              Preguntar por esta pieza
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIÁLOGO: carrito / pedido -->
+  <dialog class="dialogo dialogo--carrito" id="dialogo-carrito" aria-labelledby="carrito-titulo">
+    <div class="dialogo__contenido carrito">
+      <header class="carrito__cabecera">
+        <h2 id="carrito-titulo">Tu pedido</h2>
+        <button type="button" class="dialogo__cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </header>
+      <div class="carrito__cuerpo">
+        <div class="carrito__alerta" id="carrito-alerta" hidden>
+          La tienda todavía no configuró su número de WhatsApp. Si eres la dueña, edita <code>datos/config.js</code>.
+        </div>
+        <div class="carrito__vacio" id="carrito-vacio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h14l-1.5 9h-11z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+          <p>Aún no has agregado piezas.</p>
+          <button type="button" class="boton boton--primario" data-cerrar>Ver el catálogo</button>
+        </div>
+        <ul class="carrito__lista" id="carrito-lista"></ul>
+        <form class="carrito__formulario" id="carrito-formulario" hidden>
+          <label class="campo">Tu nombre
+            <input type="text" name="nombre" autocomplete="name" placeholder="Para saber a quién le tejo 🙂" maxlength="80">
+          </label>
+          <label class="campo">Notas para tu pedido
+            <textarea name="notas" placeholder="Colores, medidas, personalización, ciudad de envío…" maxlength="600"></textarea>
+          </label>
+          <p class="carrito__total">Total <strong id="carrito-total"></strong></p>
+          <p class="carrito__nota">El costo de envío se confirma por WhatsApp según tu ciudad.</p>
+          <a class="boton boton--whatsapp boton--bloque" id="carrito-enviar" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-whatsapp"/></svg>
+            Enviar pedido por WhatsApp
+          </a>
+          <div class="carrito__enviado" id="carrito-enviado" hidden>
+            <p>Se abrió WhatsApp con tu pedido. Si ya lo enviaste, puedes limpiar la lista.</p>
+            <button type="button" class="boton boton--secundario" id="carrito-ya-envie">Ya lo envié, limpiar pedido</button>
+          </div>
+          <button type="button" class="boton boton--texto" id="carrito-vaciar">Vaciar pedido</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Aviso emergente (toast) -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+  <!-- Plantillas que usa el código para pintar tarjetas e ítems -->
+  <template id="plantilla-tarjeta">
+    <article class="tarjeta">
+      <a class="tarjeta__enlace" href="#" data-enlace>
+        <div class="tarjeta__imagen">
+          <img data-imagen alt="" loading="lazy" decoding="async" width="600" height="600">
+          <div class="tarjeta__etiquetas" data-etiquetas></div>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <h3 class="tarjeta__nombre" data-nombre></h3>
+          <p class="tarjeta__precio"><span data-precio></span> <s data-precio-antes hidden></s></p>
+        </div>
+      </a>
+    </article>
+  </template>
+
+  <template id="plantilla-item-carrito">
+    <li class="item-carrito">
+      <img class="item-carrito__imagen" data-imagen alt="" width="72" height="72" loading="lazy">
+      <div class="item-carrito__info">
+        <p class="item-carrito__nombre" data-nombre></p>
+        <p class="item-carrito__opciones" data-opciones></p>
+        <p class="item-carrito__precio" data-precio></p>
+      </div>
+      <div class="item-carrito__acciones">
+        <div class="cantidad cantidad--chica" role="group" aria-label="Cantidad">
+          <button type="button" data-cantidad="-1" aria-label="Quitar uno">−</button>
+          <span data-cantidad-valor>1</span>
+          <button type="button" data-cantidad="1" aria-label="Agregar uno">+</button>
+        </div>
+        <button type="button" class="item-carrito__quitar" data-quitar>Quitar</button>
+      </div>
+    </li>
+  </template>
+
+  <!-- Ícono de WhatsApp reutilizable -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icono-whatsapp" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Código de la página (no hace falta editarlo). El orden importa. -->
+  <script src="js/nucleo/util.js"></script>
+  <script src="js/nucleo/formato.js"></script>
+  <script src="js/nucleo/catalogo.js"></script>
+  <script src="js/nucleo/carrito.js"></script>
+  <script src="js/nucleo/pedido.js"></script>
+  <script src="js/infra/almacen.js"></script>
+  <script src="js/infra/estado.js"></script>
+  <script src="js/infra/rutas.js"></script>
+  <script src="js/ui/dialogos.js"></script>
+  <script src="js/ui/aviso.js"></script>
+  <script src="js/ui/secciones.js"></script>
+  <script src="js/ui/catalogo-ui.js"></script>
+  <script src="js/ui/producto-ui.js"></script>
+  <script src="js/ui/carrito-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

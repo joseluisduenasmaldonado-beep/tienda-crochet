@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f1e9df"/>
+  <g transform="translate(144 110) scale(1)">
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#cdbfb0" stroke-width="22"/>
+  <path d="M130 210 Q256 150 382 210 M118 262 Q256 200 394 262 M130 316 Q256 256 382 316 M165 366 Q256 316 347 366" fill="none" stroke="#cdbfb0" stroke-width="16" stroke-linecap="round"/>
+  <path d="M370 350 q40 70 120 60" fill="none" stroke="#cdbfb0" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="700" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#9a8b80">Foto en camino</text>
+</svg>

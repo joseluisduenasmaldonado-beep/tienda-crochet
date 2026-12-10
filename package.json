@@ -1,0 +1,17 @@
+{
+  "name": "tienda-crochet",
+  "version": "1.0.0",
+  "description": "Catálogo web estático de piezas de crochet con pedidos por WhatsApp.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test pruebas/pruebas.mjs",
+    "validar": "node herramientas/validar.mjs",
+    "metadatos": "node herramientas/sincronizar-metadatos.mjs",
+    "ayuda": "node herramientas/generar-ayuda.mjs",
+    "check": "npm test && npm run validar"
+  }
+}

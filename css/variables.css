@@ -1,0 +1,45 @@
+/* ============================================================
+   TOKENS DE DISEÑO
+   Los cinco colores principales (primario, secundario, acento,
+   fondo, texto) se sobreescriben automáticamente desde
+   datos/config.js → colores. Lo demás se deriva de ellos.
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* Paleta base (se reemplaza desde config.js) */
+  --color-primario: #c4655a;   /* terracota */
+  --color-secundario: #7d9b84; /* salvia */
+  --color-acento: #e8c07a;     /* mostaza suave */
+  --color-fondo: #fbf6ef;      /* crema */
+  --color-texto: #3b2f2a;      /* café oscuro */
+
+  /* Derivados */
+  --color-superficie: #ffffff;
+  --color-superficie-suave: color-mix(in srgb, var(--color-fondo), var(--color-texto) 5%);
+  --color-texto-suave: color-mix(in srgb, var(--color-texto), var(--color-fondo) 42%);
+  --color-borde: color-mix(in srgb, var(--color-fondo), var(--color-texto) 12%);
+  --color-primario-oscuro: color-mix(in srgb, var(--color-primario), #000 18%);
+  --color-primario-suave: color-mix(in srgb, var(--color-primario), #fff 85%);
+  --color-secundario-suave: color-mix(in srgb, var(--color-secundario), #fff 82%);
+  --color-exito: #3f8f5f;
+  --color-error: #b3392f;
+  --color-whatsapp: #25d366;
+
+  /* Forma */
+  --radio: 18px;
+  --radio-chico: 10px;
+  --radio-pastilla: 999px;
+  --sombra: 0 8px 24px rgba(59, 47, 42, 0.08);
+  --sombra-fuerte: 0 16px 48px rgba(59, 47, 42, 0.18);
+
+  /* Tipografía */
+  --fuente-titulos: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fuente-texto: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Medidas */
+  --ancho-max: 1120px;
+  --espacio: clamp(16px, 4vw, 32px);
+  --alto-cabecera: 64px;
+  --transicion: 180ms ease;
+}

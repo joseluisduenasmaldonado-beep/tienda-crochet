@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#e6e0ec"/>
+  <g transform="translate(144 90)">
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#7a6b95" stroke-width="22"/>
+  <path d="M130 210 Q256 150 382 210 M118 262 Q256 200 394 262 M130 316 Q256 256 382 316 M165 366 Q256 316 347 366" fill="none" stroke="#7a6b95" stroke-width="16" stroke-linecap="round"/>
+  <path d="M370 350 q40 70 120 60" fill="none" stroke="#7a6b95" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#7a6b95">Manta Abrazo</text>
+  <text x="400" y="690" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#7a6b95" opacity=".8">Foto de ejemplo · reemplázala</text>
+</svg>
