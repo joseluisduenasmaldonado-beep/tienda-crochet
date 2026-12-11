@@ -10,10 +10,9 @@
     const capa = Tienda.util.crear('div', null, 'error-fatal');
     const caja = Tienda.util.crear('div', null, 'error-fatal__caja');
     caja.appendChild(Tienda.util.crear('h2', titulo));
-    const parrafo = Tienda.util.crear('p');
-    parrafo.innerHTML =
-      'Revisa el archivo indicado con el Bloc de notas o VS Code, o abre <code>VALIDAR.cmd</code> ' +
-      'en la carpeta de la tienda para ver el error exacto con su número de línea.';
+    const parrafo = Tienda.util.crear('p', 'Revisa el archivo indicado con el Bloc de notas o VS Code, o abre ');
+    parrafo.appendChild(Tienda.util.crear('code', 'VALIDAR.cmd'));
+    parrafo.appendChild(document.createTextNode(' en la carpeta de la tienda para ver el error exacto con su número de línea.'));
     caja.appendChild(parrafo);
     if (detalle) caja.appendChild(Tienda.util.crear('pre', detalle));
     capa.appendChild(caja);
