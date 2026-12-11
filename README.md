@@ -46,8 +46,8 @@ Para ver la página basta abrir `index.html`. Los scripts `.cmd` son atajos de d
 
 ## Publicación
 
-Ver [GUIA-PUBLICAR.md](GUIA-PUBLICAR.md) (Netlify, arrastrando la carpeta). Al ser estático también
-funciona en GitHub Pages sin configuración adicional.
+Ver [GUIA-PUBLICAR.md](GUIA-PUBLICAR.md): Netlify (arrastrando la carpeta) o GitHub Pages desde `main`.
+Vista previa con datos de ejemplo: <https://joseluisduenasmaldonado-beep.github.io/tienda-crochet/>.
 
 ## Licencia
 

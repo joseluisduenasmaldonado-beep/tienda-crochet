@@ -25,13 +25,17 @@ npm run ayuda       # regenera AYUDA.html a partir de los .md (después de edita
 
 ## Estado actual (diciembre 2026)
 
-Hecho: README técnico, licencia MIT, `package.json` con comandos y CI en GitHub Actions.
+Hecho: README técnico, licencia MIT, `package.json` con comandos y CI en GitHub Actions (v7).
+
+- Publicado en GitHub (repo público `tienda-crochet`, rama `main`, correo noreply configurado solo en el repo).
+- GitHub Pages activo desde `main` / raíz (`.nojekyll` evita que Jekyll procese la carpeta):
+  `https://joseluisduenasmaldonado-beep.github.io/tienda-crochet/`. Todas las rutas del HTML y del
+  manifest son relativas, por eso funciona bajo `/tienda-crochet/`: mantenerlas así.
+- `GUIA-PUBLICAR.md` explica Netlify y GitHub Pages. No hay `innerHTML` en `js/`.
+- No se añadió CSP por `<meta>`: en `file://` el origen es opaco y `'self'` podría bloquear los scripts propios.
 
 ### Pendiente
 
-1. **Subir a GitHub:** hay archivos en stage pero todavía ningún commit.
-   - Requiere `gh auth login` (lo hace el usuario). GitHub CLI está en `C:\Program Files\GitHub CLI\gh.exe`.
-   - Configurar en este repo el correo noreply de GitHub, no el global.
-   - `gh repo create tienda-crochet --public --source=. --push`
-2. Opcional: publicar con GitHub Pages como alternativa a Netlify y actualizar `GUIA-PUBLICAR.md`.
-3. Antes de publicar en serio: reemplazar los productos de ejemplo y el WhatsApp de prueba (`573001234567`) en `datos/`.
+1. Antes de publicar en serio: reemplazar los productos de ejemplo y el WhatsApp de prueba (`573001234567`)
+   en `datos/`, añadir `imagenes/portada.jpg` y escribir `publicacion.url` (luego `npm run metadatos`).
+   Hasta entonces, la página de Pages es una vista previa con datos de ejemplo.
