@@ -269,11 +269,16 @@ function validarUbicacionFotos() {
   const carpetas = [join(RAIZ, 'imagenes'), CARPETA_FOTOS];
   for (const carpeta of carpetas) {
     if (!existsSync(carpeta)) continue;
-    for (const nombre of readdirSync(carpeta)) {
-      if (!/\.(jpe?g|png|webp)$/i.test(nombre)) continue;
-      const ruta = join(carpeta, nombre);
-      if (!statSync(ruta).isFile()) continue;
-      if (tieneUbicacionGps(readFileSync(ruta))) {
+    for (const entrada of readdirSync(carpeta, { withFileTypes: true })) {
+      if (!entrada.isFile() || !/\.(jpe?g|png|webp)$/i.test(entrada.name)) continue;
+      const ruta = join(carpeta, entrada.name);
+      let contenido;
+      try {
+        contenido = readFileSync(ruta);
+      } catch {
+        continue; // se borró o no se puede leer: no hay nada que publicar
+      }
+      if (tieneUbicacionGps(contenido)) {
         const relativa = ruta.slice(RAIZ.length + 1).replace(/\\/g, '/');
         error(`La foto ${relativa} guarda la ubicación GPS donde se tomó (se vería en internet). Quítala así: clic derecho en la foto → Propiedades → Detalles → "Quitar propiedades e información personal" → "Crear una copia...", y usa la copia. Para que no vuelva a pasar, desactiva "Guardar ubicación" en la cámara del celular.`);
       }
