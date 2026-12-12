@@ -74,7 +74,34 @@ Se puede: compras el dominio (unos 40–60 mil pesos al año en sitios como Name
 y en Netlify entras a **Domain management → Add a domain** y sigues las instrucciones para apuntarlo.
 Netlify pone el candado (HTTPS) solo. Cuando llegues a este punto, pídeme la guía paso a paso con el registrador que elijas.
 
-## ¿Y si prefiero GitHub Pages u otro hosting?
+## Alternativa: GitHub Pages (si la tienda ya está en GitHub)
 
-La carpeta es una página estática normal: sirve en GitHub Pages, Vercel, Cloudflare Pages o cualquier hosting con FTP
+La tienda tiene un repositorio en GitHub y GitHub Pages la publica gratis directamente desde él:
+cada cambio que se sube al repositorio se publica solo, sin arrastrar carpetas.
+
+**Activarlo (solo la primera vez):**
+
+1. Entra al repositorio en GitHub y abre **Settings** (Configuración) → **Pages**, en el menú de la izquierda.
+2. En **Build and deployment → Source** elige **Deploy from a branch**.
+3. En **Branch** elige `main` y la carpeta `/ (root)`. Pulsa **Save**.
+4. Espera uno o dos minutos y recarga. ✔ Arriba aparece *"Your site is live at…"* con una dirección del tipo
+   `https://<usuario>.github.io/tienda-crochet/`. Ábrela: es tu tienda.
+
+**Cada vez que cambies algo:**
+
+1. Edita y verifica con **`VALIDAR.cmd`**, igual que siempre.
+2. Sube los archivos cambiados al repositorio. Si no usas Git, en GitHub entra a la carpeta (`datos` o
+   `imagenes/productos`), pulsa **Add file → Upload files**, arrastra los archivos y pulsa **Commit changes**.
+3. En la pestaña **Actions** del repositorio aparece *pages build and deployment*: cuando quede en verde ✔,
+   los cambios ya están en internet (suele tardar 1 o 2 minutos).
+
+**Para la foto al compartir (Paso 5):** escribe en `publicacion → url` la dirección completa de GitHub Pages,
+con la barra final, por ejemplo `url: "https://<usuario>.github.io/tienda-crochet/",`, y sigue el Paso 5.
+
+> Ojo: el repositorio es **público**: cualquiera puede ver los archivos de la tienda (no pongas ahí nada privado).
+> Tu número de WhatsApp ya es público en la página de todos modos.
+
+## ¿Y otro hosting?
+
+La carpeta es una página estática normal: sirve también en Vercel, Cloudflare Pages o cualquier hosting con FTP
 (sube el contenido de la carpeta a `public_html`). Si eliges uno de estos, dime cuál y te doy los pasos exactos.
