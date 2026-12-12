@@ -49,6 +49,11 @@ Para ver la página basta abrir `index.html`. Los scripts `.cmd` son atajos de d
 Ver [GUIA-PUBLICAR.md](GUIA-PUBLICAR.md): Netlify (arrastrando la carpeta) o GitHub Pages desde `main`.
 Vista previa con datos de ejemplo: <https://joseluisduenasmaldonado-beep.github.io/tienda-crochet/>.
 
+## Seguridad
+
+Sitio estático sin servidor ni datos de clientes. Medidas, qué no publicar y protocolo de incidentes en
+[SECURITY.md](SECURITY.md). `npm run validar` también frena fotos que guardan la ubicación GPS.
+
 ## Licencia
 
 [MIT](LICENSE)

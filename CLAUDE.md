@@ -33,6 +33,7 @@ Hecho: README técnico, licencia MIT, `package.json` con comandos y CI en GitHub
   manifest son relativas, por eso funciona bajo `/tienda-crochet/`: mantenerlas así.
 - `GUIA-PUBLICAR.md` explica Netlify y GitHub Pages. No hay `innerHTML` en `js/`.
 - No se añadió CSP por `<meta>`: en `file://` el origen es opaco y `'self'` podría bloquear los scripts propios.
+- Seguridad (12-dic-2026): `SECURITY.md` con medidas, qué no publicar y protocolo de incidentes; Dependabot (solo actions), CodeQL y CI con permisos de lectura. `herramientas/ubicacion-fotos.mjs` detecta GPS en el EXIF de JPEG/PNG/WebP y `validar.mjs` lo marca como error. Cualquier archivo nuevo en `imagenes/` pasa por esa comprobación.
 
 ### Pendiente
 
