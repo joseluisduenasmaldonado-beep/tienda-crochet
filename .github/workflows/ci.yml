@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+# Mínimo privilegio: la CI solo necesita leer el código.
+permissions:
+  contents: read
+
 jobs:
   verificar:
     runs-on: ubuntu-latest

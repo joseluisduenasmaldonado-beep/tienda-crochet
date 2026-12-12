@@ -1,0 +1,9 @@
+# La tienda no tiene dependencias de npm; Dependabot vigila las actions de la CI.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "Actualiza las actions de la CI"
