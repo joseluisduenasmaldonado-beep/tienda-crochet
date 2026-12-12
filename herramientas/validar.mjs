@@ -9,6 +9,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { tieneUbicacionGps } from './ubicacion-fotos.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CARPETA_FOTOS = join(RAIZ, 'imagenes', 'productos');
@@ -261,12 +262,37 @@ function validarProductos(productos, config) {
   return { cantidad: productos.length, categoriasUsadas: new Set(productos.map((p) => p && p.categoria)).size };
 }
 
+/* ------------------------------------------------------------- privacidad */
+
+// Las fotos del celular pueden guardar dónde se tomaron. Publicadas, revelan la casa o el taller.
+function validarUbicacionFotos() {
+  const carpetas = [join(RAIZ, 'imagenes'), CARPETA_FOTOS];
+  for (const carpeta of carpetas) {
+    if (!existsSync(carpeta)) continue;
+    for (const entrada of readdirSync(carpeta, { withFileTypes: true })) {
+      if (!entrada.isFile() || !/\.(jpe?g|png|webp)$/i.test(entrada.name)) continue;
+      const ruta = join(carpeta, entrada.name);
+      let contenido;
+      try {
+        contenido = readFileSync(ruta);
+      } catch {
+        continue; // se borró o no se puede leer: no hay nada que publicar
+      }
+      if (tieneUbicacionGps(contenido)) {
+        const relativa = ruta.slice(RAIZ.length + 1).replace(/\\/g, '/');
+        error(`La foto ${relativa} guarda la ubicación GPS donde se tomó (se vería en internet). Quítala así: clic derecho en la foto → Propiedades → Detalles → "Quitar propiedades e información personal" → "Crear una copia...", y usa la copia. Para que no vuelva a pasar, desactiva "Guardar ubicación" en la cámara del celular.`);
+      }
+    }
+  }
+}
+
 /* ---------------------------------------------------------------- reporte */
 
 const config = cargarArchivoDeDatos('datos/config.js', 'TIENDA_CONFIG');
 const productos = cargarArchivoDeDatos('datos/productos.js', 'TIENDA_PRODUCTOS');
 if (config !== undefined) validarConfig(config);
 const resumen = productos !== undefined ? validarProductos(productos, config) : { cantidad: 0 };
+validarUbicacionFotos();
 
 console.log('');
 console.log('══════════════════════════════════════════════════');
