@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { tieneUbicacionGps } from '../herramientas/ubicacion-fotos.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -196,5 +197,60 @@ describe('util', () => {
     assert.equal(Tienda.util.rutaImagen('', 'productos'), 'imagenes/sin-foto.svg');
     assert.equal(Tienda.util.rutaImagen('https://x.com/a.jpg', 'productos'), 'https://x.com/a.jpg');
     assert.equal(Tienda.util.rutaImagen('portada.jpg'), 'imagenes/portada.jpg');
+  });
+});
+
+describe('ubicación GPS en fotos', () => {
+  // Bloque TIFF mínimo: IFD0 con (opcional) puntero GPS; el IFD GPS con (opcional) latitud.
+  function tiff({ conGps = true, conLatitud = true, bigEndian = false } = {}) {
+    const b = Buffer.alloc(64);
+    const u16 = (v, o) => (bigEndian ? b.writeUInt16BE(v, o) : b.writeUInt16LE(v, o));
+    const u32 = (v, o) => (bigEndian ? b.writeUInt32BE(v, o) : b.writeUInt32LE(v, o));
+    b.write(bigEndian ? 'MM' : 'II', 0, 'latin1');
+    u16(42, 2);
+    u32(8, 4); // IFD0 en el byte 8
+    u16(1, 8); // una entrada
+    u16(conGps ? 0x8825 : 0x010f, 10); // GPSInfo o Make
+    u16(4, 12);
+    u32(1, 14);
+    u32(26, 18); // IFD GPS en el byte 26
+    u16(1, 26);
+    u16(conLatitud ? 0x0002 : 0x0000, 28); // latitud o solo la versión
+    return b;
+  }
+  const jpeg = (t) => {
+    const app1 = Buffer.concat([Buffer.from('Exif\0\0', 'latin1'), t]);
+    const largo = Buffer.alloc(2);
+    largo.writeUInt16BE(app1.length + 2);
+    return Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe1]), largo, app1, Buffer.from([0xff, 0xda, 0, 2, 0xff, 0xd9])]);
+  };
+  const fragmento = (tipo, datos, le) => {
+    const largo = Buffer.alloc(4);
+    if (le) largo.writeUInt32LE(datos.length); else largo.writeUInt32BE(datos.length);
+    return le ? Buffer.concat([Buffer.from(tipo, 'latin1'), largo, datos]) : Buffer.concat([largo, Buffer.from(tipo, 'latin1'), datos, Buffer.alloc(4)]);
+  };
+
+  test('detecta la latitud en un JPEG (little y big endian)', () => {
+    assert.equal(tieneUbicacionGps(jpeg(tiff())), true);
+    assert.equal(tieneUbicacionGps(jpeg(tiff({ bigEndian: true }))), true);
+  });
+
+  test('no avisa si no hay GPS o si el bloque GPS no trae coordenadas', () => {
+    assert.equal(tieneUbicacionGps(jpeg(tiff({ conGps: false }))), false);
+    assert.equal(tieneUbicacionGps(jpeg(tiff({ conLatitud: false }))), false);
+    assert.equal(tieneUbicacionGps(Buffer.from([0xff, 0xd8, 0xff, 0xda, 0, 2, 0xff, 0xd9])), false);
+  });
+
+  test('detecta la latitud en PNG y WebP', () => {
+    const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), fragmento('eXIf', tiff()), fragmento('IEND', Buffer.alloc(0))]);
+    assert.equal(tieneUbicacionGps(png), true);
+    const exif = fragmento('EXIF', tiff(), true);
+    const riff = Buffer.concat([Buffer.from('RIFF', 'latin1'), Buffer.alloc(4), Buffer.from('WEBP', 'latin1'), exif]);
+    assert.equal(tieneUbicacionGps(riff), true);
+  });
+
+  test('un archivo dañado o de otro tipo no rompe la validación', () => {
+    assert.equal(tieneUbicacionGps(Buffer.from('<svg></svg>')), false);
+    assert.equal(tieneUbicacionGps(jpeg(tiff()).subarray(0, 20)), false);
   });
 });

@@ -79,6 +79,8 @@ o, mejor, [Visual Studio Code](https://code.visualstudio.com) que te colorea el 
 
 > ⚠️ En internet `Bolso.JPG` y `bolso.jpg` son archivos distintos. Escribe el nombre en `productos.js` **exactamente** como se llama el archivo. `VALIDAR.cmd` te avisa si no coincide.
 
+> 🔒 **Tu ubicación:** el celular suele guardar dentro de cada foto el lugar exacto donde la tomaste, y en internet cualquiera podría verlo. Pasar la foto por Squoosh (paso 2) borra ese dato. Si copias una foto directo del celular, `VALIDAR.cmd` te avisa y te explica cómo quitarlo. Mejor aún: desactiva "Guardar ubicación" en los ajustes de la cámara.
+
 ### Paso B — los datos
 
 1. Abre `datos/productos.js`.
@@ -185,3 +187,4 @@ Sigue **`GUIA-PUBLICAR.md`**: son unos 10 minutos y es gratis.
 | No aparece una categoría | No tiene productos | Las categorías vacías se ocultan solas |
 | Cambié algo y no se ve | El navegador guardó la versión anterior | Recarga con **Ctrl + F5** |
 | Al compartir el enlace no sale foto | Falta `imagenes/portada.jpg` o `publicacion.url` | Ver `GUIA-PUBLICAR.md`, paso 5 |
+| VALIDAR dice que una foto "guarda la ubicación GPS" | La foto salió del celular con el lugar donde se tomó | Pásala por Squoosh (sección 4, paso A) o: clic derecho → Propiedades → Detalles → "Quitar propiedades e información personal" |
