@@ -77,8 +77,16 @@ if (html !== original) {
 
 /* ---------- manifest.webmanifest ---------- */
 const rutaManifest = join(RAIZ, 'manifest.webmanifest');
-if (existsSync(rutaManifest)) {
-  const manifest = JSON.parse(readFileSync(rutaManifest, 'utf8'));
+// Se lee una sola vez y se compara con lo leído: revisar con existsSync y volver a leer
+// antes de escribir deja un hueco en el que el archivo puede cambiar (alerta de CodeQL).
+let textoManifest = null;
+try {
+  textoManifest = readFileSync(rutaManifest, 'utf8');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+if (textoManifest !== null) {
+  const manifest = JSON.parse(textoManifest);
   const nuevo = {
     ...manifest,
     name: titulo,
@@ -88,7 +96,7 @@ if (existsSync(rutaManifest)) {
     background_color: colorFondo,
   };
   const texto = JSON.stringify(nuevo, null, 2) + '\n';
-  if (texto !== readFileSync(rutaManifest, 'utf8')) {
+  if (texto !== textoManifest) {
     writeFileSync(rutaManifest, texto);
     cambios.push('manifest.webmanifest (nombre e ícono al "agregar a inicio")');
   }
