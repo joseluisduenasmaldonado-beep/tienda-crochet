@@ -25,7 +25,7 @@ que puedes poner en tu Instagram y compartir por WhatsApp.
 ## Paso 3 — Sube la carpeta
 
 1. Entra a <https://app.netlify.com/drop>.
-2. Abre el Explorador de Windows en `Documentos\IA JL` (o donde tengas la carpeta).
+2. Abre el Explorador de Windows en la carpeta donde guardas la tienda (por ejemplo, `Documentos`).
 3. **Arrastra la carpeta `tienda-crochet` completa** y suéltala sobre el recuadro que dice
    *"Drag and drop your project output folder here"*.
 4. Espera unos segundos. ✔ Aparece un mensaje de éxito y una dirección rara del tipo

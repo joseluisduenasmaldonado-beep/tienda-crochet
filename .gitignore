@@ -5,5 +5,3 @@ desktop.ini
 node_modules/
 _capturas/
 
-# Copias de trabajo temporales de Claude Code
-.claude/worktrees/

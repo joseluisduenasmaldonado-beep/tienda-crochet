@@ -308,7 +308,7 @@ if (avisos.length) {
 }
 if (!errores.length) {
   console.log(`\n✔ Todo en orden: ${resumen.cantidad} producto(s) en ${resumen.categoriasUsadas || 0} categoría(s).`);
-  console.log('  Puedes abrir la página (ABRIR.cmd) o publicarla (GUIA-PUBLICAR.md).');
+  console.log('  Puedes abrir la página (ABRIR.cmd) o publicarla (docs/GUIA-PUBLICAR.md).');
 }
 console.log('');
 process.exit(errores.length ? 1 : 0);

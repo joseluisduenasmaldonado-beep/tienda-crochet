@@ -13,7 +13,7 @@ fuera la mayoría de los ataques; lo que queda por cuidar es el contenido y la p
 
 | Medida | Dónde |
 |---|---|
-| Todo el texto de los datos se pinta con `textContent`/`createElement`, nunca `innerHTML` (evita inyectar código desde `config.js` o `productos.js`) | `js/ui/`, regla en `CLAUDE.md` |
+| Todo el texto de los datos se pinta con `textContent`/`createElement`, nunca `innerHTML` (evita inyectar código desde `config.js` o `productos.js`) | `js/ui/`, regla en `docs/ARQUITECTURA.md` |
 | Sin `eval`, sin scripts de terceros ni analíticas | `js/` |
 | Enlaces externos con `target="_blank" rel="noopener"` | `index.html` |
 | Redes sociales solo se muestran si la URL empieza por `http(s)://` (bloquea `javascript:`) | `js/ui/secciones.js` |

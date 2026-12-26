@@ -20,6 +20,6 @@ if errorlevel 1 (
 )
 node herramientas\sincronizar-metadatos.mjs
 echo.
-echo  Listo. Ahora sube la carpeta completa siguiendo GUIA-PUBLICAR.md
+echo  Listo. Ahora sube la carpeta completa siguiendo docs\GUIA-PUBLICAR.md
 echo.
 pause
