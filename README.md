@@ -4,7 +4,7 @@ Catálogo web de piezas tejidas a mano con carrito y pedidos por WhatsApp.
 Sitio **estático sin build**: HTML + CSS + JavaScript, funciona abriendo `index.html`
 con doble clic (`file://`) o desde cualquier hosting estático (Netlify, GitHub Pages).
 
-> ¿Eres la dueña de la tienda? Tu guía es [LEEME.md](LEEME.md) (o abre `AYUDA.html`).
+> ¿Eres la dueña de la tienda? Tu guía es [docs/LEEME.md](docs/LEEME.md) (o abre `AYUDA.html`).
 
 ## Características
 
@@ -25,10 +25,12 @@ js/app.js       composición
 css/            variables, base, componentes, secciones
 herramientas/   validar datos, sincronizar metadatos OG, generar AYUDA.html, respaldo
 pruebas/        pruebas de dominio con node:test
+docs/           arquitectura y guías para la dueña de la tienda
+*.cmd           atajos de doble clic para Windows
 ```
 
 Las decisiones de diseño (por qué no hay framework, por qué IIFE y no ES modules, etc.)
-están en [ARQUITECTURA.md](ARQUITECTURA.md).
+están en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Desarrollo
 
@@ -46,13 +48,17 @@ Para ver la página basta abrir `index.html`. Los scripts `.cmd` son atajos de d
 
 ## Publicación
 
-Ver [GUIA-PUBLICAR.md](GUIA-PUBLICAR.md): Netlify (arrastrando la carpeta) o GitHub Pages desde `main`.
+Ver [docs/GUIA-PUBLICAR.md](docs/GUIA-PUBLICAR.md): Netlify (arrastrando la carpeta) o GitHub Pages desde `main`.
 Vista previa con datos de ejemplo: <https://joseluisduenasmaldonado-beep.github.io/tienda-crochet/>.
 
 ## Seguridad
 
 Sitio estático sin servidor ni datos de clientes. Medidas, qué no publicar y protocolo de incidentes en
 [SECURITY.md](SECURITY.md). `npm run validar` también frena fotos que guardan la ubicación GPS.
+
+## Autor
+
+Desarrollado por Jose DM como proyecto del programa ADSO, con apoyo de herramientas de IA.
 
 ## Licencia
 

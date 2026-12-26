@@ -39,15 +39,15 @@ Regla: **`nucleo/` no importa nada de `infra/` ni `ui/`**. Es lo que permite que
 
 ## Seguridad
 
-- Todo el contenido se inserta con `textContent`/`createElement`; nunca `innerHTML` con datos (el único `innerHTML` es un texto fijo en `app.js`).
+- Todo el contenido se inserta con `textContent`/`createElement`; nunca `innerHTML`.
 - El mensaje de WhatsApp pasa por `encodeURIComponent`; el número se reduce a dígitos.
 - Sin secretos: la página es pública y el número de WhatsApp es, por diseño, público.
 - `localStorage` envuelto en `try/catch`: en incógnito o con almacenamiento bloqueado, la página sigue funcionando.
 
 ## Verificación
 
-- `node --test pruebas/pruebas.mjs` — 23 pruebas de dominio (carrito, catálogo, pedido, formato, util).
-- `node herramientas/generar-ayuda.mjs` — regenera `AYUDA.html` a partir de los tres `.md` (ejecutar tras editar las guías).
+- `node --test pruebas/pruebas.mjs` — 27 pruebas (dominio y ubicación en fotos).
+- `node herramientas/generar-ayuda.mjs` — regenera `AYUDA.html` a partir de las tres guías de `docs/` (ejecutar tras editar las guías).
 - `node herramientas/validar.mjs` — valida datos: sintaxis con línea, ids únicos, categorías, precios, fotos existentes (con distinción de mayúsculas), tamaño de fotos, número de WhatsApp.
 - Prueba funcional manual documentada: abrir pieza → elegir opciones → agregar → carrito → enlace `wa.me` con el mensaje esperado (verificada en Chrome headless durante la construcción).
 

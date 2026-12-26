@@ -29,9 +29,11 @@ tienda-crochet/
 ├── VALIDAR.cmd                ← doble clic: revisa que los datos estén bien escritos
 ├── PREPARAR-PUBLICACION.cmd   ← doble clic antes de subir la página a internet
 ├── RESPALDAR.cmd              ← doble clic: crea un .zip de respaldo con fecha
-├── LEEME.md                   ← esta guía
-├── GUIA-PUBLICAR.md           ← cómo ponerla en internet, paso a paso
-├── MANUAL-COMPUTADOR-DESTINO.md ← cómo instalarla en otro computador
+│
+├── docs/
+│   ├── LEEME.md               ← esta guía
+│   ├── GUIA-PUBLICAR.md       ← cómo ponerla en internet, paso a paso
+│   └── MANUAL-COMPUTADOR-DESTINO.md ← cómo instalarla en otro computador
 │
 ├── datos/
 │   ├── config.js              ← ✏️ TÚ EDITAS: nombre, WhatsApp, redes, textos, colores

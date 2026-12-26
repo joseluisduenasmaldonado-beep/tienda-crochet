@@ -123,7 +123,7 @@ window.TIENDA_CONFIG = {
 
   // ------------------------------------------------------------ PUBLICACIÓN
   publicacion: {
-    // Dirección donde quedó publicada la página (la sabrás al terminar GUIA-PUBLICAR.md).
+    // Dirección donde quedó publicada la página (la sabrás al terminar docs/GUIA-PUBLICAR.md).
     // Ejemplo: "https://hebra.netlify.app". Sirve para que al compartir el enlace por
     // WhatsApp salga la foto. Deja "" mientras no esté publicada.
     url: "",
