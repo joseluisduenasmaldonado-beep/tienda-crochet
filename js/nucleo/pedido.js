@@ -76,6 +76,23 @@
     return personalizado || (saludo(config) + ' Vi tu catálogo y quiero más información 🧶');
   }
 
+  /**
+   * Separa un mensaje en trozos con el formato de WhatsApp (*negrita*, _cursiva_)
+   * para mostrarlo en pantalla tal como lo vería quien lo recibe.
+   */
+  function partirFormato(mensaje) {
+    const texto = String(mensaje ?? '');
+    const trozos = [];
+    let desde = 0;
+    for (const marca of texto.matchAll(/\*([^*\n]+)\*|_([^_\n]+)_/g)) {
+      if (marca.index > desde) trozos.push({ texto: texto.slice(desde, marca.index), estilo: '' });
+      trozos.push(marca[1] ? { texto: marca[1], estilo: 'negrita' } : { texto: marca[2], estilo: 'cursiva' });
+      desde = marca.index + marca[0].length;
+    }
+    if (desde < texto.length) trozos.push({ texto: texto.slice(desde), estilo: '' });
+    return trozos;
+  }
+
   Tienda.pedido = {
     limpiarNumero,
     numeroValido,
@@ -83,5 +100,6 @@
     construirMensajePedido,
     construirMensajeConsulta,
     construirMensajeSaludo,
+    partirFormato,
   };
 })(window.Tienda = window.Tienda || {});

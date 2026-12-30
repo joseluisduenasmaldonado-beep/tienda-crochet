@@ -4,18 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- El título, la descripción y los colores se completan solos desde datos/config.js -->
-  <title>Hebra · Tejido a mano, hecho con calma</title>
-  <meta name="description" content="Prendas, accesorios y decoración para el hogar tejidos a mano en crochet. Piezas únicas hechas a pedido con hilos de calidad.">
-  <meta name="theme-color" content="#c4655a">
+  <title>Hebra · Crochet hecho a mano</title>
+  <meta name="description" content="Bolsos, gorros, mantas y muñecos tejidos a mano en crochet. Elige la pieza, el color y la talla, y pide por WhatsApp.">
+  <meta name="theme-color" content="#9b2d5a">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hebra · Tejido a mano, hecho con calma">
-  <meta property="og:description" content="Prendas, accesorios y decoración para el hogar tejidos a mano en crochet. Piezas únicas hechas a pedido con hilos de calidad.">
-  <meta property="og:image" content="imagenes/portada.jpg">
+  <meta property="og:url" content="https://joseluisduenasmaldonado-beep.github.io/tienda-crochet/">
+  <meta property="og:title" content="Hebra · Crochet hecho a mano">
+  <meta property="og:description" content="Bolsos, gorros, mantas y muñecos tejidos a mano en crochet. Elige la pieza, el color y la talla, y pide por WhatsApp.">
+  <meta property="og:image" content="https://joseluisduenasmaldonado-beep.github.io/tienda-crochet/imagenes/portada.jpg">
   <link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/componentes.css">
@@ -26,6 +27,10 @@
 </head>
 <body>
   <a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+  <p class="demostracion" id="demostracion" hidden>
+    <strong>Proyecto de demostración.</strong> La tienda, los precios y los pedidos son de ejemplo: nada se envía.
+  </p>
 
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
@@ -52,21 +57,22 @@
 
     <!-- PORTADA -->
     <section class="portada" aria-labelledby="portada-titulo">
-      <div class="portada__fondo" id="portada-fondo" hidden aria-hidden="true">
-        <img id="portada-imagen" alt="">
-      </div>
-      <div class="contenedor">
+      <div class="contenedor portada__cuerpo">
         <div class="portada__contenido">
-        <p class="portada__etiqueta">🧶 Hecho a mano, pieza por pieza</p>
-        <h1 id="portada-titulo" data-portada-titulo>Piezas únicas tejidas a mano</h1>
-        <p class="portada__subtitulo" data-portada-subtitulo></p>
-        <div class="portada__acciones">
-          <a href="#catalogo" class="boton boton--primario" data-portada-boton>Ver catálogo</a>
-          <a href="#" class="boton boton--secundario" id="enlace-whatsapp-portada" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-whatsapp"/></svg>
-            Escríbeme
-          </a>
+          <h1 id="portada-titulo" data-portada-titulo>Tejido a mano</h1>
+          <p class="portada__subtitulo" data-portada-subtitulo></p>
+          <div class="portada__acciones">
+            <a href="#catalogo" class="boton boton--acento" data-portada-boton>Ver catálogo</a>
+            <a href="#" class="boton boton--claro" id="enlace-whatsapp-portada" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-whatsapp"/></svg>
+              Escríbeme
+            </a>
+          </div>
         </div>
+        <!-- El nombre de la tienda tejido punto por punto, o la foto de config.js → portada → imagen -->
+        <div class="portada__lamina">
+          <img id="portada-imagen" alt="" hidden>
+          <div id="portada-tejido"></div>
         </div>
       </div>
     </section>
@@ -84,7 +90,7 @@
     <section class="seccion catalogo" id="catalogo" aria-labelledby="catalogo-titulo">
       <div class="contenedor">
         <h2 id="catalogo-titulo" class="titulo-seccion">Catálogo</h2>
-        <p class="subtitulo-seccion">Toca cualquier pieza para ver fotos, colores y tallas.</p>
+        <p class="subtitulo-seccion">Toca una pieza para verla en cada color y pedirla.</p>
         <div class="catalogo__controles">
           <label class="buscador">
             <span class="visualmente-oculto">Buscar producto</span>
@@ -103,7 +109,7 @@
     <section class="seccion como-pedir" id="como-pedir" aria-labelledby="como-pedir-titulo">
       <div class="contenedor">
         <h2 id="como-pedir-titulo" class="titulo-seccion">Cómo pedir</h2>
-        <p class="subtitulo-seccion">Tres pasos y tu pedido llega directo a mi WhatsApp.</p>
+        <p class="subtitulo-seccion">Eliges aquí y cerramos los detalles por WhatsApp.</p>
         <ol class="pasos" id="pasos-pedido"></ol>
       </div>
     </section>
@@ -112,7 +118,7 @@
     <section class="seccion sobre-mi" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
       <div class="contenedor sobre-mi__cuerpo">
         <figure class="sobre-mi__figura" id="sobre-mi-figura" hidden>
-          <img id="sobre-mi-imagen" alt="" loading="lazy">
+          <img id="sobre-mi-imagen" alt="">
         </figure>
         <div class="sobre-mi__texto">
           <h2 id="sobre-mi-titulo" class="titulo-seccion"></h2>
@@ -127,11 +133,11 @@
         <h2 id="envios-titulo" class="titulo-seccion">Envíos y pagos</h2>
         <div class="tarjetas-info">
           <article class="tarjeta-info">
-            <h3>📦 Envíos</h3>
+            <h3>Envíos</h3>
             <div id="envios-texto"></div>
           </article>
           <article class="tarjeta-info">
-            <h3>💳 Medios de pago</h3>
+            <h3>Medios de pago</h3>
             <ul id="pagos-lista"></ul>
           </article>
         </div>
@@ -168,7 +174,8 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-1.99 6.15-1.59.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg> TikTok
         </a>
       </div>
-      <p class="pie__copia">© <span id="pie-anio"></span> <span data-negocio-nombre>Tienda</span> · Tejido a mano con 🧶</p>
+      <p class="pie__copia">© <span id="pie-anio"></span> <span data-negocio-nombre>Tienda</span></p>
+      <p class="pie__copia pie__desarrollo" id="pie-desarrollo" hidden></p>
     </div>
   </footer>
 
@@ -231,7 +238,7 @@
         <ul class="carrito__lista" id="carrito-lista"></ul>
         <form class="carrito__formulario" id="carrito-formulario" hidden>
           <label class="campo">Tu nombre
-            <input type="text" name="nombre" autocomplete="name" placeholder="Para saber a quién le tejo 🙂" maxlength="80">
+            <input type="text" name="nombre" autocomplete="name" placeholder="Para saber a quién le tejo" maxlength="80">
           </label>
           <label class="campo">Notas para tu pedido
             <textarea name="notas" placeholder="Colores, medidas, personalización, ciudad de envío…" maxlength="600"></textarea>
@@ -242,6 +249,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-whatsapp"/></svg>
             Enviar pedido por WhatsApp
           </a>
+          <p class="carrito__nota" id="carrito-nota-demostracion" hidden>En esta demostración el pedido se muestra en pantalla y no se envía. No hace falta tu nombre real.</p>
           <div class="carrito__enviado" id="carrito-enviado" hidden>
             <p>Se abrió WhatsApp con tu pedido. Si ya lo enviaste, puedes limpiar la lista.</p>
             <button type="button" class="boton boton--secundario" id="carrito-ya-envie">Ya lo envié, limpiar pedido</button>
@@ -249,6 +257,17 @@
           <button type="button" class="boton boton--texto" id="carrito-vaciar">Vaciar pedido</button>
         </form>
       </div>
+    </div>
+  </dialog>
+
+  <!-- DIÁLOGO: el mensaje de WhatsApp en pantalla (solo en modo demostración) -->
+  <dialog class="dialogo dialogo--mensaje" id="dialogo-mensaje" aria-labelledby="mensaje-titulo">
+    <div class="dialogo__contenido mensaje">
+      <button type="button" class="dialogo__cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      <h2 id="mensaje-titulo">Así llega el mensaje</h2>
+      <p>En una tienda real se abre WhatsApp con este texto ya escrito. Aquí solo se muestra: no se envía a nadie.</p>
+      <div class="mensaje__chat"><p class="mensaje__globo" id="mensaje-texto"></p></div>
+      <button type="button" class="boton boton--primario" data-cerrar>Volver a la tienda</button>
     </div>
   </dialog>
 
@@ -303,11 +322,14 @@
   <script src="js/nucleo/catalogo.js"></script>
   <script src="js/nucleo/carrito.js"></script>
   <script src="js/nucleo/pedido.js"></script>
+  <script src="js/nucleo/tejido.js"></script>
   <script src="js/infra/almacen.js"></script>
   <script src="js/infra/estado.js"></script>
   <script src="js/infra/rutas.js"></script>
   <script src="js/ui/dialogos.js"></script>
   <script src="js/ui/aviso.js"></script>
+  <script src="js/ui/whatsapp.js"></script>
+  <script src="js/ui/tejido-ui.js"></script>
   <script src="js/ui/secciones.js"></script>
   <script src="js/ui/catalogo-ui.js"></script>
   <script src="js/ui/producto-ui.js"></script>

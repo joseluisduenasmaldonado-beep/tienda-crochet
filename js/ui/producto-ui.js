@@ -1,6 +1,6 @@
 /**
  * Detalle de producto: galería con miniaturas, opciones (color, talla…)
- * como pastillas, selector de cantidad, "Agregar al pedido" y
+ * como pastillas (al elegir un color se muestra su foto, si la tiene), selector de cantidad, "Agregar al pedido" y
  * "Preguntar por WhatsApp".
  */
 (function (Tienda) {
@@ -14,6 +14,7 @@
     const alVerPedido = dependencias.alVerPedido;
     const util = Tienda.util;
     const catalogo = Tienda.catalogo;
+    const whatsapp = dependencias.whatsapp;
 
     const dialogo = util.seleccionar('#dialogo-producto');
     const contenido = util.seleccionar('.dialogo__contenido', dialogo);
@@ -68,6 +69,11 @@
       mostrarImagen(imagenes[0], botones[0]);
     }
 
+    function mostrarFotoDeValor(archivo, valor) {
+      mostrarImagen(archivo);
+      imagenPrincipal.alt = productoActual.nombre + ', ' + valor;
+    }
+
     function crearGrupoOpcion(opcion, indice) {
       const grupo = util.crear('fieldset', null, 'opciones');
       grupo.appendChild(util.crear('legend', opcion.nombre));
@@ -79,6 +85,7 @@
         entrada.name = 'opcion-' + indice;
         entrada.value = valor;
         entrada.dataset.opcion = opcion.nombre;
+        if (opcion.fotos[valor]) entrada.addEventListener('change', () => mostrarFotoDeValor(opcion.fotos[valor], valor));
         etiqueta.appendChild(entrada);
         etiqueta.appendChild(util.crear('span', valor));
         valores.appendChild(etiqueta);
@@ -115,13 +122,8 @@
       botonAgregar.disabled = agotado;
       botonAgregar.textContent = agotado ? 'Agotado por ahora' : 'Agregar al pedido';
 
-      const numero = config.whatsapp && config.whatsapp.numero;
-      if (Tienda.pedido.numeroValido(numero)) {
-        enlaceConsultar.href = Tienda.pedido.enlaceWhatsApp(numero, Tienda.pedido.construirMensajeConsulta(producto, config));
-        enlaceConsultar.hidden = false;
-      } else {
-        enlaceConsultar.hidden = true;
-      }
+      enlaceConsultar.hidden = !whatsapp.disponible;
+      whatsapp.conectar(enlaceConsultar, Tienda.pedido.construirMensajeConsulta(producto, config));
       contenido.scrollTop = 0;
     }
 

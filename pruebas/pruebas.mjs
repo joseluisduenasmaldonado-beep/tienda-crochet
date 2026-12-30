@@ -11,6 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { tieneUbicacionGps } from '../herramientas/ubicacion-fotos.mjs';
+import { dibujar } from '../herramientas/ilustraciones.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -18,7 +19,7 @@ function cargarNucleo() {
   const sandbox = { console };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  ['util', 'formato', 'catalogo', 'carrito', 'pedido'].forEach((modulo) => {
+  ['util', 'formato', 'catalogo', 'carrito', 'pedido', 'tejido'].forEach((modulo) => {
     const ruta = join(RAIZ, 'js', 'nucleo', modulo + '.js');
     new vm.Script(readFileSync(ruta, 'utf8'), { filename: ruta }).runInContext(sandbox);
   });
@@ -181,6 +182,79 @@ describe('pedido', () => {
     assert.match(Tienda.pedido.construirMensajeConsulta(bolso, config), /\*Bolso\*/);
     assert.equal(Tienda.pedido.construirMensajeSaludo({ whatsapp: { saludo: 'Hola!' } }), 'Hola!');
     assert.match(Tienda.pedido.construirMensajeSaludo(config), /¡Hola Hebra!/);
+  });
+});
+
+describe('foto según la opción elegida', () => {
+  const gorroConFotos = Tienda.catalogo.normalizarProducto({
+    id: 'g', nombre: 'Gorro', imagenes: ['gorro.jpg'],
+    opciones: [
+      { nombre: 'Talla', valores: ['S', 'M'] },
+      { nombre: 'Color', valores: ['Vino', 'Gris'], fotos: { Vino: 'gorro-vino.jpg', Azul: 'gorro-azul.jpg' } },
+    ],
+  });
+  const foto = (seleccion) => Tienda.catalogo.fotoDeSeleccion(gorroConFotos, seleccion);
+
+  test('usa la foto del valor y, si no tiene, la principal', () => {
+    assert.equal(foto({ Talla: 'S', Color: 'Vino' }), 'gorro-vino.jpg');
+    assert.equal(foto({ Talla: 'S', Color: 'Gris' }), 'gorro.jpg');
+    assert.equal(foto(undefined), 'gorro.jpg');
+    assert.equal(Tienda.catalogo.fotoDeSeleccion(gorro, {}), '');
+  });
+  test('descarta fotos de valores que no existen', () => {
+    assert.deepEqual(Object.keys(gorroConFotos.opciones[1].fotos), ['Vino']);
+    assert.equal(foto({ Color: 'Azul' }), 'gorro.jpg');
+    assert.equal(foto({ Color: 'constructor' }), 'gorro.jpg');
+  });
+  test('el carrito guarda la foto elegida y la conserva al sincronizar', () => {
+    const items = Tienda.carrito.agregar([], gorroConFotos, { Talla: 'S', Color: 'Vino' }, 1);
+    assert.equal(items[0].imagen, 'gorro-vino.jpg');
+    assert.equal(Tienda.carrito.sincronizar(items, [gorroConFotos])[0].imagen, 'gorro-vino.jpg');
+  });
+});
+
+describe('formato de WhatsApp en pantalla', () => {
+  const partir = (texto) => Array.from(Tienda.pedido.partirFormato(texto), (t) => [t.texto, t.estilo]);
+  test('separa negrita, cursiva y texto normal sin perder nada', () => {
+    assert.deepEqual(partir('*Total:* $ 10\n_(sin envío)_'), [['Total:', 'negrita'], [' $ 10\n', ''], ['(sin envío)', 'cursiva']]);
+  });
+  test('un asterisco suelto o un texto vacío se dejan como están', () => {
+    assert.deepEqual(partir('2 * 3'), [['2 * 3', '']]);
+    assert.deepEqual(partir(''), []);
+  });
+});
+
+describe('nombre tejido', () => {
+  const { tejer, repartir } = Tienda.tejido;
+  const llenos = (nombre) => tejer(nombre).filas.flat().filter(Boolean).length;
+
+  test('todas las filas miden lo mismo y el ancho es impar', () => {
+    ['Hebra', 'Niño', 'Tejidos de la Abuela', 'I', 'Electrodomésticos'].forEach((nombre) => {
+      const patron = tejer(nombre);
+      assert.equal(patron.alto, patron.filas.length);
+      assert.equal(patron.ancho % 2, 1);
+      assert.ok(patron.filas.every((fila) => fila.length === patron.ancho), nombre);
+    });
+  });
+  test('reparte las palabras en renglones sin partirlas', () => {
+    assert.deepEqual([...repartir('Tejidos de la Abuela')], ['TEJIDOS', 'DE LA', 'ABUELA']);
+    assert.deepEqual([...repartir('Electrodomésticos')], ['ELECTRODOMÉSTICOS']);
+  });
+  test('distingue la eñe y las tildes', () => {
+    assert.ok(llenos('Año') > llenos('Ano'));
+    assert.equal(tejer('Año').alto, tejer('Ano').alto + 2);
+  });
+  test('un nombre vacío o con signos desconocidos no rompe la portada', () => {
+    assert.ok(tejer('').alto > 0);
+    assert.deepEqual(tejer('Hebra ★').filas, tejer('Hebra').filas);
+  });
+});
+
+describe('ilustraciones', () => {
+  test('los archivos publicados son los que dibuja el generador', () => {
+    Object.entries(dibujar()).forEach(([nombre, svg]) => {
+      assert.equal(readFileSync(join(RAIZ, 'imagenes', nombre), 'utf8'), svg, nombre + ': ejecuta npm run ilustraciones');
+    });
   });
 });
 

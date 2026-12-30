@@ -8,16 +8,16 @@
   color-scheme: light;
 
   /* Paleta base (se reemplaza desde config.js) */
-  --color-primario: #c4655a;   /* terracota */
-  --color-secundario: #7d9b84; /* salvia */
-  --color-acento: #e8c07a;     /* mostaza suave */
-  --color-fondo: #fbf6ef;      /* crema */
-  --color-texto: #3b2f2a;      /* café oscuro */
+  --color-primario: #9b2d5a;   /* mora */
+  --color-secundario: #2c7873; /* verde petróleo */
+  --color-acento: #f0b429;     /* mostaza */
+  --color-fondo: #f7f4f8;      /* lila muy claro */
+  --color-texto: #2b1b2c;      /* ciruela */
 
   /* Derivados */
   --color-superficie: #ffffff;
   --color-superficie-suave: color-mix(in srgb, var(--color-fondo), var(--color-texto) 5%);
-  --color-texto-suave: color-mix(in srgb, var(--color-texto), var(--color-fondo) 42%);
+  --color-texto-suave: color-mix(in srgb, var(--color-texto), var(--color-fondo) 30%);
   --color-borde: color-mix(in srgb, var(--color-fondo), var(--color-texto) 12%);
   --color-primario-oscuro: color-mix(in srgb, var(--color-primario), #000 18%);
   --color-primario-suave: color-mix(in srgb, var(--color-primario), #fff 85%);
@@ -30,11 +30,10 @@
   --radio: 18px;
   --radio-chico: 10px;
   --radio-pastilla: 999px;
-  --sombra: 0 8px 24px rgba(59, 47, 42, 0.08);
-  --sombra-fuerte: 0 16px 48px rgba(59, 47, 42, 0.18);
+  --sombra-fuerte: 0 16px 48px color-mix(in srgb, var(--color-texto), transparent 78%);
 
   /* Tipografía */
-  --fuente-titulos: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fuente-titulos: 'Bagel Fat One', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif;
   --fuente-texto: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Medidas */

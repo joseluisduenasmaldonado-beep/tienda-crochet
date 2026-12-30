@@ -1,6 +1,7 @@
 /**
  * Carrito ("Tu pedido"): lista de ítems con cantidades, nombre y notas del
- * cliente, total y botón que abre WhatsApp con el pedido ya escrito.
+ * cliente, total y botón que abre WhatsApp con el pedido ya escrito
+ * (o lo muestra en pantalla si la tienda está en modo demostración).
  *
  * El botón de envío es un enlace <a> cuyo href se recalcula en cada cambio:
  * así el clic es una navegación nativa y ningún navegador móvil lo bloquea
@@ -16,6 +17,7 @@
     const util = Tienda.util;
     const carrito = Tienda.carrito;
     const pedido = Tienda.pedido;
+    const whatsapp = dependencias.whatsapp;
 
     const dialogo = util.seleccionar('#dialogo-carrito');
     const lista = util.seleccionar('#carrito-lista');
@@ -31,9 +33,10 @@
     const botonCarrito = util.seleccionar('#boton-carrito');
     const plantilla = util.seleccionar('#plantilla-item-carrito');
 
-    const numero = config.whatsapp && config.whatsapp.numero;
-    const numeroValido = pedido.numeroValido(numero);
-    alerta.hidden = numeroValido;
+    const notaDemostracion = util.seleccionar('#carrito-nota-demostracion');
+
+    alerta.hidden = whatsapp.disponible;
+    notaDemostracion.hidden = !whatsapp.esDemostracion;
 
     Tienda.dialogos.preparar(dialogo);
 
@@ -68,14 +71,13 @@
 
     function actualizarEnlace(actual) {
       const items = actual.carrito;
-      if (!items.length || !numeroValido) {
+      if (!items.length || !whatsapp.disponible) {
         enlaceEnviar.removeAttribute('href');
         enlaceEnviar.setAttribute('aria-disabled', 'true');
         return;
       }
       const cliente = { nombre: formulario.elements.nombre.value, notas: formulario.elements.notas.value };
-      const mensaje = pedido.construirMensajePedido({ items, cliente, config, formato });
-      enlaceEnviar.href = pedido.enlaceWhatsApp(numero, mensaje);
+      whatsapp.conectar(enlaceEnviar, pedido.construirMensajePedido({ items, cliente, config, formato }));
       enlaceEnviar.removeAttribute('aria-disabled');
     }
 
@@ -108,7 +110,7 @@
         evento.preventDefault();
         return;
       }
-      estado.actualizar({ pedidoEnviado: true });
+      if (!whatsapp.esDemostracion) estado.actualizar({ pedidoEnviado: true });
     });
 
     botonYaEnvie.addEventListener('click', () => {

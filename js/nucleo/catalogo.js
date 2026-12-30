@@ -22,14 +22,27 @@
     return String(valor ?? '').trim();
   }
 
+  const tienePropia = (objeto, clave) => Object.prototype.hasOwnProperty.call(objeto, clave);
+
+  /** Foto de cada valor ("Rosa palo" → "bolso-rosa-palo.svg"); ignora valores que no existen. */
+  function normalizarFotos(fotos, valores) {
+    const limpias = {};
+    if (!fotos || typeof fotos !== 'object') return limpias;
+    valores.forEach((valor) => {
+      const foto = tienePropia(fotos, valor) ? aTexto(fotos[valor]) : '';
+      if (foto) limpias[valor] = foto;
+    });
+    return limpias;
+  }
+
   function normalizarOpciones(opciones) {
     if (!Array.isArray(opciones)) return [];
     return opciones
       .filter((o) => o && typeof o === 'object' && aTexto(o.nombre) && Array.isArray(o.valores))
-      .map((o) => ({
-        nombre: aTexto(o.nombre),
-        valores: o.valores.map(aTexto).filter(Boolean),
-      }))
+      .map((o) => {
+        const valores = o.valores.map(aTexto).filter(Boolean);
+        return { nombre: aTexto(o.nombre), valores, fotos: normalizarFotos(o.fotos, valores) };
+      })
       .filter((o) => o.valores.length > 0);
   }
 
@@ -100,6 +113,16 @@
     return productos.find((p) => p.id === id) || null;
   }
 
+  /** Foto que corresponde a lo que eligió el cliente; si no hay una propia, la principal. */
+  function fotoDeSeleccion(producto, seleccion) {
+    const elegido = seleccion || {};
+    for (const opcion of producto.opciones || []) {
+      const valor = elegido[opcion.nombre];
+      if (opcion.fotos && tienePropia(opcion.fotos, valor)) return opcion.fotos[valor];
+    }
+    return (producto.imagenes && producto.imagenes[0]) || '';
+  }
+
   function nombreDisponibilidad(clave) {
     return DISPONIBILIDADES[clave] || DISPONIBILIDADES.disponible;
   }
@@ -112,6 +135,7 @@
     categoriasConProductos,
     destacados,
     buscarPorId,
+    fotoDeSeleccion,
     nombreDisponibilidad,
   };
 })(window.Tienda = window.Tienda || {});

@@ -2,7 +2,7 @@
 //  CATÁLOGO DE PRODUCTOS
 //
 //  Cada producto es un bloque entre llaves { ... } separado por comas.
-//  Los que ves abajo son EJEMPLOS con fotos de muestra: bórralos o cámbialos
+//  Los que ves abajo son EJEMPLOS con ilustraciones: bórralos o cámbialos
 //  por los tuyos. Las fotos van en la carpeta  imagenes/productos/
 //
 //  ─── Campos de cada producto ─────────────────────────────────────────────
@@ -16,6 +16,7 @@
 //   imagenes          → Lista de fotos: ["foto-1.jpg", "foto-2.jpg"]. La primera es la principal.
 //                       Los nombres deben coincidir EXACTAMENTE (mayúsculas incluidas) con el archivo.
 //   opciones          → Lo que el cliente elige: colores, tallas... Deja [] si no aplica.
+//                       "fotos" es opcional: la foto que se muestra al elegir cada valor.
 //   disponibilidad    → "disponible" | "a-pedido" | "agotado"
 //   tiempoElaboracion → Opcional. Ej: "5 a 7 días"
 //   medidas           → Opcional. Ej: "30 × 25 cm"
@@ -33,7 +34,7 @@
 //    descripcion: "Descripción de la pieza.",
 //    imagenes: ["mi-producto-1.jpg"],
 //    opciones: [
-//      { nombre: "Color", valores: ["Beige", "Rosa"] },
+//      { nombre: "Color", valores: ["Beige", "Rosa"], fotos: { "Rosa": "mi-producto-rosa.jpg" } },
 //    ],
 //    disponibilidad: "disponible",
 //    tiempoElaboracion: "",
@@ -55,16 +56,20 @@ window.TIENDA_PRODUCTOS = [
     categoria: "accesorios",
     precio: 95000,
     precioAntes: null,
-    descripcion: "Bolso de mano tejido en punto margarita con forro interior de tela y cierre magnético. Perfecto para el día a día: cabe el celular, la billetera y las llaves.\nCada bolso se teje a mano, así que cada uno es ligeramente distinto.",
-    imagenes: ["ejemplo-bolso-1.svg", "ejemplo-bolso-2.svg"],
+    descripcion: "Seis cuadros con una margarita en el centro, unidos a mano. Lleva forro de tela y cierre magnético; caben el celular, la billetera y las llaves.",
+    imagenes: ["bolso-rosa-palo.svg", "bolso-detalle.svg"],
     opciones: [
-      { nombre: "Color", valores: ["Beige", "Rosa palo", "Verde salvia", "Terracota"] },
+      {
+        nombre: "Color",
+        valores: ["Beige", "Rosa palo", "Verde salvia", "Terracota"],
+        fotos: { "Beige": "bolso-beige.svg", "Rosa palo": "bolso-rosa-palo.svg", "Verde salvia": "bolso-verde-salvia.svg", "Terracota": "bolso-terracota.svg" },
+      },
     ],
     disponibilidad: "disponible",
     tiempoElaboracion: "3 a 5 días",
     medidas: "28 × 22 cm, asa de 40 cm",
     materiales: "Hilo de algodón 100 %",
-    destacado: true,
+    destacado: false,
     etiquetas: ["nuevo"],
   },
 
@@ -74,17 +79,21 @@ window.TIENDA_PRODUCTOS = [
     categoria: "prendas",
     precio: 48000,
     precioAntes: null,
-    descripcion: "Gorro abrigado en punto elástico, suave al tacto y sin costuras que molesten. Con pompón desmontable.",
-    imagenes: ["ejemplo-gorro.svg"],
+    descripcion: "Punto elástico que se ajusta sin apretar y vuelta doble sobre las orejas. El pompón se quita para lavarlo.",
+    imagenes: ["gorro-mostaza.svg"],
     opciones: [
       { nombre: "Talla", valores: ["Bebé", "Niño", "Adulto"] },
-      { nombre: "Color", valores: ["Crema", "Mostaza", "Gris", "Vino"] },
+      {
+        nombre: "Color",
+        valores: ["Crema", "Mostaza", "Gris", "Vino"],
+        fotos: { "Crema": "gorro-crema.svg", "Mostaza": "gorro-mostaza.svg", "Gris": "gorro-gris.svg", "Vino": "gorro-vino.svg" },
+      },
     ],
     disponibilidad: "disponible",
     tiempoElaboracion: "2 a 4 días",
     medidas: "",
     materiales: "Lana acrílica hipoalergénica",
-    destacado: true,
+    destacado: false,
     etiquetas: [],
   },
 
@@ -94,17 +103,21 @@ window.TIENDA_PRODUCTOS = [
     categoria: "prendas",
     precio: 260000,
     precioAntes: null,
-    descripcion: "Cárdigan largo de manga ancha con bolsillos, tejido en punto granny moderno. Abrigado pero ligero, ideal para las tardes frías.",
-    imagenes: ["ejemplo-cardigan.svg"],
+    descripcion: "Cuerpo de cuadros con margaritas, mangas lisas y dos bolsillos. Se teje con tus medidas de pecho y largo de manga: escríbelas en las notas.",
+    imagenes: ["cardigan-camel.svg"],
     opciones: [
       { nombre: "Talla", valores: ["S", "M", "L", "XL"] },
-      { nombre: "Color", valores: ["Camel", "Verde oliva", "Beige"] },
+      {
+        nombre: "Color",
+        valores: ["Camel", "Verde oliva", "Beige"],
+        fotos: { "Camel": "cardigan-camel.svg", "Verde oliva": "cardigan-verde-oliva.svg", "Beige": "cardigan-beige.svg" },
+      },
     ],
     disponibilidad: "a-pedido",
     tiempoElaboracion: "12 a 15 días",
     medidas: "",
     materiales: "Mezcla de lana y algodón",
-    destacado: true,
+    destacado: false,
     etiquetas: ["personalizable"],
   },
 
@@ -114,10 +127,14 @@ window.TIENDA_PRODUCTOS = [
     categoria: "hogar",
     precio: 35000,
     precioAntes: 42000,
-    descripcion: "Set de cuatro posavasos redondos con borde en punto piña. Lavables a mano; protegen la mesa y le dan un toque cálido.",
-    imagenes: ["ejemplo-posavasos.svg"],
+    descripcion: "Cuatro posavasos redondos con rayos en el centro y borde de ondas. El algodón aguanta tazas calientes y se lava a mano.",
+    imagenes: ["posavasos-surtido.svg"],
     opciones: [
-      { nombre: "Color", valores: ["Mostaza", "Terracota", "Salvia", "Surtido"] },
+      {
+        nombre: "Color",
+        valores: ["Mostaza", "Terracota", "Salvia", "Surtido"],
+        fotos: { "Mostaza": "posavasos-mostaza.svg", "Terracota": "posavasos-terracota.svg", "Salvia": "posavasos-verde-salvia.svg", "Surtido": "posavasos-surtido.svg" },
+      },
     ],
     disponibilidad: "disponible",
     tiempoElaboracion: "",
@@ -133,16 +150,20 @@ window.TIENDA_PRODUCTOS = [
     categoria: "hogar",
     precio: 320000,
     precioAntes: null,
-    descripcion: "Manta gruesa para sofá o cama, tejida en punto trenzado con lana extra suave. Pesa lo justo para sentir el abrazo.",
-    imagenes: ["ejemplo-manta.svg"],
+    descripcion: "Manta gruesa de trenzas para sofá o cama, con flecos en los extremos. La doble pesa cerca de dos kilos.",
+    imagenes: ["manta-terracota.svg"],
     opciones: [
       { nombre: "Tamaño", valores: ["Individual (100 × 150 cm)", "Doble (150 × 200 cm)"] },
-      { nombre: "Color", valores: ["Crema", "Gris perla", "Terracota"] },
+      {
+        nombre: "Color",
+        valores: ["Crema", "Gris perla", "Terracota"],
+        fotos: { "Crema": "manta-crema.svg", "Gris perla": "manta-gris-perla.svg", "Terracota": "manta-terracota.svg" },
+      },
     ],
     disponibilidad: "a-pedido",
     tiempoElaboracion: "15 a 20 días",
     medidas: "",
-    materiales: "Lana premium extra suave",
+    materiales: "Lana gruesa",
     destacado: false,
     etiquetas: ["personalizable"],
   },
@@ -153,16 +174,20 @@ window.TIENDA_PRODUCTOS = [
     categoria: "amigurumis",
     precio: 70000,
     precioAntes: null,
-    descripcion: "Amigurumi de oso con bufanda, relleno de fibra siliconada y ojos de seguridad. Puedes pedirlo con el nombre bordado en la bufanda.",
-    imagenes: ["ejemplo-osito.svg"],
+    descripcion: "Muñeco de punto apretado con ojos de seguridad, para que no se suelten. La bufanda se puede bordar con un nombre: escríbelo en las notas.",
+    imagenes: ["osito-rojo.svg"],
     opciones: [
-      { nombre: "Color de bufanda", valores: ["Rojo", "Azul", "Verde", "Amarillo"] },
+      {
+        nombre: "Color de bufanda",
+        valores: ["Rojo", "Azul", "Verde", "Amarillo"],
+        fotos: { "Rojo": "osito-rojo.svg", "Azul": "osito-azul.svg", "Verde": "osito-verde.svg", "Amarillo": "osito-amarillo.svg" },
+      },
     ],
     disponibilidad: "disponible",
     tiempoElaboracion: "4 a 6 días",
     medidas: "22 cm de alto",
     materiales: "Hilo de algodón y relleno siliconado",
-    destacado: true,
+    destacado: false,
     etiquetas: ["personalizable"],
   },
 
@@ -172,8 +197,8 @@ window.TIENDA_PRODUCTOS = [
     categoria: "prendas",
     precio: 85000,
     precioAntes: null,
-    descripcion: "Top de tiras ajustables en punto calado, fresco y liviano. Ideal para clima cálido.",
-    imagenes: ["ejemplo-top.svg"],
+    descripcion: "Top de tiras ajustables en punto calado de abanicos, liviano para clima cálido. Vuelve cuando llegue el hilo coral.",
+    imagenes: ["top.svg"],
     opciones: [
       { nombre: "Talla", valores: ["S", "M", "L"] },
     ],
@@ -191,8 +216,8 @@ window.TIENDA_PRODUCTOS = [
     categoria: "hogar",
     precio: null,
     precioAntes: null,
-    descripcion: "Tapiz decorativo con luna y flecos largos sobre rama de madera natural. Se hace en el tamaño y los colores que quieras: escríbeme y cotizamos.",
-    imagenes: ["ejemplo-colgante.svg"],
+    descripcion: "Tapiz con luna, estrellas y flecos largos sobre una rama natural. El precio depende del tamaño y los colores: escríbeme y lo cotizamos.",
+    imagenes: ["colgante.svg"],
     opciones: [],
     disponibilidad: "a-pedido",
     tiempoElaboracion: "7 a 10 días",

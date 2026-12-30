@@ -53,15 +53,18 @@
       if (actual.carrito !== anterior.carrito) Tienda.almacen.guardar('carrito', actual.carrito);
     });
 
-    Tienda.secciones.iniciar({ config, formato });
+    const whatsapp = Tienda.whatsapp.iniciar({ config });
 
-    const carritoUi = Tienda.carritoUi.iniciar({ estado, config, formato });
+    Tienda.secciones.iniciar({ config, formato, whatsapp });
+
+    const carritoUi = Tienda.carritoUi.iniciar({ estado, config, formato, whatsapp });
 
     let rutas = null;
     const productoUi = Tienda.productoUi.iniciar({
       estado,
       config,
       formato,
+      whatsapp,
       alVerPedido: () => carritoUi.abrir(),
       alCerrar: () => { if (rutas) rutas.salirDeProducto(); },
     });

@@ -17,7 +17,11 @@
 .boton--primario:hover { background: var(--color-primario-oscuro); }
 .boton--secundario { background: var(--color-superficie); color: var(--color-texto); border-color: var(--color-borde); }
 .boton--secundario:hover { border-color: var(--color-primario); color: var(--color-primario); }
-.boton--whatsapp { background: var(--color-whatsapp); color: #fff; }
+.boton--whatsapp { background: var(--color-whatsapp); color: #06331a; }
+.boton--acento { background: var(--color-acento); color: var(--color-texto); }
+.boton--acento:hover { background: color-mix(in srgb, var(--color-acento), #fff 25%); }
+.boton--claro { border-color: color-mix(in srgb, #fff, transparent 45%); color: #fff; }
+.boton--claro:hover { border-color: #fff; background: color-mix(in srgb, #fff, transparent 88%); }
 .boton--whatsapp:hover { background: color-mix(in srgb, var(--color-whatsapp), #000 12%); }
 .boton--texto { background: transparent; color: var(--color-texto-suave); min-height: 40px; }
 .boton--texto:hover { color: var(--color-error); }
@@ -55,42 +59,37 @@
 .buscador input::-webkit-search-cancel-button { cursor: pointer; }
 
 /* ---------- Rejilla y tarjetas ---------- */
-.rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
 
-.tarjeta {
-  background: var(--color-superficie); border-radius: var(--radio); overflow: hidden;
-  box-shadow: var(--sombra);
-  transition: transform var(--transicion), box-shadow var(--transicion);
-}
 .tarjeta__enlace { display: block; text-decoration: none; color: inherit; height: 100%; }
-.tarjeta__imagen { position: relative; aspect-ratio: 1; background: var(--color-superficie-suave); }
-.tarjeta__imagen img { width: 100%; height: 100%; object-fit: cover; }
+.tarjeta__imagen { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radio); background: var(--color-superficie-suave); }
+.tarjeta__imagen img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transicion); }
 .tarjeta__etiquetas { position: absolute; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
-.tarjeta__cuerpo { padding: 10px 12px 14px; }
+.tarjeta__cuerpo { padding-top: 10px; }
 .tarjeta__nombre { font-family: var(--fuente-texto); font-weight: 700; font-size: .95rem; line-height: 1.3; }
 .tarjeta__precio { margin-top: 4px; font-weight: 800; color: var(--color-primario); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .tarjeta__precio s { color: var(--color-texto-suave); font-weight: 400; font-size: .85em; }
 .tarjeta--agotado .tarjeta__imagen img { filter: grayscale(.6); opacity: .8; }
 
 @media (hover: hover) {
-  .tarjeta:hover { transform: translateY(-3px); box-shadow: var(--sombra-fuerte); }
+  .tarjeta:hover .tarjeta__imagen img { transform: scale(1.04); }
+  .tarjeta:hover .tarjeta__nombre { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (min-width: 640px) {
-  .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .tarjeta__cuerpo { padding: 14px 16px 18px; }
+  .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
   .tarjeta__nombre { font-size: 1.05rem; }
 }
 @media (min-width: 960px) {
-  .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; }
 }
 
 /* ---------- Etiquetas ---------- */
 .etiqueta {
   display: inline-block; padding: 3px 9px; border-radius: var(--radio-pastilla);
-  font-size: .72rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
+  font-size: .8rem; font-weight: 700;
   background: var(--color-superficie); color: var(--color-texto);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
 }
+.etiqueta::first-letter { text-transform: uppercase; }
 .etiqueta--nuevo { background: var(--color-secundario); color: #fff; }
 .etiqueta--oferta { background: var(--color-acento); color: var(--color-texto); }
 .etiqueta--personalizable { background: var(--color-primario-suave); color: var(--color-primario-oscuro); }
@@ -115,7 +114,7 @@
   background: transparent; overflow: visible;
 }
 .dialogo[open] { display: flex; align-items: flex-end; justify-content: center; }
-.dialogo::backdrop { background: rgba(59, 47, 42, .5); backdrop-filter: blur(2px); }
+.dialogo::backdrop { background: color-mix(in srgb, var(--color-texto), transparent 45%); backdrop-filter: blur(2px); }
 .dialogo__contenido {
   position: relative; width: 100%;
   background: var(--color-superficie);
@@ -158,13 +157,15 @@
 
 /* ---------- Detalle de producto ---------- */
 .producto { display: grid; grid-template-columns: 1fr; }
-.producto__galeria { background: var(--color-superficie-suave); }
-.producto__imagen { width: 100%; aspect-ratio: 1; max-height: 52vh; object-fit: cover; }
-.producto__miniaturas { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; }
+/* En el celular la foto se queda arriba: así se ve cambiar al elegir el color. */
+.producto__galeria { position: sticky; top: 0; z-index: 1; background: var(--color-superficie-suave); }
+.producto__imagen { width: 100%; aspect-ratio: 1; max-height: 40vh; object-fit: cover; }
+@media (max-height: 520px) { .producto__galeria { position: static; } }
+.producto__miniaturas { position: absolute; left: 0; bottom: 0; display: flex; gap: 8px; padding: 10px 12px; max-width: 100%; overflow-x: auto; }
 .producto__miniaturas:empty { display: none; }
 .producto__miniatura {
-  flex: none; width: 56px; height: 56px; padding: 0; border-radius: 10px; overflow: hidden;
-  border: 2px solid transparent; background: none; cursor: pointer;
+  flex: none; width: 52px; height: 52px; padding: 0; border-radius: 10px; overflow: hidden;
+  border: 3px solid #fff; background: none; cursor: pointer;
 }
 .producto__miniatura[aria-current="true"] { border-color: var(--color-primario); }
 .producto__miniatura img { width: 100%; height: 100%; object-fit: cover; }
@@ -174,7 +175,6 @@
 .producto__precio s { color: var(--color-texto-suave); font-weight: 400; font-size: .7em; }
 .producto__descripcion { white-space: pre-line; }
 .producto__detalles { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .92rem; margin: 0; }
-.producto__detalles[hidden] { display: none; }
 .producto__detalles dt { color: var(--color-texto-suave); font-weight: 600; }
 .producto__detalles dd { margin: 0; }
 .producto__acciones { display: grid; gap: 14px; margin-top: 4px; }
@@ -185,7 +185,7 @@
 
 @media (min-width: 760px) {
   .producto { grid-template-columns: 1fr 1fr; }
-  .producto__galeria { position: sticky; top: 0; align-self: start; }
+  .producto__galeria { align-self: start; }
   .producto__imagen { max-height: none; }
   .producto__info { padding: 32px; }
 }
@@ -251,7 +251,6 @@
 .item-carrito__quitar { border: 0; background: none; color: var(--color-texto-suave); text-decoration: underline; cursor: pointer; font-size: .85rem; padding: 4px; }
 .item-carrito__quitar:hover { color: var(--color-error); }
 .carrito__formulario { display: grid; gap: 14px; }
-.carrito__formulario[hidden] { display: none; }
 .campo { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
 .campo input, .campo textarea {
   width: 100%; padding: 11px 14px; font-weight: 400;
@@ -264,6 +263,21 @@
 .carrito__nota { font-size: .85rem; color: var(--color-texto-suave); }
 .carrito__enviado { background: var(--color-secundario-suave); border-radius: var(--radio-chico); padding: 12px 14px; display: grid; gap: 10px; font-size: .95rem; }
 .carrito__alerta { background: color-mix(in srgb, var(--color-error), #fff 88%); color: var(--color-error); border-radius: var(--radio-chico); padding: 12px 14px; font-size: .9rem; }
+
+/* ---------- Mensaje de WhatsApp en pantalla (modo demostración) ---------- */
+.dialogo--mensaje[open] { align-items: center; padding: 16px; }
+.mensaje {
+  width: min(480px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+  padding: 24px; border-radius: var(--radio); display: grid; gap: 14px;
+  animation: aparecer 200ms ease;
+}
+.mensaje h2 { font-size: 1.5rem; padding-right: 44px; }
+.mensaje__chat { background: #e6ddd3; border-radius: var(--radio-chico); padding: 18px 14px; }
+.mensaje__globo {
+  background: #d9fdd3; color: #111b21; border-radius: 10px 0 10px 10px;
+  padding: 10px 12px; margin-left: 8%; white-space: pre-line; overflow-wrap: anywhere;
+  font-size: .95rem; line-height: 1.45;
+}
 
 /* ---------- Aviso emergente ---------- */
 .aviso {
@@ -283,12 +297,11 @@
 .whatsapp-flotante {
   position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
   width: 58px; height: 58px; border-radius: 50%;
-  background: var(--color-whatsapp); color: #fff;
-  display: grid; place-items: center; z-index: 50;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, .4);
+  background: var(--color-whatsapp); color: #06331a;
+  display: grid; place-items: center; z-index: 30;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-texto), transparent 72%);
   transition: transform var(--transicion);
 }
-.whatsapp-flotante[hidden] { display: none; }
 .whatsapp-flotante:hover { transform: scale(1.06); }
 .whatsapp-flotante svg { width: 30px; height: 30px; }
 

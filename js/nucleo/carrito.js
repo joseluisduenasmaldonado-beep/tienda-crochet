@@ -39,7 +39,7 @@
       precio: producto.precio,
       cantidad: aSumar,
       opciones: seleccion,
-      imagen: (producto.imagenes && producto.imagenes[0]) || '',
+      imagen: Tienda.catalogo.fotoDeSeleccion(producto, seleccion),
     }]);
   }
 
@@ -87,14 +87,15 @@
       .map((i) => {
         const producto = productos.find((p) => p.id === i.productoId);
         if (!producto || producto.disponibilidad === 'agotado') return null;
+        const opciones = i.opciones && typeof i.opciones === 'object' ? i.opciones : {};
         return {
           clave: String(i.clave),
           productoId: producto.id,
           nombre: producto.nombre,
           precio: producto.precio,
           cantidad: limitarCantidad(i.cantidad),
-          opciones: i.opciones && typeof i.opciones === 'object' ? i.opciones : {},
-          imagen: producto.imagenes[0] || '',
+          opciones,
+          imagen: Tienda.catalogo.fotoDeSeleccion(producto, opciones),
         };
       })
       .filter(Boolean);
