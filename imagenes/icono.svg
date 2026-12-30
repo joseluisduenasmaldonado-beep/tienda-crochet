@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <circle cx="256" cy="256" r="256" fill="#c4655a"/>
-  <circle cx="256" cy="256" r="150" fill="none" stroke="#fbf6ef" stroke-width="22"/>
-  <path d="M130 210 Q256 150 382 210 M118 262 Q256 200 394 262 M130 316 Q256 256 382 316 M165 366 Q256 316 347 366" fill="none" stroke="#fbf6ef" stroke-width="16" stroke-linecap="round"/>
-  <path d="M370 350 q40 70 120 60" fill="none" stroke="#fbf6ef" stroke-width="16" stroke-linecap="round"/>
+<title>Hebra</title>
+<defs></defs>
+<circle cx="256" cy="256" r="256" fill="#9b2d5a"/><g fill="#fdf3e4" stroke="#cfc3bc" stroke-width="1.5"><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(0 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(36 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(72 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(108 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(144 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(180 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(216 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(252 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(288 256 256)"/><ellipse cx="256" cy="132" rx="40" ry="80" transform="rotate(324 256 256)"/></g><circle cx="256" cy="256" r="54" fill="#f0b429"/><circle cx="256" cy="256" r="30" fill="none" stroke="#b5862a" stroke-width="3" stroke-dasharray="4 3"/>
 </svg>
