@@ -10,8 +10,8 @@ que puedes poner en tu Instagram y compartir por WhatsApp.
 
 ## Paso 1 — Deja lista la carpeta
 
-1. Pon tus datos reales en `datos/config.js` (sobre todo `whatsapp → numero`) y tus piezas en `datos/productos.js`.
-2. Borra los productos de ejemplo y las fotos `ejemplo-*.svg` de `imagenes/productos/`.
+1. Pon tus datos reales en `datos/config.js` (sobre todo `demostracion → activa: false` y `whatsapp → numero`) y tus piezas en `datos/productos.js`.
+2. Borra los productos de ejemplo y los dibujos `.svg` de `imagenes/productos/`.
 3. Haz doble clic en **`PREPARAR-PUBLICACION.cmd`**.
    ✔ Debe terminar con `Listo. Ahora sube la carpeta completa`. Si marca errores, corrígelos y repite.
 
@@ -43,7 +43,7 @@ que puedes poner en tu Instagram y compartir por WhatsApp.
 ## Paso 5 — Que al compartir el enlace salga con foto
 
 1. Guarda una foto bonita de tus piezas como `imagenes/portada.jpg` (horizontal, 1200 × 630 recomendado; en <https://squoosh.app> puedes redimensionar).
-2. Abre `datos/config.js`, busca `publicacion` y escribe tu dirección:
+2. Abre `datos/config.js`, busca `publicacion` y cambia la dirección de muestra por la tuya:
    `url: "https://hebra-crochet.netlify.app",`
 3. Haz doble clic en **`PREPARAR-PUBLICACION.cmd`**. ✔ Dice `Actualizado: index.html…`.
 4. Vuelve a subir la carpeta (Paso 6).
