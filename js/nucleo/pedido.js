@@ -32,7 +32,7 @@
     return '¡Hola' + nombre + '!';
   }
 
-  /** Mensaje con la lista de ítems, total, nombre y notas del cliente. */
+  /** Mensaje con la lista de ítems, total y los datos que haya escrito el cliente. */
   function construirMensajePedido(datos) {
     const items = datos.items || [];
     const cliente = datos.cliente || {};
@@ -57,9 +57,11 @@
     lineas.push('_(El costo de envío se confirma por este medio)_');
 
     const nombre = String(cliente.nombre || '').trim();
+    const ciudad = String(cliente.ciudad || '').trim();
     const notas = String(cliente.notas || '').trim();
-    if (nombre || notas) lineas.push('');
+    if (nombre || ciudad || notas) lineas.push('');
     if (nombre) lineas.push('*Mi nombre:* ' + nombre);
+    if (ciudad) lineas.push('*Ciudad de envío:* ' + ciudad);
     if (notas) lineas.push('*Notas:* ' + notas);
 
     return lineas.join('\n');
@@ -76,6 +78,23 @@
     return personalizado || (saludo(config) + ' Vi tu catálogo y quiero más información 🧶');
   }
 
+  /**
+   * Separa un mensaje en trozos con el formato de WhatsApp (*negrita*, _cursiva_)
+   * para mostrarlo en pantalla tal como lo vería quien lo recibe.
+   */
+  function partirFormato(mensaje) {
+    const texto = String(mensaje ?? '');
+    const trozos = [];
+    let desde = 0;
+    for (const marca of texto.matchAll(/\*([^*\n]+)\*|_([^_\n]+)_/g)) {
+      if (marca.index > desde) trozos.push({ texto: texto.slice(desde, marca.index), estilo: '' });
+      trozos.push(marca[1] ? { texto: marca[1], estilo: 'negrita' } : { texto: marca[2], estilo: 'cursiva' });
+      desde = marca.index + marca[0].length;
+    }
+    if (desde < texto.length) trozos.push({ texto: texto.slice(desde), estilo: '' });
+    return trozos;
+  }
+
   Tienda.pedido = {
     limpiarNumero,
     numeroValido,
@@ -83,5 +102,6 @@
     construirMensajePedido,
     construirMensajeConsulta,
     construirMensajeSaludo,
+    partirFormato,
   };
 })(window.Tienda = window.Tienda || {});

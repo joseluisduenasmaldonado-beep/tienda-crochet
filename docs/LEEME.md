@@ -42,7 +42,8 @@ tienda-crochet/
 ├── imagenes/
 │   ├── productos/             ← 📷 AQUÍ VAN las fotos de las piezas
 │   ├── logo.svg               ← logo (puedes reemplazarlo por logo.png, ver abajo)
-│   ├── portada.jpg            ← 📷 foto que sale al compartir el enlace (tú la agregas)
+│   ├── taller.svg             ← dibujo de "Sobre mí" (puedes poner tu foto)
+│   ├── portada.jpg            ← 📷 foto que sale al compartir el enlace (cámbiala por la tuya)
 │   └── sin-foto.svg           ← marcador cuando una pieza no tiene foto
 │
 ├── index.html, css/, js/      ← el código de la página: NO hace falta tocarlo
@@ -60,7 +61,8 @@ o, mejor, [Visual Studio Code](https://code.visualstudio.com) que te colorea el 
 1. Abre `datos/config.js`.
 2. Cambia los textos que están entre comillas dobles. Cada línea tiene un comentario que explica qué es.
 3. Lo más importante:
-   - `negocio → nombre`: el nombre de la tienda.
+   - `demostracion → activa`: escribe `false`. Mientras diga `true`, la página avisa que es un ejemplo y **los pedidos no te llegan**.
+   - `negocio → nombre`: el nombre de la tienda. También es el que sale tejido en la portada.
    - `whatsapp → numero`: **tu número con indicativo, sin +, sin espacios**. Colombia: `"57"` + tu celular, ej. `"573001234567"`.
    - `redes → instagram`: la dirección completa `https://www.instagram.com/tu_usuario`, o `""` si no tienes.
    - `colores`: si quieres otros colores, cambia los códigos `#rrggbb` (elige en <https://htmlcolorcodes.com>).
@@ -100,14 +102,20 @@ o, mejor, [Visual Studio Code](https://code.visualstudio.com) que te colorea el 
     descripcion: "Bolso de mano tejido en punto margarita con forro interior.",
     imagenes: ["bolso-margarita-1.jpg", "bolso-margarita-2.jpg"],
     opciones: [
-      { nombre: "Color", valores: ["Beige", "Rosa palo", "Verde salvia"] },
+      {
+        nombre: "Color",
+        valores: ["Beige", "Rosa palo", "Verde salvia"],
+        fotos: { "Rosa palo": "bolso-rosa-palo.jpg" },   // opcional: foto al elegir ese color
+        tonos: { "Beige": "#d9bf97", "Rosa palo": "#e09aa5" },   // opcional: círculo de color
+      },
     ],
     disponibilidad: "disponible",   // "disponible" | "a-pedido" | "agotado"
-    tiempoElaboracion: "3 a 5 días",
+    tiempoElaboracion: "",          // solo para piezas a pedido: "5 a 7 días"
     medidas: "28 × 22 cm",
     materiales: "Hilo de algodón 100 %",
     destacado: true,                // true = aparece en "Los favoritos"
     etiquetas: ["nuevo"],           // "nuevo", "oferta", "personalizable" o []
+    palabrasClave: ["cartera"],     // opcional: otras palabras con que la buscarían
   },
 ```
 
@@ -118,7 +126,16 @@ o, mejor, [Visual Studio Code](https://code.visualstudio.com) que te colorea el 
 **Para marcarla agotada:** cambia `disponibilidad: "agotado"` (se ve en gris y no se puede agregar al pedido).
 **Piezas sin opciones** (sin colores ni tallas): deja `opciones: [],`.
 
-Cuando ya tengas tus piezas, **borra los 8 productos de ejemplo** y las fotos `ejemplo-*.svg` de `imagenes/productos/`.
+**Extras de cada opción (todos opcionales).** Escribe cada valor igual que en `valores`:
+
+| Campo | Para qué sirve | Ejemplo |
+|---|---|---|
+| `fotos` | La foto cambia al elegir el color. Los colores sin foto muestran la principal | `fotos: { "Rosa palo": "bolso-rosa-palo.jpg" }` |
+| `tonos` | Círculo de color junto al nombre | `tonos: { "Beige": "#d9bf97" }` |
+| `precios` | Valores que cuestan distinto. Los demás usan el `precio` de la pieza. Solo en una opción por pieza | `precios: { "Doble": 480000 }` |
+| `guia` | Medidas de cada talla | `guia: ["S: pecho de 84 a 88 cm", "M: pecho de 92 a 96 cm"]` |
+
+Cuando ya tengas tus piezas, **borra los 8 productos de ejemplo** y los dibujos `.svg` de `imagenes/productos/`.
 
 ---
 
@@ -126,8 +143,8 @@ Cuando ya tengas tus piezas, **borra los 8 productos de ejemplo** y las fotos `e
 
 - **Logo:** guarda tu logo como `imagenes/logo.png` (cuadrado, fondo transparente o del color de la marca, mínimo 200 × 200).
   Luego abre `index.html` con el Bloc de notas, busca `imagenes/logo.svg` y cámbialo por `imagenes/logo.png`. Para el ícono de la pestaña y del celular, haz lo mismo con `imagenes/icono.svg` → `imagenes/icono.png` (512 × 512).
-- **Foto al compartir el enlace:** guarda una foto bonita como `imagenes/portada.jpg` (1200 × 630 recomendado). Es la que sale en WhatsApp/Instagram cuando alguien pega tu enlace.
-- **Foto de fondo de la portada (opcional):** en `config.js → portada → imagen` escribe `"portada.jpg"` (o cualquier foto que hayas copiado a `imagenes/`).
+- **Foto al compartir el enlace:** reemplaza la de muestra con una tuya, guardada como `imagenes/portada.jpg` (1200 × 630 recomendado). Es la que sale en WhatsApp/Instagram cuando alguien pega tu enlace.
+- **Foto en la portada (opcional):** reemplaza al nombre tejido. En `config.js → portada → imagen` escribe `"portada.jpg"` (o cualquier foto que hayas copiado a `imagenes/`).
 - **Tu foto en "Sobre mí" (opcional):** copia `sobre-mi.jpg` a `imagenes/` y escribe `"sobre-mi.jpg"` en `config.js → sobreMi → imagen`.
 
 ---
@@ -136,7 +153,7 @@ Cuando ya tengas tus piezas, **borra los 8 productos de ejemplo** y las fotos `e
 
 1. El cliente toca una pieza, elige color/talla y cantidad, y pulsa **Agregar al pedido**.
 2. Arriba a la derecha aparece el carrito con el número de piezas.
-3. En el carrito escribe su nombre y notas, y pulsa **Enviar pedido por WhatsApp**.
+3. En el carrito escribe su nombre, ciudad y notas, y pulsa **Enviar pedido por WhatsApp**.
 4. Se abre WhatsApp (la app en el celular, WhatsApp Web en el computador) con este mensaje ya escrito, dirigido a tu número:
 
 ```
@@ -149,7 +166,8 @@ Cuando ya tengas tus piezas, **borra los 8 productos de ejemplo** y las fotos `e
 _(El costo de envío se confirma por este medio)_
 
 *Mi nombre:* Ana Pérez
-*Notas:* Envío a Cali
+*Ciudad de envío:* Cali
+*Notas:* Es para un regalo
 ```
 
 5. Tú respondes por WhatsApp como siempre: confirmas envío, pago y tiempos.
@@ -186,6 +204,7 @@ Sigue **`GUIA-PUBLICAR.md`**: son unos 10 minutos y es gratis.
 | Pantalla "No se pudo leer datos/productos.js" | Falta una coma, comilla o corchete | Doble clic en `VALIDAR.cmd`: te dice la línea |
 | Una pieza muestra "Foto en camino" | El nombre de la foto no coincide | Revisa mayúsculas/minúsculas y la carpeta `imagenes/productos/` |
 | No aparece el botón verde de WhatsApp | El número en `config.js` no es válido | Solo dígitos con indicativo, ej. `"573001234567"` |
+| Al enviar un pedido sale "Así llega el mensaje" y no se abre WhatsApp | La página sigue en modo demostración | En `config.js`, `demostracion → activa: false` |
 | No aparece una categoría | No tiene productos | Las categorías vacías se ocultan solas |
 | Cambié algo y no se ve | El navegador guardó la versión anterior | Recarga con **Ctrl + F5** |
 | Al compartir el enlace no sale foto | Falta `imagenes/portada.jpg` o `publicacion.url` | Ver `GUIA-PUBLICAR.md`, paso 5 |

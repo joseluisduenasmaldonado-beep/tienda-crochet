@@ -1,7 +1,7 @@
 /**
  * Pinta las partes "estáticas" de la página a partir de datos/config.js:
  * título y metadatos, colores, portada, cómo pedir, sobre mí, envíos,
- * pagos, preguntas frecuentes, pie y enlaces de WhatsApp.
+ * pagos, preguntas frecuentes, pie, enlaces de WhatsApp y aviso de demostración.
  */
 (function (Tienda) {
   'use strict';
@@ -9,19 +9,22 @@
   function iniciar(dependencias) {
     const config = dependencias.config;
     const util = Tienda.util;
+    const whatsapp = dependencias.whatsapp;
     const negocio = config.negocio || {};
     const nombre = String(negocio.nombre || 'Mi tienda').trim();
 
     pintarMetadatos(nombre, negocio, config);
     aplicarColores(config.colores);
     pintarTextosDeMarca(nombre, negocio);
-    pintarPortada(config.portada || {}, negocio);
+    pintarPortada(config.portada || {}, negocio, nombre);
     pintarEnlacesWhatsApp(config);
     pintarComoPedir(config.comoPedir);
     pintarSobreMi(config.sobreMi || {});
     pintarEnviosYPagos(config.envios || {}, config.pagos);
     pintarPreguntas(config.preguntas);
     pintarRedes(config.redes || {});
+    pintarDesarrollo(config.desarrollo || {});
+    document.getElementById('demostracion').hidden = !whatsapp.esDemostracion;
     document.getElementById('pie-anio').textContent = String(new Date().getFullYear());
 
     /* ---------- funciones internas ---------- */
@@ -56,7 +59,7 @@
       document.querySelectorAll('[data-negocio-ciudad]').forEach((el) => { el.textContent = String(datosNegocio.ciudad || ''); });
     }
 
-    function pintarPortada(portada, datosNegocio) {
+    function pintarPortada(portada, datosNegocio, nombreNegocio) {
       const titulo = document.querySelector('[data-portada-titulo]');
       const subtitulo = document.querySelector('[data-portada-subtitulo]');
       const boton = document.querySelector('[data-portada-boton]');
@@ -64,31 +67,29 @@
       if (subtitulo) subtitulo.textContent = String(portada.subtitulo || datosNegocio.eslogan || '');
       if (boton && portada.botonTexto) boton.textContent = String(portada.botonTexto);
 
-      const fondo = document.getElementById('portada-fondo');
+      // Con foto, la portada muestra la foto; sin foto (o si no carga), el nombre tejido.
+      const tejido = document.getElementById('portada-tejido');
       const imagen = document.getElementById('portada-imagen');
       const archivo = String(portada.imagen || '').trim();
-      if (fondo && imagen && archivo) {
-        imagen.addEventListener('load', () => { fondo.hidden = false; });
-        imagen.addEventListener('error', () => { fondo.hidden = true; console.warn('No se encontró la foto de portada: imagenes/' + archivo); });
-        imagen.src = util.rutaImagen(archivo);
-      }
+      const tejerNombre = () => {
+        imagen.hidden = true;
+        tejido.replaceChildren(Tienda.tejidoUi.dibujar(Tienda.tejido.tejer(nombreNegocio)));
+      };
+      if (!archivo) { tejerNombre(); return; }
+      imagen.addEventListener('error', () => { tejerNombre(); console.warn('No se encontró la foto de portada: imagenes/' + archivo); });
+      imagen.src = util.rutaImagen(archivo);
+      imagen.hidden = false;
     }
 
     function pintarEnlacesWhatsApp(cfg) {
-      const numero = cfg.whatsapp && cfg.whatsapp.numero;
-      const valido = Tienda.pedido.numeroValido(numero);
-      const enlace = valido ? Tienda.pedido.enlaceWhatsApp(numero, Tienda.pedido.construirMensajeSaludo(cfg)) : '';
+      const mensaje = Tienda.pedido.construirMensajeSaludo(cfg);
       ['enlace-whatsapp-portada', 'whatsapp-flotante', 'pie-whatsapp'].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (valido) {
-          el.href = enlace;
-          el.hidden = false;
-        } else {
-          el.hidden = true;
-        }
+        el.hidden = !whatsapp.disponible;
+        whatsapp.conectar(el, mensaje);
       });
-      if (!valido) console.warn('El número de WhatsApp de datos/config.js no es válido; los botones de WhatsApp quedan ocultos.');
+      if (!whatsapp.disponible) console.warn('El número de WhatsApp de datos/config.js no es válido; los botones de WhatsApp quedan ocultos.');
     }
 
     function pintarComoPedir(pasos) {
@@ -148,6 +149,22 @@
         details.appendChild(util.crear('p', String(p.respuesta), 'pregunta__respuesta'));
         return details;
       }));
+    }
+
+    /** Crédito de quien hizo la página: "Desarrollado por ..." en el pie. */
+    function pintarDesarrollo(desarrollo) {
+      const credito = document.getElementById('pie-desarrollo');
+      const autor = String(desarrollo.nombre || '').trim();
+      credito.hidden = !autor;
+      if (!autor) return;
+      const conEnlace = /^https:\/\//i.test(String(desarrollo.enlace || ''));
+      const firma = util.crear(conEnlace ? 'a' : 'span', autor);
+      if (conEnlace) {
+        firma.href = desarrollo.enlace;
+        firma.target = '_blank';
+        firma.rel = 'noopener';
+      }
+      credito.replaceChildren('Desarrollado por ', firma);
     }
 
     function pintarRedes(redes) {

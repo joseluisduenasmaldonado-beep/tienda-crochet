@@ -1,11 +1,11 @@
 {
-  "name": "Hebra · Tejido a mano, hecho con calma",
+  "name": "Hebra · Crochet hecho a mano",
   "short_name": "Hebra",
-  "description": "Prendas, accesorios y decoración para el hogar tejidos a mano en crochet. Piezas únicas hechas a pedido con hilos de calidad.",
+  "description": "Bolsos, gorros, mantas y muñecos tejidos a mano en crochet. Elige la pieza, el color y la talla, y pide por WhatsApp.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fbf6ef",
-  "theme_color": "#c4655a",
+  "background_color": "#fbf7f3",
+  "theme_color": "#96586f",
   "lang": "es",
   "icons": [
     {

@@ -36,10 +36,10 @@
       clave,
       productoId: producto.id,
       nombre: producto.nombre,
-      precio: producto.precio,
+      precio: Tienda.catalogo.precioDeSeleccion(producto, seleccion),
       cantidad: aSumar,
       opciones: seleccion,
-      imagen: (producto.imagenes && producto.imagenes[0]) || '',
+      imagen: Tienda.catalogo.fotoDeSeleccion(producto, seleccion),
     }]);
   }
 
@@ -56,6 +56,16 @@
 
   function vaciar() {
     return [];
+  }
+
+  /**
+   * Deshace un "Quitar" o un "Vaciar": devuelve los ítems que había, en su orden,
+   * sin perder lo que el cliente haya cambiado o agregado mientras tanto.
+   */
+  function restaurar(items, anteriores) {
+    const actuales = new Map(items.map((i) => [i.clave, i]));
+    const habia = new Set(anteriores.map((i) => i.clave));
+    return anteriores.map((i) => actuales.get(i.clave) || i).concat(items.filter((i) => !habia.has(i.clave)));
   }
 
   function tienePrecio(item) {
@@ -87,14 +97,15 @@
       .map((i) => {
         const producto = productos.find((p) => p.id === i.productoId);
         if (!producto || producto.disponibilidad === 'agotado') return null;
+        const opciones = i.opciones && typeof i.opciones === 'object' ? i.opciones : {};
         return {
           clave: String(i.clave),
           productoId: producto.id,
           nombre: producto.nombre,
-          precio: producto.precio,
+          precio: Tienda.catalogo.precioDeSeleccion(producto, opciones),
           cantidad: limitarCantidad(i.cantidad),
-          opciones: i.opciones && typeof i.opciones === 'object' ? i.opciones : {},
-          imagen: producto.imagenes[0] || '',
+          opciones,
+          imagen: Tienda.catalogo.fotoDeSeleccion(producto, opciones),
         };
       })
       .filter(Boolean);
@@ -107,6 +118,7 @@
     quitar,
     cambiarCantidad,
     vaciar,
+    restaurar,
     total,
     tienePreciosPorConfirmar,
     cantidadTotal,

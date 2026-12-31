@@ -18,12 +18,20 @@
 
 window.TIENDA_CONFIG = {
 
+  // ----------------------------------------------------------- DEMOSTRACIÓN
+  demostracion: {
+    // true  = página de muestra: avisa arriba que es un ejemplo y los pedidos se
+    //         muestran en pantalla, sin enviarse a nadie.
+    // false = tienda real: los botones abren WhatsApp con el número de más abajo.
+    activa: true,
+  },
+
   // ---------------------------------------------------------------- NEGOCIO
   negocio: {
     nombre: "Hebra",
-    eslogan: "Tejido a mano, hecho con calma",
+    eslogan: "Crochet hecho a mano",
     // Descripción corta: la usan Google y WhatsApp cuando alguien comparte el enlace.
-    descripcion: "Prendas, accesorios y decoración para el hogar tejidos a mano en crochet. Piezas únicas hechas a pedido con hilos de calidad.",
+    descripcion: "Bolsos, gorros, mantas y muñecos tejidos a mano en crochet. Elige la pieza, el color y la talla, y pide por WhatsApp.",
     ciudad: "Bogotá, Colombia",
   },
 
@@ -32,15 +40,16 @@ window.TIENDA_CONFIG = {
     // Número con el indicativo del país y SIN el signo +, sin espacios ni guiones.
     // Colombia: 57 seguido de tu celular de 10 dígitos. Ejemplo: "573001234567"
     // México: 521 + 10 dígitos. España: 34 + 9 dígitos. Argentina: 549 + número.
-    numero: "573001234567",
+    // Puede quedar "" solo mientras demostracion → activa sea true.
+    numero: "",
     // Mensaje que aparece ya escrito cuando alguien toca el botón verde de WhatsApp.
-    saludo: "¡Hola! Vi tu catálogo de crochet y quiero más información 🧶",
+    saludo: "¡Hola! Vi tu catálogo de crochet y quiero más información.",
   },
 
   // ------------------------------------------------------------------ REDES
   redes: {
     // Escribe la dirección completa (empieza por https://). Deja "" si no tienes.
-    instagram: "https://www.instagram.com/tu_usuario",
+    instagram: "",
     facebook: "",
     tiktok: "",
   },
@@ -55,39 +64,40 @@ window.TIENDA_CONFIG = {
   // ------------------------------------------------------------- CATEGORÍAS
   // El "id" es lo que escribes en cada producto (datos/productos.js).
   // Solo minúsculas, sin tildes ni espacios. El orden aquí es el orden en la página.
+  // "icono" es opcional: un emoji que sale antes del nombre, por ejemplo "🧸".
   categorias: [
-    { id: "prendas",    nombre: "Prendas",    icono: "🧥" },
-    { id: "accesorios", nombre: "Accesorios", icono: "👜" },
-    { id: "hogar",      nombre: "Hogar",      icono: "🏡" },
-    { id: "amigurumis", nombre: "Amigurumis", icono: "🧸" },
+    { id: "prendas",    nombre: "Prendas",    icono: "" },
+    { id: "accesorios", nombre: "Accesorios", icono: "" },
+    { id: "hogar",      nombre: "Hogar",      icono: "" },
+    { id: "amigurumis", nombre: "Amigurumis", icono: "" },
   ],
 
   // ---------------------------------------------------------------- PORTADA
   portada: {
-    titulo: "Piezas únicas tejidas a mano",
-    subtitulo: "Prendas, accesorios y detalles para tu hogar hechos en crochet, con hilos de calidad y mucho cariño.",
+    titulo: "Tejido a mano, en tu color y a tu medida",
+    subtitulo: "Bolsos, gorros, mantas y muñecos en crochet. Eliges la pieza, el color y la talla, y el pedido llega por WhatsApp.",
     botonTexto: "Ver catálogo",
-    // Foto de fondo (opcional). Cópiala en la carpeta imagenes/ y escribe aquí su nombre,
-    // por ejemplo "portada.jpg". Deja "" para usar el fondo de colores.
+    // Foto (opcional). Cópiala en la carpeta imagenes/ y escribe aquí su nombre, por
+    // ejemplo "portada.jpg". Con "" aparece el nombre de tu tienda tejido en crochet.
     imagen: "",
   },
 
   // --------------------------------------------------------------- SOBRE MÍ
   sobreMi: {
-    titulo: "Hola, soy quien teje detrás de Hebra",
+    titulo: "Un taller pequeño, una pieza a la vez",
     parrafos: [
-      "Aprendí crochet de mi abuela y desde entonces no he soltado la aguja. Cada pieza la tejo a mano, puntada a puntada, en mi taller.",
-      "Trabajo con hilos de algodón y lanas suaves, y me encanta hacer piezas personalizadas: elige el color, la talla o el detalle que quieras.",
+      "En Hebra no hay máquinas de tejer: cada pieza sale de una aguja de crochet y un ovillo. Un gorro toma dos tardes; una manta doble, casi tres semanas.",
+      "Por eso las piezas grandes se hacen a pedido. Así la talla es la tuya, el color es el que elegiste y no se teje de más.",
     ],
     // Tu foto (opcional). Cópiala en la carpeta imagenes/ y escribe su nombre, ej. "sobre-mi.jpg".
-    imagen: "",
+    imagen: "taller.svg",
   },
 
   // ------------------------------------------------------------- CÓMO PEDIR
   comoPedir: [
-    { titulo: "Elige tus piezas",             texto: "Explora el catálogo y agrega lo que te guste a tu pedido. En cada pieza puedes elegir color o talla." },
-    { titulo: "Envía el pedido por WhatsApp", texto: "Al tocar 'Enviar pedido' se abre WhatsApp con tu lista ya escrita. Solo tienes que enviarla." },
-    { titulo: "Confirmamos y tejemos",        texto: "Te confirmo disponibilidad, tiempo de elaboración y costo de envío. Luego empiezo a tejer tu pedido." },
+    { titulo: "Elige tus piezas",             texto: "Abre una pieza, escoge color y talla y agrégala. Puedes juntar varias en el mismo pedido." },
+    { titulo: "Envía el pedido por WhatsApp", texto: "La lista sale ya escrita, con cantidades y total. Solo falta tocar enviar." },
+    { titulo: "Confirmamos y tejemos",        texto: "Te respondo con el tiempo de entrega y el costo del envío. Con el abono empiezo a tejer." },
   ],
 
   // ------------------------------------------------------------------ ENVÍOS
@@ -105,15 +115,20 @@ window.TIENDA_CONFIG = {
   preguntas: [
     {
       pregunta: "¿Cuánto tarda mi pedido?",
-      respuesta: "Las piezas disponibles se envían en 1 a 2 días hábiles. Las que se hacen a pedido tardan entre 5 y 15 días según el tamaño; el tiempo exacto aparece en cada producto.",
+      respuesta: "Las piezas disponibles se envían en 1 a 2 días hábiles. Las que se hacen a pedido tardan entre 7 y 20 días según el tamaño; el tiempo exacto aparece en cada pieza.",
     },
     {
       pregunta: "¿Puedo pedir un color o tamaño diferente?",
-      respuesta: "¡Claro! Casi todas las piezas se pueden personalizar. Escríbelo en las notas del pedido o cuéntame por WhatsApp.",
+      respuesta: "Sí, en las piezas marcadas como personalizables. Escríbelo en las notas del pedido y te confirmo si hay hilo de ese color.",
     },
     {
       pregunta: "¿Cómo cuido mis tejidos?",
       respuesta: "Lávalos a mano con agua fría y jabón suave, no los retuerzas y sécalos en horizontal a la sombra.",
+    },
+    {
+      // Texto de ejemplo: escribe tu propia política y revisa que cumpla la ley de tu país.
+      pregunta: "¿Puedo cambiar una pieza?",
+      respuesta: "Sí. Si la talla no te queda, escríbeme en los 5 días siguientes a recibirla, sin usar, y la cambiamos. Las tejidas con tus medidas se ajustan sin costo la primera vez.",
     },
     {
       pregunta: "¿Necesito pagar por adelantado?",
@@ -126,19 +141,27 @@ window.TIENDA_CONFIG = {
     // Dirección donde quedó publicada la página (la sabrás al terminar docs/GUIA-PUBLICAR.md).
     // Ejemplo: "https://hebra.netlify.app". Sirve para que al compartir el enlace por
     // WhatsApp salga la foto. Deja "" mientras no esté publicada.
-    url: "",
+    url: "https://joseluisduenasmaldonado-beep.github.io/tienda-crochet",
     // Foto que aparece al compartir el enlace. Cópiala en la carpeta imagenes/.
     // JPG o PNG, idealmente de 1200 × 630 píxeles.
     imagenCompartir: "portada.jpg",
   },
 
+  // ------------------------------------------------------------- DESARROLLO
+  // Crédito de quien hizo la página, en el pie. Deja nombre: "" para quitarlo.
+  desarrollo: {
+    nombre: "NEW TECH",
+    enlace: "https://github.com/joseluisduenasmaldonado-beep",
+  },
+
   // ----------------------------------------------------------------- COLORES
   // Usa códigos de color de 6 cifras (#rrggbb). Puedes elegirlos en https://htmlcolorcodes.com
+  // El primario lleva letra blanca encima: elige uno oscuro o intenso.
   colores: {
-    primario: "#c4655a",    // botones y precios (terracota)
-    secundario: "#7d9b84",  // detalles y etiquetas (verde salvia)
-    acento: "#e8c07a",      // toques cálidos (mostaza suave)
-    fondo: "#fbf6ef",       // fondo de la página (crema)
-    texto: "#3b2f2a",       // color del texto (café oscuro)
+    primario: "#96586f",    // portada, botones y precios (malva)
+    secundario: "#55776b",  // detalles y etiquetas (salvia)
+    acento: "#f0cf94",      // botón principal y ofertas (mantequilla)
+    fondo: "#fbf7f3",       // fondo de la página (crema)
+    texto: "#43343f",       // color del texto (ciruela suave)
   },
 };

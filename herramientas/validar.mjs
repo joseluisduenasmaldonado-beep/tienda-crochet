@@ -78,10 +78,19 @@ function validarConfig(config) {
     error('config.js → negocio.nombre: escribe el nombre de la tienda entre comillas.');
   }
 
+  const demostracion = config.demostracion || {};
+  if (demostracion.activa !== undefined && typeof demostracion.activa !== 'boolean') {
+    error('config.js → demostracion.activa: debe ser true o false (sin comillas).');
+  }
+  const esDemostracion = demostracion.activa === true;
+  if (esDemostracion) {
+    aviso('config.js → demostracion.activa: la página está en modo demostración y los pedidos no se envían. En una tienda real escribe false.');
+  }
+
   const numero = config.whatsapp && config.whatsapp.numero;
   const digitos = String(numero ?? '').replace(/\D/g, '');
   if (!esTextoNoVacio(numero)) {
-    error('config.js → whatsapp.numero: falta el número. Ejemplo: "573001234567".');
+    if (!esDemostracion) error('config.js → whatsapp.numero: falta el número. Ejemplo: "573001234567".');
   } else if (String(numero) !== digitos) {
     error(`config.js → whatsapp.numero: escríbelo solo con dígitos, sin +, espacios ni guiones. Debería quedar "${digitos}".`);
   } else if (digitos.length < 8 || digitos.length > 15) {
@@ -146,6 +155,11 @@ function validarConfig(config) {
     error('config.js → publicacion.url: debe empezar por https:// (ej. "https://hebra.netlify.app") o quedar "".');
   }
 
+  const creditos = config.desarrollo;
+  if (creditos && esTextoNoVacio(creditos.enlace) && !/^https:\/\/\S+$/i.test(creditos.enlace)) {
+    error('config.js → desarrollo.enlace: debe empezar por https:// o quedar "".');
+  }
+
   if (Array.isArray(config.preguntas)) {
     config.preguntas.forEach((p, i) => {
       if (!p || !esTextoNoVacio(p.pregunta) || !esTextoNoVacio(p.respuesta)) {
@@ -172,6 +186,25 @@ function validarProductos(productos, config) {
   const fotosRealesMinusculas = new Map([...fotosReales.keys()].map((n) => [n.toLowerCase(), n]));
   const ids = new Set();
   const fotosUsadas = new Set();
+
+  function validarFoto(nombre, donde) {
+    if (!esTextoNoVacio(nombre)) { error(`${donde}: hay una foto sin nombre.`); return; }
+    if (/^(https?:)?\/\//i.test(nombre)) return; // URL externa: no se valida en disco
+    if (fotosUsadas.has(nombre)) return; // ya revisada
+    fotosUsadas.add(nombre);
+    if (fotosReales.has(nombre)) {
+      if (fotosReales.get(nombre) > TAMANO_FOTO_AVISO) {
+        aviso(`${donde}: la foto "${nombre}" pesa ${Math.round(fotosReales.get(nombre) / 1024)} KB; conviene reducirla a menos de 300 KB para que cargue rápido en celulares.`);
+      }
+    } else if (fotosRealesMinusculas.has(nombre.toLowerCase())) {
+      error(`${donde}: la foto "${nombre}" existe pero con otras mayúsculas/minúsculas ("${fotosRealesMinusculas.get(nombre.toLowerCase())}"). En internet eso cuenta como otro archivo: escribe el nombre exactamente igual.`);
+    } else {
+      error(`${donde}: no encuentro la foto imagenes/productos/${nombre}.`);
+    }
+    if (/[^a-z0-9._-]/.test(nombre)) {
+      aviso(`${donde}: la foto "${nombre}" tiene espacios, tildes o mayúsculas. Funciona, pero es más seguro usar solo minúsculas, números y guiones.`);
+    }
+  }
 
   productos.forEach((p, i) => {
     const donde = `productos.js → producto ${i + 1}${p && p.nombre ? ` ("${p.nombre}")` : ''}`;
@@ -206,23 +239,7 @@ function validarProductos(productos, config) {
       error(`${donde}: "imagenes" debe ser una lista entre corchetes, por ejemplo ["foto-1.jpg"].`);
     } else if (Array.isArray(p.imagenes)) {
       if (p.imagenes.length === 0) aviso(`${donde}: no tiene fotos; se mostrará el marcador "Foto en camino".`);
-      p.imagenes.forEach((nombre) => {
-        if (!esTextoNoVacio(nombre)) { error(`${donde}: hay una foto sin nombre en "imagenes".`); return; }
-        if (/^(https?:)?\/\//i.test(nombre)) return; // URL externa: no se valida en disco
-        fotosUsadas.add(nombre);
-        if (fotosReales.has(nombre)) {
-          if (fotosReales.get(nombre) > TAMANO_FOTO_AVISO) {
-            aviso(`${donde}: la foto "${nombre}" pesa ${Math.round(fotosReales.get(nombre) / 1024)} KB; conviene reducirla a menos de 300 KB para que cargue rápido en celulares.`);
-          }
-        } else if (fotosRealesMinusculas.has(nombre.toLowerCase())) {
-          error(`${donde}: la foto "${nombre}" existe pero con otras mayúsculas/minúsculas ("${fotosRealesMinusculas.get(nombre.toLowerCase())}"). En internet eso cuenta como otro archivo: escribe el nombre exactamente igual.`);
-        } else {
-          error(`${donde}: no encuentro la foto imagenes/productos/${nombre}.`);
-        }
-        if (/[^a-z0-9._-]/.test(nombre)) {
-          aviso(`${donde}: la foto "${nombre}" tiene espacios, tildes o mayúsculas. Funciona, pero es más seguro usar solo minúsculas, números y guiones.`);
-        }
-      });
+      p.imagenes.forEach((nombre) => validarFoto(nombre, donde));
     }
 
     if (p.opciones !== undefined && !Array.isArray(p.opciones)) {
@@ -231,8 +248,35 @@ function validarProductos(productos, config) {
       p.opciones.forEach((o, j) => {
         if (!o || !esTextoNoVacio(o.nombre) || !Array.isArray(o.valores) || o.valores.length === 0) {
           error(`${donde}: la opción ${j + 1} necesita "nombre" y una lista "valores" con al menos un valor.`);
+          return;
         }
+        Object.entries(o.fotos || {}).forEach(([valor, nombre]) => {
+          if (!o.valores.includes(valor)) error(`${donde}: en "fotos" de ${o.nombre} aparece "${valor}", que no está en sus valores (${o.valores.join(', ')}).`);
+          validarFoto(nombre, donde);
+        });
+        ['tonos', 'precios'].forEach((campo) => Object.keys(o[campo] || {}).forEach((valor) => {
+          if (!o.valores.includes(valor)) error(`${donde}: en "${campo}" de ${o.nombre} aparece "${valor}", que no está en sus valores (${o.valores.join(', ')}).`);
+        }));
+        Object.entries(o.tonos || {}).forEach(([valor, tono]) => {
+          if (!/^#[0-9a-f]{6}$/i.test(tono)) error(`${donde}: el tono de "${valor}" debe ser un código como "#d9bf97".`);
+        });
+        Object.entries(o.precios || {}).forEach(([valor, precio]) => {
+          if (typeof precio !== 'number' || !Number.isFinite(precio) || precio < 0) error(`${donde}: el precio de "${valor}" debe ser un número sin comillas ni puntos (ej. 480000).`);
+        });
+        if (o.guia !== undefined && !(Array.isArray(o.guia) && o.guia.every(esTextoNoVacio))) error(`${donde}: "guia" de ${o.nombre} debe ser una lista de textos, por ejemplo ["S: pecho de 84 a 88 cm"].`);
       });
+    }
+
+    if (Array.isArray(p.opciones) && p.opciones.filter((o) => o && o.precios).length > 1) {
+      error(`${donde}: solo una opción puede llevar "precios"; con dos no se sabría cuál cobrar.`);
+    }
+
+    if (p.palabrasClave !== undefined && !(Array.isArray(p.palabrasClave) && p.palabrasClave.every(esTextoNoVacio))) {
+      error(`${donde}: "palabrasClave" debe ser una lista de textos, por ejemplo ["saco", "suéter"].`);
+    }
+
+    if (p.disponibilidad === 'a-pedido' && !esTextoNoVacio(p.tiempoElaboracion)) {
+      aviso(`${donde}: se hace a pedido y no dice cuánto tarda; llena "tiempoElaboracion".`);
     }
 
     if (p.disponibilidad !== undefined && !DISPONIBILIDADES.includes(p.disponibilidad)) {

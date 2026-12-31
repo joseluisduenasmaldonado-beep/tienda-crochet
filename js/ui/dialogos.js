@@ -21,8 +21,17 @@
     });
   }
 
+  const orden = [];
+
+  /** El diálogo abierto que está encima de los demás, o null. */
+  function superior() {
+    return orden.filter((d) => d.open).pop() || null;
+  }
+
   function abrir(dialogo) {
     if (dialogo.open) return;
+    if (orden.includes(dialogo)) orden.splice(orden.indexOf(dialogo), 1);
+    orden.push(dialogo);
     document.body.classList.add('sin-scroll');
     dialogo.showModal();
   }
@@ -31,5 +40,5 @@
     if (dialogo.open) dialogo.close();
   }
 
-  Tienda.dialogos = { preparar, abrir, cerrar };
+  Tienda.dialogos = { preparar, abrir, cerrar, superior };
 })(window.Tienda = window.Tienda || {});

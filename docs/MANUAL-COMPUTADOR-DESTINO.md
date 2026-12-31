@@ -64,7 +64,7 @@ Windows marca todo lo que llega de internet y puede impedir que los botones `.cm
 4. Toca una pieza → elige un color → **Agregar al pedido**. ✔ Arriba a la derecha el carrito muestra un **1**.
 5. Toca el carrito. ✔ Ves la pieza, el total y el botón verde **"Enviar pedido por WhatsApp"**.
 
-> ⚠️ **No pulses todavía el botón verde**: el número de WhatsApp que viene de ejemplo no es el tuyo. Lo cambias en el paso 6.
+6. Pulsa el botón verde. ✔ Aparece **"Así llega el mensaje"** con el pedido escrito. La tienda viene en modo demostración: no se envía nada hasta que la configures en el paso 6.
 
 Si el navegador que se abrió es muy antiguo y la página se ve rota, instala Google Chrome desde <https://www.google.com/chrome> y vuelve a hacer doble clic en `ABRIR.cmd`.
 
@@ -78,7 +78,7 @@ Sirve para que `VALIDAR.cmd` revise tus datos y `PREPARAR-PUBLICACION.cmd` prepa
 2. Pulsa el botón grande que dice **LTS** (recomendado). Se descarga `node-vXX-x64.msi`.
 3. Abre el archivo descargado. En el instalador: **Next** → acepta la licencia → **Next** → **Next** → **Next** → **Install** (di *Sí* si Windows pide permiso) → **Finish**.
 4. Comprobación: en `tienda-crochet` haz doble clic en **`VALIDAR.cmd`**.
-   ✔ Aparece una ventana negra que termina con **`✔ Todo en orden: 8 producto(s) en 4 categoría(s).`** y un aviso de que el WhatsApp es el de ejemplo.
+   ✔ Aparece una ventana negra que termina con **`✔ Todo en orden: 8 producto(s) en 4 categoría(s).`** y un aviso de que la página está en modo demostración.
    ✖ Si dice *"hace falta Node.js"*, cierra la ventana, reinicia el computador y prueba de nuevo.
 
 ---
@@ -90,11 +90,11 @@ Necesitas un editor de texto. Sirve el **Bloc de notas** que ya trae Windows. Me
 > ⚠️ **Nunca** edites estos archivos con **Word** ni **WordPad**: cambian las comillas rectas `"` por comillas curvas `“ ”` y la página deja de funcionar.
 
 1. Entra a la carpeta `datos`. Clic derecho en **`config.js`** → **Abrir con** → **Bloc de notas** (o *Visual Studio Code*).
-2. Busca la línea `numero: "573001234567",` y cambia el número por el tuyo: **indicativo del país + tu celular, sin +, sin espacios**.
+2. Al principio, en `demostracion`, cambia `activa: true,` por `activa: false,`. Luego busca la línea `numero: "",` y escribe tu número entre las comillas: **indicativo del país + tu celular, sin +, sin espacios**.
    Colombia: `57` + 10 dígitos → `"573101234567"`.
-3. Unas líneas más arriba, en `nombre: "Hebra",` escribe el nombre de tu tienda.
+3. En `nombre: "Hebra",` escribe el nombre de tu tienda.
 4. Guarda con **Ctrl + S**. Si el Bloc de notas pregunta la codificación, elige **UTF-8**.
-5. Doble clic en **`VALIDAR.cmd`**. ✔ `Todo en orden`, ya sin el aviso del número de ejemplo.
+5. Doble clic en **`VALIDAR.cmd`**. ✔ `Todo en orden`, ya sin el aviso de demostración.
 6. Doble clic en **`ABRIR.cmd`** (o recarga con **F5**). ✔ Arriba a la izquierda sale el nombre de tu tienda.
 7. **Prueba real:** agrega una pieza al pedido, abre el carrito y pulsa **"Enviar pedido por WhatsApp"**.
    ✔ Se abre WhatsApp (o WhatsApp Web) con el mensaje escrito y tu número como destinatario. Envíalo: te llegará a tu propio celular. Así se verá cada pedido.
@@ -111,7 +111,7 @@ Sigue **`LEEME.md` → sección 4** (también está en `AYUDA.html`). Resumen:
 2. Cópialas a `imagenes/productos/`.
 3. En `datos/productos.js` copia la plantilla que está arriba del archivo, pégala y rellena los campos.
 4. **`VALIDAR.cmd`** → ✔ `Todo en orden`. → **F5** en la página.
-5. Cuando tengas las tuyas, borra los 8 productos de ejemplo y las fotos `ejemplo-*.svg`.
+5. Cuando tengas las tuyas, borra los 8 productos de ejemplo y los dibujos `.svg`.
 
 ---
 

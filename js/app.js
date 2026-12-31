@@ -53,27 +53,44 @@
       if (actual.carrito !== anterior.carrito) Tienda.almacen.guardar('carrito', actual.carrito);
     });
 
-    Tienda.secciones.iniciar({ config, formato });
+    const whatsapp = Tienda.whatsapp.iniciar({ config });
 
-    const carritoUi = Tienda.carritoUi.iniciar({ estado, config, formato });
+    Tienda.cabecera.iniciar();
+    Tienda.secciones.iniciar({ config, formato, whatsapp });
 
     let rutas = null;
+    const carritoUi = Tienda.carritoUi.iniciar({
+      estado,
+      config,
+      formato,
+      whatsapp,
+      alCerrar: () => { if (rutas) rutas.salirDePedido(); },
+    });
+
     const productoUi = Tienda.productoUi.iniciar({
       estado,
       config,
       formato,
-      alVerPedido: () => carritoUi.abrir(),
+      whatsapp,
+      alVerPedido: () => rutas.abrirPedido(),
       alCerrar: () => { if (rutas) rutas.salirDeProducto(); },
     });
 
     Tienda.catalogoUi.iniciar({ estado, config, formato });
 
     rutas = Tienda.rutas.iniciar({
-      alProducto: (id) => productoUi.abrir(id),
-      alSalirDeProducto: () => productoUi.cerrar(),
+      alProducto: (id) => {
+        carritoUi.cerrar();
+        productoUi.abrir(id);
+      },
+      alPedido: () => {
+        productoUi.cerrar();
+        carritoUi.abrir();
+      },
+      alSalir: () => [whatsapp, carritoUi, productoUi].forEach((dialogo) => dialogo.cerrar()),
     });
 
-    document.getElementById('boton-carrito').addEventListener('click', () => carritoUi.abrir());
+    document.getElementById('boton-carrito').addEventListener('click', () => rutas.abrirPedido());
   }
 
   document.addEventListener('DOMContentLoaded', () => {

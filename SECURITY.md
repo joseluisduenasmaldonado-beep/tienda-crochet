@@ -18,6 +18,7 @@ fuera la mayoría de los ataques; lo que queda por cuidar es el contenido y la p
 | Enlaces externos con `target="_blank" rel="noopener"` | `index.html` |
 | Redes sociales solo se muestran si la URL empieza por `http(s)://` (bloquea `javascript:`) | `js/ui/secciones.js` |
 | El mensaje de WhatsApp se codifica con `encodeURIComponent` y el número se limpia a solo dígitos | `js/nucleo/pedido.js` |
+| En modo demostración ningún botón enlaza a WhatsApp: el pedido se muestra en pantalla y no sale del navegador | `js/ui/whatsapp.js` |
 | `VALIDAR.cmd` frena fotos que guardan la ubicación GPS donde se tomaron | `herramientas/ubicacion-fotos.mjs` |
 | HTTPS forzado por GitHub Pages | Settings → Pages |
 | Escaneo de secretos con push protection, Dependabot para las actions y CodeQL en cada PR | `.github/` |
