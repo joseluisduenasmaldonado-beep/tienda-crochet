@@ -161,14 +161,15 @@ describe('pedido', () => {
     let items = Tienda.carrito.agregar([], bolso, { Color: 'Beige' }, 2);
     items = Tienda.carrito.agregar(items, gorro, {}, 1);
     const mensaje = Tienda.pedido.construirMensajePedido({
-      items, cliente: { nombre: 'Ana', notas: 'Envío a Cali' }, config, formato,
+      items, cliente: { nombre: 'Ana', ciudad: 'Cali', notas: 'Para regalo' }, config, formato,
     });
     assert.match(mensaje, /¡Hola Hebra!/);
     assert.match(mensaje, /1\. Bolso \(Color: Beige\) × 2 — \$ 190\.000/);
     assert.match(mensaje, /2\. Gorro × 1 — \$ 48\.000/);
     assert.match(mensaje, /\*Total productos:\* \$ 238\.000/);
     assert.match(mensaje, /\*Mi nombre:\* Ana/);
-    assert.match(mensaje, /\*Notas:\* Envío a Cali/);
+    assert.match(mensaje, /\*Ciudad de envío:\* Cali/);
+    assert.match(mensaje, /\*Notas:\* Para regalo/);
   });
   test('con productos sin precio muestra subtotal y aviso', () => {
     let items = Tienda.carrito.agregar([], gorro, {}, 1);
@@ -210,6 +211,82 @@ describe('foto según la opción elegida', () => {
     const items = Tienda.carrito.agregar([], gorroConFotos, { Talla: 'S', Color: 'Vino' }, 1);
     assert.equal(items[0].imagen, 'gorro-vino.jpg');
     assert.equal(Tienda.carrito.sincronizar(items, [gorroConFotos])[0].imagen, 'gorro-vino.jpg');
+  });
+});
+
+describe('búsqueda como la escribe un cliente', () => {
+  const crudos = [
+    { id: 'gorro', nombre: 'Gorro Nube', categoria: 'prendas', opciones: [{ nombre: 'Color', valores: ['Vino'] }] },
+    { id: 'manta', nombre: 'Manta Abrazo', categoria: 'hogar', opciones: [{ nombre: 'Color', valores: ['Terracota'] }] },
+    { id: 'oso', nombre: 'Osito', categoria: 'amigurumis', palabrasClave: ['peluche'], opciones: [{ nombre: 'Bufanda', valores: ['Rojo', 'Azul'] }] },
+    { id: 'cardigan', nombre: 'Cárdigan', categoria: 'prendas', opciones: [{ nombre: 'Color', valores: ['Camel'] }] },
+  ];
+  const productos = Tienda.catalogo.normalizarCatalogo(crudos);
+  const buscar = (busqueda) => Array.from(
+    Tienda.catalogo.filtrar(productos, { busqueda, categorias: [{ id: 'hogar', nombre: 'Casa y decoración' }] }), (p) => p.id);
+
+  test('no distingue plural ni género', () => {
+    assert.deepEqual(buscar('gorros'), ['gorro']);
+    assert.deepEqual(buscar('gorra'), ['gorro']);
+    assert.deepEqual(buscar('MANTAS'), ['manta']);
+  });
+  test('encuentra por color, palabra clave y nombre de la categoría', () => {
+    assert.deepEqual(buscar('rojo'), ['oso']);
+    assert.deepEqual(buscar('azules'), ['oso']);
+    assert.deepEqual(buscar('manta terracota'), ['manta']);
+    assert.deepEqual(buscar('peluches'), ['oso']);
+    assert.deepEqual(buscar('decoración'), ['manta']);
+  });
+  test('no confunde palabras parecidas', () => {
+    assert.deepEqual(buscar('cama'), []);
+    assert.deepEqual(buscar('gorro rojo'), []);
+  });
+});
+
+describe('precio según la opción', () => {
+  const manta = Tienda.catalogo.normalizarProducto({
+    id: 'm', nombre: 'Manta', precio: 320000,
+    opciones: [
+      { nombre: 'Tamaño', valores: ['Individual', 'Doble'], precios: { Doble: 480000, Enorme: 1 } },
+      { nombre: 'Color', valores: ['Crema'], tonos: { Crema: '#efe1c3', Otro: '#000000' }, guia: ['Crema: natural', ''] },
+    ],
+  });
+  test('cobra el valor elegido y, si no tiene precio propio, el del producto', () => {
+    assert.equal(Tienda.catalogo.precioDeSeleccion(manta, { Tamaño: 'Doble' }), 480000);
+    assert.equal(Tienda.catalogo.precioDeSeleccion(manta, { Tamaño: 'Individual' }), 320000);
+    assert.equal(Tienda.catalogo.precioDeSeleccion(manta, {}), 320000);
+  });
+  test('antes de elegir muestra el menor y avisa que varía', () => {
+    assert.deepEqual({ ...Tienda.catalogo.precioInicial(manta) }, { precio: 320000, varia: true });
+    assert.deepEqual({ ...Tienda.catalogo.precioInicial(bolso) }, { precio: 95000, varia: false });
+    assert.deepEqual({ ...Tienda.catalogo.precioInicial(luna) }, { precio: null, varia: false });
+  });
+  test('llega al carrito, al total y sobrevive a la sincronización', () => {
+    const items = Tienda.carrito.agregar([], manta, { Tamaño: 'Doble', Color: 'Crema' }, 2);
+    assert.equal(Tienda.carrito.total(items), 960000);
+    assert.equal(Tienda.carrito.sincronizar(items, [manta])[0].precio, 480000);
+  });
+  test('descarta tonos, precios y guías que no corresponden', () => {
+    assert.deepEqual(Object.keys(manta.opciones[0].precios), ['Doble']);
+    assert.deepEqual(Object.keys(manta.opciones[1].tonos), ['Crema']);
+    assert.equal(manta.opciones[1].guia.length, 1);
+  });
+});
+
+describe('deshacer en el carrito', () => {
+  const dos = Tienda.carrito.agregar(Tienda.carrito.agregar([], bolso, { Color: 'Beige' }, 1), gorro, {}, 2);
+  const claves = (items) => Array.from(items, (i) => i.clave + '×' + i.cantidad);
+
+  test('devuelve la pieza quitada a su lugar', () => {
+    const sinBolso = Tienda.carrito.quitar(dos, dos[0].clave);
+    assert.deepEqual(claves(Tienda.carrito.restaurar(sinBolso, dos)), claves(dos));
+    assert.deepEqual(claves(Tienda.carrito.restaurar([], dos)), claves(dos));
+  });
+  test('respeta lo que cambió después de quitar', () => {
+    let items = Tienda.carrito.quitar(dos, dos[0].clave);
+    items = Tienda.carrito.cambiarCantidad(items, 'gorro', 5);
+    items = Tienda.carrito.agregar(items, luna, {}, 1);
+    assert.deepEqual(claves(Tienda.carrito.restaurar(items, dos)), ['bolso|Color=Beige×1', 'gorro×5', 'luna×1']);
   });
 });
 

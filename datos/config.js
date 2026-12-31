@@ -87,7 +87,7 @@ window.TIENDA_CONFIG = {
     titulo: "Un taller pequeño, una pieza a la vez",
     parrafos: [
       "En Hebra no hay máquinas de tejer: cada pieza sale de una aguja de crochet y un ovillo. Un gorro toma dos tardes; una manta doble, casi tres semanas.",
-      "Por eso casi todo se hace a pedido. Así la talla es la tuya, el color es el que elegiste y no se teje de más.",
+      "Por eso las piezas grandes se hacen a pedido. Así la talla es la tuya, el color es el que elegiste y no se teje de más.",
     ],
     // Tu foto (opcional). Cópiala en la carpeta imagenes/ y escribe su nombre, ej. "sobre-mi.jpg".
     imagen: "taller.svg",
@@ -115,7 +115,7 @@ window.TIENDA_CONFIG = {
   preguntas: [
     {
       pregunta: "¿Cuánto tarda mi pedido?",
-      respuesta: "Las piezas disponibles se envían en 1 a 2 días hábiles. Las que se hacen a pedido tardan entre 5 y 15 días según el tamaño; el tiempo exacto aparece en cada producto.",
+      respuesta: "Las piezas disponibles se envían en 1 a 2 días hábiles. Las que se hacen a pedido tardan entre 7 y 20 días según el tamaño; el tiempo exacto aparece en cada pieza.",
     },
     {
       pregunta: "¿Puedo pedir un color o tamaño diferente?",
@@ -124,6 +124,11 @@ window.TIENDA_CONFIG = {
     {
       pregunta: "¿Cómo cuido mis tejidos?",
       respuesta: "Lávalos a mano con agua fría y jabón suave, no los retuerzas y sécalos en horizontal a la sombra.",
+    },
+    {
+      // Texto de ejemplo: escribe tu propia política y revisa que cumpla la ley de tu país.
+      pregunta: "¿Puedo cambiar una pieza?",
+      respuesta: "Sí. Si la talla no te queda, escríbeme en los 5 días siguientes a recibirla, sin usar, y la cambiamos. Las tejidas con tus medidas se ajustan sin costo la primera vez.",
     },
     {
       pregunta: "¿Necesito pagar por adelantado?",
@@ -153,10 +158,10 @@ window.TIENDA_CONFIG = {
   // Usa códigos de color de 6 cifras (#rrggbb). Puedes elegirlos en https://htmlcolorcodes.com
   // El primario lleva letra blanca encima: elige uno oscuro o intenso.
   colores: {
-    primario: "#9b2d5a",    // portada, botones y precios (mora)
-    secundario: "#2c7873",  // detalles y etiquetas (verde petróleo)
-    acento: "#f0b429",      // botón principal y ofertas (mostaza)
-    fondo: "#f7f4f8",       // fondo de la página (lila muy claro)
-    texto: "#2b1b2c",       // color del texto (ciruela)
+    primario: "#96586f",    // portada, botones y precios (malva)
+    secundario: "#55776b",  // detalles y etiquetas (salvia)
+    acento: "#f0cf94",      // botón principal y ofertas (mantequilla)
+    fondo: "#fbf7f3",       // fondo de la página (crema)
+    texto: "#43343f",       // color del texto (ciruela suave)
   },
 };

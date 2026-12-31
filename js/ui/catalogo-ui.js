@@ -40,15 +40,16 @@
       const etiquetas = nodo.querySelector('[data-etiquetas]');
 
       enlace.href = Tienda.rutas.enlaceDeProducto(producto.id);
-      enlace.setAttribute('aria-label', 'Ver ' + producto.nombre);
       imagen.src = util.rutaImagen(producto.imagenes[0], 'productos');
-      imagen.alt = producto.nombre;
+      imagen.alt = ''; // el nombre ya está escrito en el mismo enlace
       util.imagenConRespaldo(imagen);
       nodo.querySelector('[data-nombre]').textContent = producto.nombre;
-      nodo.querySelector('[data-precio]').textContent = formato.precio(producto.precio);
+      const inicial = catalogo.precioInicial(producto);
+      nodo.querySelector('[data-precio]').textContent = (inicial.varia ? 'Desde ' : '') + formato.precio(inicial.precio);
       if (producto.precioAntes !== null) {
         precioAntes.textContent = formato.precio(producto.precioAntes);
         precioAntes.hidden = false;
+        nodo.querySelector('[data-antes]').hidden = false;
       }
       const etiqueta = etiquetaDe(producto);
       if (etiqueta) etiquetas.appendChild(util.crear('span', etiqueta, 'etiqueta etiqueta--' + util.aClase(etiqueta)));
@@ -69,7 +70,7 @@
     }
 
     function pintarRejilla(actual) {
-      const filtrados = catalogo.filtrar(actual.productos, { categoria: actual.categoria, busqueda: actual.busqueda });
+      const filtrados = catalogo.filtrar(actual.productos, { categoria: actual.categoria, busqueda: actual.busqueda, categorias });
       rejilla.replaceChildren(...filtrados.map(crearTarjeta));
       vacio.hidden = filtrados.length > 0;
       resumen.textContent = filtrados.length === 1 ? '1 pieza' : filtrados.length + ' piezas';
@@ -88,6 +89,13 @@
     buscador.addEventListener('input', () => {
       clearTimeout(temporizadorBusqueda);
       temporizadorBusqueda = setTimeout(() => estado.actualizar({ busqueda: buscador.value }), 150);
+    });
+
+    util.seleccionar('#catalogo-limpiar').addEventListener('click', () => {
+      clearTimeout(temporizadorBusqueda);
+      buscador.value = '';
+      estado.actualizar({ categoria: 'todas', busqueda: '' });
+      buscador.focus();
     });
 
     pintarChips();

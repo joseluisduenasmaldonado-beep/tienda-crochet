@@ -52,7 +52,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
   padding-inline: var(--espacio);
 }
 
-.seccion { padding-block: clamp(40px, 8vw, 80px); }
+.seccion { padding-block: clamp(32px, 8vw, 80px); }
 
 .titulo-seccion { text-wrap: balance; font-size: clamp(1.6rem, 2.5vw + 1rem, 2.2rem); margin-bottom: 8px; }
 .subtitulo-seccion { color: var(--color-texto-suave); margin-bottom: 24px; max-width: 60ch; }

@@ -64,7 +64,7 @@
 /* ---------- Portada: el nombre de la tienda tejido en crochet filet ---------- */
 .portada {
   position: relative; background: var(--color-primario); color: #fff;
-  padding-block: clamp(36px, 6vw, 72px) clamp(56px, 7vw, 88px);
+  padding-block: clamp(24px, 6vw, 72px) clamp(40px, 7vw, 88px);
 }
 /* Orilla de ondas, como el remate de una manta */
 .portada::after {
@@ -72,14 +72,14 @@
   background: radial-gradient(circle at 50% 0, var(--color-primario) 15px, var(--color-fondo) 15.6px) 50% 0 / 32px 16px repeat-x;
 }
 .portada :focus-visible { outline-color: #fff; }
-.portada__cuerpo { display: grid; gap: 36px; align-items: center; }
-.portada__contenido { display: grid; gap: 18px; justify-items: start; }
+.portada__cuerpo { display: grid; gap: 24px; align-items: center; }
+.portada__contenido { display: grid; gap: 14px; justify-items: start; }
 .portada h1 { font-size: clamp(2.5rem, 5.4vw + 1rem, 4.6rem); line-height: 1; text-wrap: balance; }
 .portada__subtitulo { font-size: clamp(1.05rem, 1vw + .85rem, 1.25rem); max-width: 42ch; }
 .portada__acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
 .portada__lamina img { width: 100%; max-height: 520px; object-fit: cover; border-radius: var(--radio); }
 
-.tejido { display: block; width: 100%; max-height: 540px; fill: none; stroke: #fff6e8; stroke-linecap: round; }
+.tejido { display: block; width: 100%; max-height: 200px; fill: none; stroke: #fff6e8; stroke-linecap: round; }
 .tejido__malla { stroke-width: 1.1; opacity: .62; }
 .tejido__vareta { stroke-width: 2.7; }
 .tejido__lazo { stroke-width: 2.4; }
@@ -87,18 +87,26 @@
 .tejido__fila { animation: tejer 260ms ease both; animation-delay: calc(var(--orden) * 38ms); }
 @keyframes tejer { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tejido__fila { animation: none; } }
-@media (min-width: 860px) { .portada__cuerpo { grid-template-columns: 6fr 5fr; gap: 56px; } }
+@media (min-width: 860px) {
+  .portada__cuerpo { grid-template-columns: 6fr 5fr; gap: 56px; }
+  .portada__contenido { gap: 18px; }
+  .tejido { max-height: 540px; }
+}
 
 /* ---------- Catálogo ---------- */
-.catalogo__controles {
-  display: grid; gap: 12px; margin-block: 8px 12px;
-  position: sticky; top: var(--alto-cabecera); z-index: 5;
-  background: var(--color-fondo); padding-block: 10px;
-}
+/* En el celular solo las categorías quedan fijas; el buscador sube con la página. */
+.catalogo__controles { display: contents; }
+.catalogo .chips { position: sticky; top: var(--alto-cabecera); z-index: 5; background: var(--color-fondo); padding-block: 8px; margin-block: 6px 4px; }
 .catalogo__resumen { font-size: .85rem; color: var(--color-texto-suave); margin-bottom: 14px; }
-.vacio { text-align: center; padding: 48px 16px; color: var(--color-texto-suave); background: var(--color-superficie); border-radius: var(--radio); }
+.catalogo .subtitulo-seccion { margin-bottom: 16px; }
+.vacio { display: grid; gap: 16px; justify-items: center; text-align: center; padding: 48px 16px; color: var(--color-texto-suave); background: var(--color-superficie); border-radius: var(--radio); }
 @media (min-width: 760px) {
-  .catalogo__controles { grid-template-columns: minmax(260px, 340px) 1fr; align-items: center; gap: 20px; }
+  .catalogo__controles {
+    display: grid; grid-template-columns: minmax(260px, 340px) 1fr; align-items: center; gap: 20px;
+    position: sticky; top: var(--alto-cabecera); z-index: 5; margin-block: 8px 12px;
+    background: var(--color-fondo); padding-block: 10px;
+  }
+  .catalogo .chips { position: static; margin: 0; padding-block: 4px; }
 }
 
 /* ---------- Cómo pedir ---------- */

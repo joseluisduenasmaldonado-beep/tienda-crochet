@@ -254,7 +254,29 @@ function validarProductos(productos, config) {
           if (!o.valores.includes(valor)) error(`${donde}: en "fotos" de ${o.nombre} aparece "${valor}", que no está en sus valores (${o.valores.join(', ')}).`);
           validarFoto(nombre, donde);
         });
+        ['tonos', 'precios'].forEach((campo) => Object.keys(o[campo] || {}).forEach((valor) => {
+          if (!o.valores.includes(valor)) error(`${donde}: en "${campo}" de ${o.nombre} aparece "${valor}", que no está en sus valores (${o.valores.join(', ')}).`);
+        }));
+        Object.entries(o.tonos || {}).forEach(([valor, tono]) => {
+          if (!/^#[0-9a-f]{6}$/i.test(tono)) error(`${donde}: el tono de "${valor}" debe ser un código como "#d9bf97".`);
+        });
+        Object.entries(o.precios || {}).forEach(([valor, precio]) => {
+          if (typeof precio !== 'number' || !Number.isFinite(precio) || precio < 0) error(`${donde}: el precio de "${valor}" debe ser un número sin comillas ni puntos (ej. 480000).`);
+        });
+        if (o.guia !== undefined && !(Array.isArray(o.guia) && o.guia.every(esTextoNoVacio))) error(`${donde}: "guia" de ${o.nombre} debe ser una lista de textos, por ejemplo ["S: pecho de 84 a 88 cm"].`);
       });
+    }
+
+    if (Array.isArray(p.opciones) && p.opciones.filter((o) => o && o.precios).length > 1) {
+      error(`${donde}: solo una opción puede llevar "precios"; con dos no se sabría cuál cobrar.`);
+    }
+
+    if (p.palabrasClave !== undefined && !(Array.isArray(p.palabrasClave) && p.palabrasClave.every(esTextoNoVacio))) {
+      error(`${donde}: "palabrasClave" debe ser una lista de textos, por ejemplo ["saco", "suéter"].`);
+    }
+
+    if (p.disponibilidad === 'a-pedido' && !esTextoNoVacio(p.tiempoElaboracion)) {
+      aviso(`${donde}: se hace a pedido y no dice cuánto tarda; llena "tiempoElaboracion".`);
     }
 
     if (p.disponibilidad !== undefined && !DISPONIBILIDADES.includes(p.disponibilidad)) {

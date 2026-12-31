@@ -106,14 +106,16 @@ o, mejor, [Visual Studio Code](https://code.visualstudio.com) que te colorea el 
         nombre: "Color",
         valores: ["Beige", "Rosa palo", "Verde salvia"],
         fotos: { "Rosa palo": "bolso-rosa-palo.jpg" },   // opcional: foto al elegir ese color
+        tonos: { "Beige": "#d9bf97", "Rosa palo": "#e09aa5" },   // opcional: círculo de color
       },
     ],
     disponibilidad: "disponible",   // "disponible" | "a-pedido" | "agotado"
-    tiempoElaboracion: "3 a 5 días",
+    tiempoElaboracion: "",          // solo para piezas a pedido: "5 a 7 días"
     medidas: "28 × 22 cm",
     materiales: "Hilo de algodón 100 %",
     destacado: true,                // true = aparece en "Los favoritos"
     etiquetas: ["nuevo"],           // "nuevo", "oferta", "personalizable" o []
+    palabrasClave: ["cartera"],     // opcional: otras palabras con que la buscarían
   },
 ```
 
@@ -124,7 +126,14 @@ o, mejor, [Visual Studio Code](https://code.visualstudio.com) que te colorea el 
 **Para marcarla agotada:** cambia `disponibilidad: "agotado"` (se ve en gris y no se puede agregar al pedido).
 **Piezas sin opciones** (sin colores ni tallas): deja `opciones: [],`.
 
-**Foto por color (opcional):** en `fotos` escribe el color igual que en `valores` y el nombre de su foto. Los colores sin foto muestran la principal.
+**Extras de cada opción (todos opcionales).** Escribe cada valor igual que en `valores`:
+
+| Campo | Para qué sirve | Ejemplo |
+|---|---|---|
+| `fotos` | La foto cambia al elegir el color. Los colores sin foto muestran la principal | `fotos: { "Rosa palo": "bolso-rosa-palo.jpg" }` |
+| `tonos` | Círculo de color junto al nombre | `tonos: { "Beige": "#d9bf97" }` |
+| `precios` | Valores que cuestan distinto. Los demás usan el `precio` de la pieza. Solo en una opción por pieza | `precios: { "Doble": 480000 }` |
+| `guia` | Medidas de cada talla | `guia: ["S: pecho de 84 a 88 cm", "M: pecho de 92 a 96 cm"]` |
 
 Cuando ya tengas tus piezas, **borra los 8 productos de ejemplo** y los dibujos `.svg` de `imagenes/productos/`.
 
@@ -144,7 +153,7 @@ Cuando ya tengas tus piezas, **borra los 8 productos de ejemplo** y los dibujos 
 
 1. El cliente toca una pieza, elige color/talla y cantidad, y pulsa **Agregar al pedido**.
 2. Arriba a la derecha aparece el carrito con el número de piezas.
-3. En el carrito escribe su nombre y notas, y pulsa **Enviar pedido por WhatsApp**.
+3. En el carrito escribe su nombre, ciudad y notas, y pulsa **Enviar pedido por WhatsApp**.
 4. Se abre WhatsApp (la app en el celular, WhatsApp Web en el computador) con este mensaje ya escrito, dirigido a tu número:
 
 ```
@@ -157,7 +166,8 @@ Cuando ya tengas tus piezas, **borra los 8 productos de ejemplo** y los dibujos 
 _(El costo de envío se confirma por este medio)_
 
 *Mi nombre:* Ana Pérez
-*Notas:* Envío a Cali
+*Ciudad de envío:* Cali
+*Notas:* Es para un regalo
 ```
 
 5. Tú respondes por WhatsApp como siempre: confirmas envío, pago y tiempos.

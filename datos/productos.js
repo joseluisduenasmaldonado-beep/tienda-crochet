@@ -16,9 +16,14 @@
 //   imagenes          → Lista de fotos: ["foto-1.jpg", "foto-2.jpg"]. La primera es la principal.
 //                       Los nombres deben coincidir EXACTAMENTE (mayúsculas incluidas) con el archivo.
 //   opciones          → Lo que el cliente elige: colores, tallas... Deja [] si no aplica.
-//                       "fotos" es opcional: la foto que se muestra al elegir cada valor.
+//                       Cada opción puede llevar además, si quieres:
+//                         fotos   → la foto que se muestra al elegir cada valor
+//                         tonos   → el círculo de color de cada valor (código #rrggbb)
+//                         precios → el precio de los valores que cuestan distinto (en una sola opción)
+//                         guia    → medidas de cada talla: ["S: pecho de 84 a 88 cm", "M: ..."]
+//   palabrasClave     → Opcional. Otras palabras con que la buscarían: ["saco", "suéter"]
 //   disponibilidad    → "disponible" | "a-pedido" | "agotado"
-//   tiempoElaboracion → Opcional. Ej: "5 a 7 días"
+//   tiempoElaboracion → Para piezas a pedido. Ej: "5 a 7 días". Deja "" si ya está lista.
 //   medidas           → Opcional. Ej: "30 × 25 cm"
 //   materiales        → Opcional. Ej: "Hilo de algodón 100 %"
 //   destacado         → true para que aparezca en "Los favoritos" arriba del catálogo; false si no.
@@ -34,7 +39,7 @@
 //    descripcion: "Descripción de la pieza.",
 //    imagenes: ["mi-producto-1.jpg"],
 //    opciones: [
-//      { nombre: "Color", valores: ["Beige", "Rosa"], fotos: { "Rosa": "mi-producto-rosa.jpg" } },
+//      { nombre: "Color", valores: ["Beige", "Rosa"], tonos: { "Beige": "#d9bf97", "Rosa": "#e09aa5" } },
 //    ],
 //    disponibilidad: "disponible",
 //    tiempoElaboracion: "",
@@ -57,16 +62,18 @@ window.TIENDA_PRODUCTOS = [
     precio: 95000,
     precioAntes: null,
     descripcion: "Seis cuadros con una margarita en el centro, unidos a mano. Lleva forro de tela y cierre magnético; caben el celular, la billetera y las llaves.",
+    palabrasClave: ["cartera"],
     imagenes: ["bolso-rosa-palo.svg", "bolso-detalle.svg"],
     opciones: [
       {
         nombre: "Color",
         valores: ["Beige", "Rosa palo", "Verde salvia", "Terracota"],
         fotos: { "Beige": "bolso-beige.svg", "Rosa palo": "bolso-rosa-palo.svg", "Verde salvia": "bolso-verde-salvia.svg", "Terracota": "bolso-terracota.svg" },
+        tonos: { "Beige": "#d9bf97", "Rosa palo": "#e09aa5", "Verde salvia": "#8fae8b", "Terracota": "#c2603f" },
       },
     ],
     disponibilidad: "disponible",
-    tiempoElaboracion: "3 a 5 días",
+    tiempoElaboracion: "",
     medidas: "28 × 22 cm, asa de 40 cm",
     materiales: "Hilo de algodón 100 %",
     destacado: false,
@@ -82,15 +89,20 @@ window.TIENDA_PRODUCTOS = [
     descripcion: "Punto elástico que se ajusta sin apretar y vuelta doble sobre las orejas. El pompón se quita para lavarlo.",
     imagenes: ["gorro-mostaza.svg"],
     opciones: [
-      { nombre: "Talla", valores: ["Bebé", "Niño", "Adulto"] },
+      {
+        nombre: "Talla",
+        valores: ["Bebé", "Niño", "Adulto"],
+        guia: ["Bebé: cabeza de 40 a 44 cm", "Niño: cabeza de 48 a 52 cm", "Adulto: cabeza de 54 a 58 cm"],
+      },
       {
         nombre: "Color",
         valores: ["Crema", "Mostaza", "Gris", "Vino"],
         fotos: { "Crema": "gorro-crema.svg", "Mostaza": "gorro-mostaza.svg", "Gris": "gorro-gris.svg", "Vino": "gorro-vino.svg" },
+        tonos: { "Crema": "#efe1c3", "Mostaza": "#dfa32b", "Gris": "#969da6", "Vino": "#7f2743" },
       },
     ],
     disponibilidad: "disponible",
-    tiempoElaboracion: "2 a 4 días",
+    tiempoElaboracion: "",
     medidas: "",
     materiales: "Lana acrílica hipoalergénica",
     destacado: false,
@@ -104,13 +116,19 @@ window.TIENDA_PRODUCTOS = [
     precio: 260000,
     precioAntes: null,
     descripcion: "Cuerpo de cuadros con margaritas, mangas lisas y dos bolsillos. Se teje con tus medidas de pecho y largo de manga: escríbelas en las notas.",
+    palabrasClave: ["saco", "suéter", "chaqueta"],
     imagenes: ["cardigan-camel.svg"],
     opciones: [
-      { nombre: "Talla", valores: ["S", "M", "L", "XL"] },
+      {
+        nombre: "Talla",
+        valores: ["S", "M", "L", "XL"],
+        guia: ["S: pecho de 84 a 88 cm", "M: pecho de 92 a 96 cm", "L: pecho de 100 a 104 cm", "XL: pecho de 108 a 112 cm"],
+      },
       {
         nombre: "Color",
         valores: ["Camel", "Verde oliva", "Beige"],
         fotos: { "Camel": "cardigan-camel.svg", "Verde oliva": "cardigan-verde-oliva.svg", "Beige": "cardigan-beige.svg" },
+        tonos: { "Camel": "#bd8a52", "Verde oliva": "#727a3f", "Beige": "#d9bf97" },
       },
     ],
     disponibilidad: "a-pedido",
@@ -134,6 +152,7 @@ window.TIENDA_PRODUCTOS = [
         nombre: "Color",
         valores: ["Mostaza", "Terracota", "Salvia", "Surtido"],
         fotos: { "Mostaza": "posavasos-mostaza.svg", "Terracota": "posavasos-terracota.svg", "Salvia": "posavasos-verde-salvia.svg", "Surtido": "posavasos-surtido.svg" },
+        tonos: { "Mostaza": "#dfa32b", "Terracota": "#c2603f", "Salvia": "#8fae8b" },
       },
     ],
     disponibilidad: "disponible",
@@ -151,13 +170,19 @@ window.TIENDA_PRODUCTOS = [
     precio: 320000,
     precioAntes: null,
     descripcion: "Manta gruesa de trenzas para sofá o cama, con flecos en los extremos. La doble pesa cerca de dos kilos.",
+    palabrasClave: ["cobija"],
     imagenes: ["manta-terracota.svg"],
     opciones: [
-      { nombre: "Tamaño", valores: ["Individual (100 × 150 cm)", "Doble (150 × 200 cm)"] },
+      {
+        nombre: "Tamaño",
+        valores: ["Individual (100 × 150 cm)", "Doble (150 × 200 cm)"],
+        precios: { "Doble (150 × 200 cm)": 480000 },
+      },
       {
         nombre: "Color",
         valores: ["Crema", "Gris perla", "Terracota"],
         fotos: { "Crema": "manta-crema.svg", "Gris perla": "manta-gris-perla.svg", "Terracota": "manta-terracota.svg" },
+        tonos: { "Crema": "#efe1c3", "Gris perla": "#c3c8cf", "Terracota": "#c2603f" },
       },
     ],
     disponibilidad: "a-pedido",
@@ -175,16 +200,18 @@ window.TIENDA_PRODUCTOS = [
     precio: 70000,
     precioAntes: null,
     descripcion: "Muñeco de punto apretado con ojos de seguridad, para que no se suelten. La bufanda se puede bordar con un nombre: escríbelo en las notas.",
+    palabrasClave: ["peluche", "juguete", "bebé"],
     imagenes: ["osito-rojo.svg"],
     opciones: [
       {
         nombre: "Color de bufanda",
         valores: ["Rojo", "Azul", "Verde", "Amarillo"],
         fotos: { "Rojo": "osito-rojo.svg", "Azul": "osito-azul.svg", "Verde": "osito-verde.svg", "Amarillo": "osito-amarillo.svg" },
+        tonos: { "Rojo": "#c8393b", "Azul": "#3b6ea8", "Verde": "#4c8c57", "Amarillo": "#efc13a" },
       },
     ],
     disponibilidad: "disponible",
-    tiempoElaboracion: "4 a 6 días",
+    tiempoElaboracion: "",
     medidas: "22 cm de alto",
     materiales: "Hilo de algodón y relleno siliconado",
     destacado: false,

@@ -12,7 +12,7 @@ Nota para quien mantenga el código. La dueña de la tienda no necesita leer est
 | 4 | **Espacio de nombres `Tienda.*` con IIFE** por archivo | ES modules, bundler | ES modules también fallan en `file://` (CORS). Las IIFE dan encapsulación y dependencias explícitas sin herramientas. |
 | 5 | **Estado inmutable + suscriptores** (`estado.js`) | Manipular el DOM directamente desde cada evento | Un solo origen de verdad; las vistas repintan por comparación de referencias; el carrito se persiste con un suscriptor. |
 | 6 | **`<dialog>` nativo** para detalle y carrito | Div + overlay a mano | Foco atrapado, Esc y `::backdrop` gratis; accesible por defecto. |
-| 7 | **Rutas por hash `#p/<id>`** | Sin rutas | Enlace compartible por pieza y el botón "atrás" del celular cierra el detalle. Sin servidor no hay otra forma de deep-link. |
+| 7 | **Rutas por hash `#p/<id>`** | Sin rutas | Enlace compartible por pieza y el botón "atrás" del celular cierra el detalle; `#pedido` hace lo mismo con el carrito. Sin servidor no hay otra forma de deep-link. |
 | 8 | **Metadatos OG sincronizados por script** | Solo JS en vivo | Los rastreadores de WhatsApp/Facebook no ejecutan JS: `sincronizar-metadatos.mjs` escribe `<title>`/`og:*` en el HTML a partir de `config.js`. |
 | 9 | **Modo demostración en `config.js`** | Una copia aparte para mostrar | La muestra y la tienda real son el mismo código. `ui/whatsapp.js` es el único que decide si un botón abre `wa.me` o muestra el mensaje en pantalla. |
 | 10 | **Ilustraciones generadas** (`herramientas/ilustraciones.mjs`) | Fotos de internet, dibujos sueltos | Son propias, pesan de 3 a 15 KB y un color nuevo es una línea. Una prueba comprueba que los archivos coinciden con el generador. |
@@ -41,6 +41,14 @@ Regla: **`nucleo/` no importa nada de `infra/` ni `ui/`**. Es lo que permite que
 3. Suscriptores: `app.js` guarda en `almacen`; `carrito-ui` repinta lista, total y **actualiza el enlace de envío** con `pedido.construirMensajePedido()` + `whatsapp.conectar()`.
 4. El envío es un `<a target="_blank">` nativo (no `window.open`) para que ningún navegador móvil lo bloquee. En modo demostración, el mismo botón abre un diálogo con el mensaje.
 
+## Decisiones de uso
+
+- **Deshacer en vez de preguntar**: "Quitar" y "Vaciar" actúan de inmediato y ofrecen volver atrás (`carrito.restaurar` conserva lo que cambió mientras tanto).
+- **Los avisos van dentro del diálogo abierto**: un `<dialog>` modal tapa y desactiva todo lo que queda fuera (`aviso.js` + `dialogos.superior()`).
+- **El error va junto a la opción que falta**, se anuncia con `role="alert"` y recibe el foco.
+- **Búsqueda tolerante**: sin tildes, plural ni género, e incluye colores, tallas, categoría y `palabrasClave`.
+- **Contraste**: los valores por defecto cumplen 4,5:1 en textos y 3:1 en bordes de campos.
+
 ## Seguridad
 
 - Todo el contenido se inserta con `textContent`/`createElement`; nunca `innerHTML`.
@@ -50,7 +58,7 @@ Regla: **`nucleo/` no importa nada de `infra/` ni `ui/`**. Es lo que permite que
 
 ## Verificación
 
-- `node --test pruebas/pruebas.mjs` — 37 pruebas (dominio, nombre tejido, ilustraciones y ubicación en fotos).
+- `node --test pruebas/pruebas.mjs` — 46 pruebas (dominio, búsqueda, precios por opción, deshacer, nombre tejido, ilustraciones y ubicación en fotos).
 - `node herramientas/generar-ayuda.mjs` — regenera `AYUDA.html` a partir de las tres guías de `docs/` (ejecutar tras editar las guías).
 - `node herramientas/validar.mjs` — valida datos: sintaxis con línea, ids únicos, categorías, precios, fotos existentes (con distinción de mayúsculas), tamaño de fotos, número de WhatsApp.
 - Prueba funcional manual documentada: abrir pieza → elegir opciones → agregar → carrito → enlace `wa.me` con el mensaje esperado (verificada en Chrome headless durante la construcción).

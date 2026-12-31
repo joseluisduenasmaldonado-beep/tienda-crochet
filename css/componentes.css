@@ -23,7 +23,7 @@
 .boton--claro { border-color: color-mix(in srgb, #fff, transparent 45%); color: #fff; }
 .boton--claro:hover { border-color: #fff; background: color-mix(in srgb, #fff, transparent 88%); }
 .boton--whatsapp:hover { background: color-mix(in srgb, var(--color-whatsapp), #000 12%); }
-.boton--texto { background: transparent; color: var(--color-texto-suave); min-height: 40px; }
+.boton--texto { background: transparent; color: var(--color-texto-suave); min-height: 44px; }
 .boton--texto:hover { color: var(--color-error); }
 .boton--bloque { width: 100%; }
 .boton[disabled], .boton[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
@@ -35,7 +35,7 @@
 }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
-  flex: none; padding: 8px 14px; white-space: nowrap;
+  flex: none; min-height: 44px; padding: 8px 16px; white-space: nowrap;
   border-radius: var(--radio-pastilla); border: 1.5px solid var(--color-borde);
   background: var(--color-superficie); color: var(--color-texto);
   font-weight: 600; font-size: .95rem; cursor: pointer;
@@ -52,7 +52,7 @@
 }
 .buscador input {
   width: 100%; min-height: 48px; padding: 10px 16px 10px 42px;
-  border-radius: var(--radio-pastilla); border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-pastilla); border: 1.5px solid var(--color-borde-campo);
   background: var(--color-superficie);
 }
 .buscador input:focus { border-color: var(--color-primario); outline: none; box-shadow: 0 0 0 3px var(--color-primario-suave); }
@@ -111,7 +111,7 @@
 .dialogo {
   position: fixed; inset: 0; width: 100%; height: 100%;
   max-width: 100vw; max-height: 100vh; margin: 0; padding: 0; border: 0;
-  background: transparent; overflow: visible;
+  background: transparent; color: var(--color-texto); overflow: visible;
 }
 .dialogo[open] { display: flex; align-items: flex-end; justify-content: center; }
 .dialogo::backdrop { background: color-mix(in srgb, var(--color-texto), transparent 45%); backdrop-filter: blur(2px); }
@@ -157,19 +157,22 @@
 
 /* ---------- Detalle de producto ---------- */
 .producto { display: grid; grid-template-columns: 1fr; }
-/* En el celular la foto se queda arriba: así se ve cambiar al elegir el color. */
-.producto__galeria { position: sticky; top: 0; z-index: 1; background: var(--color-superficie-suave); }
-.producto__imagen { width: 100%; aspect-ratio: 1; max-height: 40vh; object-fit: cover; }
+/* En el celular la foto se queda arriba, completa: así se ve cambiar al elegir el color. */
+.producto__galeria {
+  position: sticky; top: 0; z-index: 1; background: var(--color-superficie);
+  display: flex; justify-content: center; gap: 10px; padding: 12px;
+}
+.producto__imagen { width: min(100%, 34vh); min-width: 0; aspect-ratio: 1; object-fit: cover; border-radius: var(--radio-chico); }
 @media (max-height: 520px) { .producto__galeria { position: static; } }
-.producto__miniaturas { position: absolute; left: 0; bottom: 0; display: flex; gap: 8px; padding: 10px 12px; max-width: 100%; overflow-x: auto; }
+.producto__miniaturas { order: -1; display: flex; flex-direction: column; gap: 8px; max-height: 34vh; overflow-y: auto; }
 .producto__miniaturas:empty { display: none; }
 .producto__miniatura {
   flex: none; width: 52px; height: 52px; padding: 0; border-radius: 10px; overflow: hidden;
-  border: 3px solid #fff; background: none; cursor: pointer;
+  border: 2px solid var(--color-borde); background: none; cursor: pointer;
 }
 .producto__miniatura[aria-current="true"] { border-color: var(--color-primario); }
 .producto__miniatura img { width: 100%; height: 100%; object-fit: cover; }
-.producto__info { padding: 18px var(--espacio) calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; align-content: start; }
+.producto__info { padding: 6px var(--espacio) calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
 .producto__info h2 { font-size: clamp(1.5rem, 3vw + .8rem, 2rem); padding-right: 40px; }
 .producto__precio { font-size: 1.5rem; font-weight: 800; color: var(--color-primario); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .producto__precio s { color: var(--color-texto-suave); font-weight: 400; font-size: .7em; }
@@ -180,35 +183,53 @@
 .producto__acciones { display: grid; gap: 14px; margin-top: 4px; }
 .producto__opciones { display: grid; gap: 14px; }
 .producto__opciones:empty { display: none; }
-.producto__compra { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.producto__compra .boton--primario { flex: 1; min-width: 180px; }
+.producto__cantidad { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
+.producto__compra {
+  position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; gap: 14px;
+  margin-inline: calc(-1 * var(--espacio)); padding: 10px var(--espacio) calc(10px + env(safe-area-inset-bottom));
+  background: var(--color-superficie); border-top: 1px solid var(--color-borde);
+}
+.producto__compra .boton--primario { flex: 1; padding-inline: 14px; }
+.producto__subtotal { font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
 
 @media (min-width: 760px) {
   .producto { grid-template-columns: 1fr 1fr; }
-  .producto__galeria { align-self: start; }
-  .producto__imagen { max-height: none; }
+  .producto__galeria { align-self: start; padding: 0; flex-direction: column; background: var(--color-superficie-suave); gap: 0; }
+  .producto__imagen { width: 100%; border-radius: 0; }
+  .producto__miniaturas { order: 0; flex-direction: row; padding: 10px 12px; }
+  .producto__compra { position: static; margin: 0; padding: 0; border: 0; }
+  .producto__subtotal { display: none; }
   .producto__info { padding: 32px; }
 }
 
 /* ---------- Opciones (color, talla…) como pastillas ---------- */
+.opciones { scroll-margin-top: calc(34vh + 40px); } /* que la foto fija no tape el nombre de la opción */
+@media (min-width: 760px) { .opciones { scroll-margin-top: 32px; } }
 .opciones legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
 .opciones__valores { display: flex; flex-wrap: wrap; gap: 8px; }
 .opciones__pastilla { position: relative; }
 .opciones__pastilla input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.opciones__pastilla span {
-  display: inline-block; padding: 8px 14px; cursor: pointer;
-  border-radius: var(--radio-pastilla); border: 1.5px solid var(--color-borde);
+.opciones__valor {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 15px; cursor: pointer;
+  border-radius: var(--radio-pastilla); border: 1.5px solid var(--color-borde-campo);
   background: var(--color-superficie); font-weight: 600; font-size: .95rem;
   transition: background var(--transicion), border-color var(--transicion), color var(--transicion);
 }
-.opciones__pastilla span:hover { border-color: var(--color-texto); }
-.opciones__pastilla input:checked + span { background: var(--color-texto); color: #fff; border-color: var(--color-texto); }
-.opciones__pastilla input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--color-primario), transparent 40%); outline-offset: 2px; }
+.opciones__tono { width: 18px; height: 18px; margin-left: -4px; border-radius: 50%; box-shadow: 0 0 0 1px var(--color-borde-campo), 0 0 0 2.5px #fff; }
+.opciones__guia { margin-top: 8px; font-size: .92rem; }
+.opciones__guia summary { padding-block: 10px; font-weight: 700; color: var(--color-primario); cursor: pointer; width: fit-content; }
+.opciones__guia ul { padding-left: 1.2em; color: var(--color-texto-suave); }
+.opciones__error { color: var(--color-error); font-weight: 700; font-size: .92rem; }
+.opciones__error:not(:empty) { margin-top: 8px; }
+.opciones--falta .opciones__valor { border-color: var(--color-error); }
+.opciones__valor:hover { border-color: var(--color-texto); }
+.opciones__pastilla input:checked + .opciones__valor { background: var(--color-texto); color: #fff; border-color: var(--color-texto); }
+.opciones__pastilla input:focus-visible + .opciones__valor { outline: 3px solid color-mix(in srgb, var(--color-primario), transparent 40%); outline-offset: 2px; }
 
 /* ---------- Selector de cantidad ---------- */
 .cantidad {
   display: inline-flex; align-items: center;
-  border: 1.5px solid var(--color-borde); border-radius: var(--radio-pastilla);
+  border: 1.5px solid var(--color-borde-campo); border-radius: var(--radio-pastilla);
   background: var(--color-superficie);
 }
 .cantidad button {
@@ -221,7 +242,6 @@
   -moz-appearance: textfield; appearance: textfield;
 }
 .cantidad input::-webkit-outer-spin-button, .cantidad input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.cantidad--chica button { width: 34px; height: 34px; font-size: 1.1rem; }
 .cantidad--chica span { min-width: 28px; text-align: center; font-weight: 700; }
 
 /* ---------- Carrito ---------- */
@@ -234,7 +254,7 @@
 .carrito__cabecera h2 { font-size: 1.4rem; }
 .carrito__cabecera .dialogo__cerrar { position: static; box-shadow: none; background: var(--color-superficie-suave); }
 .carrito__cuerpo { padding: 16px var(--espacio) calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 16px; }
-.carrito__vacio { text-align: center; padding: 32px 0; color: var(--color-texto-suave); display: grid; gap: 14px; justify-items: center; }
+.carrito__vacio { text-align: center; padding: 32px 0 80px; /* deja libre el aviso de "Deshacer" */ color: var(--color-texto-suave); display: grid; gap: 14px; justify-items: center; }
 .carrito__vacio svg { width: 56px; height: 56px; opacity: .45; }
 .carrito__lista { list-style: none; display: grid; gap: 12px; }
 .carrito__lista:empty { display: none; }
@@ -248,13 +268,13 @@
 .item-carrito__opciones:empty { display: none; }
 .item-carrito__precio { font-weight: 700; color: var(--color-primario); font-size: .95rem; }
 .item-carrito__acciones { display: flex; align-items: center; justify-content: space-between; gap: 8px; grid-column: 2; }
-.item-carrito__quitar { border: 0; background: none; color: var(--color-texto-suave); text-decoration: underline; cursor: pointer; font-size: .85rem; padding: 4px; }
+.item-carrito__quitar { border: 0; background: none; color: var(--color-texto-suave); text-decoration: underline; cursor: pointer; font-size: .92rem; min-height: 44px; padding: 4px 8px; }
 .item-carrito__quitar:hover { color: var(--color-error); }
 .carrito__formulario { display: grid; gap: 14px; }
 .campo { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
 .campo input, .campo textarea {
   width: 100%; padding: 11px 14px; font-weight: 400;
-  border-radius: var(--radio-chico); border: 1.5px solid var(--color-borde); background: var(--color-superficie);
+  border-radius: var(--radio-chico); border: 1.5px solid var(--color-borde-campo); background: var(--color-superficie);
 }
 .campo textarea { min-height: 84px; resize: vertical; }
 .campo input:focus, .campo textarea:focus { border-color: var(--color-primario); outline: none; box-shadow: 0 0 0 3px var(--color-primario-suave); }
@@ -284,14 +304,14 @@
   position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
   transform: translate(-50%, 16px);
   background: var(--color-texto); color: #fff;
-  padding: 12px 18px; border-radius: var(--radio-pastilla);
+  padding: 12px 18px; border-radius: 24px;
   box-shadow: var(--sombra-fuerte); z-index: 60;
   display: flex; gap: 14px; align-items: center;
-  max-width: calc(100% - 110px); font-size: .95rem;
+  width: max-content; max-width: calc(100% - 32px); font-size: .95rem;
   opacity: 0; transition: opacity var(--transicion), transform var(--transicion);
 }
 .aviso--visible { opacity: 1; transform: translate(-50%, 0); }
-.aviso button { border: 0; background: none; color: var(--color-acento); font-weight: 800; cursor: pointer; padding: 4px; white-space: nowrap; }
+.aviso button { border: 0; background: none; color: var(--color-acento); font-weight: 800; cursor: pointer; min-height: 32px; padding: 4px 6px; white-space: nowrap; }
 
 /* ---------- Botón flotante de WhatsApp ---------- */
 .whatsapp-flotante {
@@ -304,6 +324,7 @@
 }
 /* Mientras se ve "Escríbeme" en la portada, el flotante sobra. */
 .whatsapp-flotante--en-espera { visibility: hidden; opacity: 0; transform: translateY(12px); }
+@media (max-width: 1290px) { .whatsapp-flotante--sobre-catalogo { visibility: hidden; opacity: 0; transform: translateY(12px); } }
 .whatsapp-flotante:hover { transform: scale(1.06); }
 .whatsapp-flotante svg { width: 30px; height: 30px; }
 

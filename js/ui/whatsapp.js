@@ -53,7 +53,11 @@
       enlace.href = '#';
     }
 
-    return { disponible, esDemostracion, conectar };
+    function cerrar() {
+      Tienda.dialogos.cerrar(dialogo);
+    }
+
+    return { disponible, esDemostracion, conectar, cerrar };
   }
 
   Tienda.whatsapp = { iniciar };

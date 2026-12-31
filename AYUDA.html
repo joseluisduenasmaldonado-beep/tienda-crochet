@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayuda · Tienda de crochet</title>
 <style>
-  :root { color-scheme: light; --primario: #9b2d5a; --fondo: #f7f4f8; --texto: #2b1b2c; --suave: #685a69; --borde: #eadfd3; --superficie: #fff; }
+  :root { color-scheme: light; --primario: #96586f; --fondo: #fbf7f3; --texto: #43343f; --suave: #6b5c66; --borde: #eadfd3; --superficie: #fff; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); background: var(--fondo); }
   .barra { position: sticky; top: 0; z-index: 5; background: var(--superficie); border-bottom: 1px solid var(--borde); padding: 10px 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -159,25 +159,28 @@
         nombre: &quot;Color&quot;,
         valores: [&quot;Beige&quot;, &quot;Rosa palo&quot;, &quot;Verde salvia&quot;],
         fotos: { &quot;Rosa palo&quot;: &quot;bolso-rosa-palo.jpg&quot; },   // opcional: foto al elegir ese color
+        tonos: { &quot;Beige&quot;: &quot;#d9bf97&quot;, &quot;Rosa palo&quot;: &quot;#e09aa5&quot; },   // opcional: círculo de color
       },
     ],
     disponibilidad: &quot;disponible&quot;,   // &quot;disponible&quot; | &quot;a-pedido&quot; | &quot;agotado&quot;
-    tiempoElaboracion: &quot;3 a 5 días&quot;,
+    tiempoElaboracion: &quot;&quot;,          // solo para piezas a pedido: &quot;5 a 7 días&quot;
     medidas: &quot;28 × 22 cm&quot;,
     materiales: &quot;Hilo de algodón 100 %&quot;,
     destacado: true,                // true = aparece en &quot;Los favoritos&quot;
     etiquetas: [&quot;nuevo&quot;],           // &quot;nuevo&quot;, &quot;oferta&quot;, &quot;personalizable&quot; o []
+    palabrasClave: [&quot;cartera&quot;],     // opcional: otras palabras con que la buscarían
   },</code></pre>
 <ol start="5"><li>Guarda (<strong>Ctrl + S</strong>) y haz doble clic en <strong><code>VALIDAR.cmd</code></strong>. ✔ <code>Todo en orden: N producto(s)</code>.</li><li>Recarga la página con <strong>F5</strong>.</li></ol>
 <p><strong>Para borrar una pieza:</strong> borra su bloque completo, desde <code>{</code> hasta <code>},</code>. <strong>Para marcarla agotada:</strong> cambia <code>disponibilidad: &quot;agotado&quot;</code> (se ve en gris y no se puede agregar al pedido). <strong>Piezas sin opciones</strong> (sin colores ni tallas): deja <code>opciones: [],</code>.</p>
-<p><strong>Foto por color (opcional):</strong> en <code>fotos</code> escribe el color igual que en <code>valores</code> y el nombre de su foto. Los colores sin foto muestran la principal.</p>
+<p><strong>Extras de cada opción (todos opcionales).</strong> Escribe cada valor igual que en <code>valores</code>:</p>
+<div class="tabla"><table><thead><tr><th>Campo</th><th>Para qué sirve</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>fotos</code></td><td>La foto cambia al elegir el color. Los colores sin foto muestran la principal</td><td><code>fotos: { &quot;Rosa palo&quot;: &quot;bolso-rosa-palo.jpg&quot; }</code></td></tr><tr><td><code>tonos</code></td><td>Círculo de color junto al nombre</td><td><code>tonos: { &quot;Beige&quot;: &quot;#d9bf97&quot; }</code></td></tr><tr><td><code>precios</code></td><td>Valores que cuestan distinto. Los demás usan el <code>precio</code> de la pieza. Solo en una opción por pieza</td><td><code>precios: { &quot;Doble&quot;: 480000 }</code></td></tr><tr><td><code>guia</code></td><td>Medidas de cada talla</td><td><code>guia: [&quot;S: pecho de 84 a 88 cm&quot;, &quot;M: pecho de 92 a 96 cm&quot;]</code></td></tr></tbody></table></div>
 <p>Cuando ya tengas tus piezas, <strong>borra los 8 productos de ejemplo</strong> y los dibujos <code>.svg</code> de <code>imagenes/productos/</code>.</p>
 <hr>
 <h2 id="leeme-5-logo-y-foto-de-portada">5. Logo y foto de portada</h2>
 <ul><li><strong>Logo:</strong> guarda tu logo como <code>imagenes/logo.png</code> (cuadrado, fondo transparente o del color de la marca, mínimo 200 × 200).<br>Luego abre <code>index.html</code> con el Bloc de notas, busca <code>imagenes/logo.svg</code> y cámbialo por <code>imagenes/logo.png</code>. Para el ícono de la pestaña y del celular, haz lo mismo con <code>imagenes/icono.svg</code> → <code>imagenes/icono.png</code> (512 × 512).</li><li><strong>Foto al compartir el enlace:</strong> reemplaza la de muestra con una tuya, guardada como <code>imagenes/portada.jpg</code> (1200 × 630 recomendado). Es la que sale en WhatsApp/Instagram cuando alguien pega tu enlace.</li><li><strong>Foto en la portada (opcional):</strong> reemplaza al nombre tejido. En <code>config.js → portada → imagen</code> escribe <code>&quot;portada.jpg&quot;</code> (o cualquier foto que hayas copiado a <code>imagenes/</code>).</li><li><strong>Tu foto en &quot;Sobre mí&quot; (opcional):</strong> copia <code>sobre-mi.jpg</code> a <code>imagenes/</code> y escribe <code>&quot;sobre-mi.jpg&quot;</code> en <code>config.js → sobreMi → imagen</code>.</li></ul>
 <hr>
 <h2 id="leeme-6-como-llega-un-pedido">6. Cómo llega un pedido</h2>
-<ol><li>El cliente toca una pieza, elige color/talla y cantidad, y pulsa <strong>Agregar al pedido</strong>.</li><li>Arriba a la derecha aparece el carrito con el número de piezas.</li><li>En el carrito escribe su nombre y notas, y pulsa <strong>Enviar pedido por WhatsApp</strong>.</li><li>Se abre WhatsApp (la app en el celular, WhatsApp Web en el computador) con este mensaje ya escrito, dirigido a tu número:</li></ol>
+<ol><li>El cliente toca una pieza, elige color/talla y cantidad, y pulsa <strong>Agregar al pedido</strong>.</li><li>Arriba a la derecha aparece el carrito con el número de piezas.</li><li>En el carrito escribe su nombre, ciudad y notas, y pulsa <strong>Enviar pedido por WhatsApp</strong>.</li><li>Se abre WhatsApp (la app en el celular, WhatsApp Web en el computador) con este mensaje ya escrito, dirigido a tu número:</li></ol>
 <pre><code>¡Hola Hebra! 🧶 Quiero hacer este pedido:
 
 1. Bolso Margarita (Color: Rosa palo) × 2 — $ 190.000
@@ -187,7 +190,8 @@
 _(El costo de envío se confirma por este medio)_
 
 *Mi nombre:* Ana Pérez
-*Notas:* Envío a Cali</code></pre>
+*Ciudad de envío:* Cali
+*Notas:* Es para un regalo</code></pre>
 <ol start="5"><li>Tú respondes por WhatsApp como siempre: confirmas envío, pago y tiempos.</li></ol>
 <p>El pedido se guarda en el navegador del cliente: si cierra la página y vuelve, sigue ahí.</p>
 <hr>

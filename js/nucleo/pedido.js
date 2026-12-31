@@ -32,7 +32,7 @@
     return '¡Hola' + nombre + '!';
   }
 
-  /** Mensaje con la lista de ítems, total, nombre y notas del cliente. */
+  /** Mensaje con la lista de ítems, total y los datos que haya escrito el cliente. */
   function construirMensajePedido(datos) {
     const items = datos.items || [];
     const cliente = datos.cliente || {};
@@ -57,9 +57,11 @@
     lineas.push('_(El costo de envío se confirma por este medio)_');
 
     const nombre = String(cliente.nombre || '').trim();
+    const ciudad = String(cliente.ciudad || '').trim();
     const notas = String(cliente.notas || '').trim();
-    if (nombre || notas) lineas.push('');
+    if (nombre || ciudad || notas) lineas.push('');
     if (nombre) lineas.push('*Mi nombre:* ' + nombre);
+    if (ciudad) lineas.push('*Ciudad de envío:* ' + ciudad);
     if (notas) lineas.push('*Notas:* ' + notas);
 
     return lineas.join('\n');

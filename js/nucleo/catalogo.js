@@ -24,16 +24,21 @@
 
   const tienePropia = (objeto, clave) => Object.prototype.hasOwnProperty.call(objeto, clave);
 
-  /** Foto de cada valor ("Rosa palo" → "bolso-rosa-palo.svg"); ignora valores que no existen. */
-  function normalizarFotos(fotos, valores) {
-    const limpias = {};
-    if (!fotos || typeof fotos !== 'object') return limpias;
+  /**
+   * Dato propio de cada valor de una opción: su foto, su tono o su precio
+   * ("Rosa palo" → "bolso-rosa-palo.svg"). Ignora valores que no existen.
+   */
+  function porValor(datos, valores, limpiar) {
+    const limpios = {};
+    if (!datos || typeof datos !== 'object') return limpios;
     valores.forEach((valor) => {
-      const foto = tienePropia(fotos, valor) ? aTexto(fotos[valor]) : '';
-      if (foto) limpias[valor] = foto;
+      const dato = tienePropia(datos, valor) ? limpiar(datos[valor]) : null;
+      if (dato !== null && dato !== '') limpios[valor] = dato;
     });
-    return limpias;
+    return limpios;
   }
+
+  const aTono = (valor) => (/^#[0-9a-f]{6}$/i.test(aTexto(valor)) ? aTexto(valor) : '');
 
   function normalizarOpciones(opciones) {
     if (!Array.isArray(opciones)) return [];
@@ -41,7 +46,14 @@
       .filter((o) => o && typeof o === 'object' && aTexto(o.nombre) && Array.isArray(o.valores))
       .map((o) => {
         const valores = o.valores.map(aTexto).filter(Boolean);
-        return { nombre: aTexto(o.nombre), valores, fotos: normalizarFotos(o.fotos, valores) };
+        return {
+          nombre: aTexto(o.nombre),
+          valores,
+          fotos: porValor(o.fotos, valores, aTexto),
+          tonos: porValor(o.tonos, valores, aTono),
+          precios: porValor(o.precios, valores, aNumeroONulo),
+          guia: Array.isArray(o.guia) ? o.guia.map(aTexto).filter(Boolean) : [],
+        };
       })
       .filter((o) => o.valores.length > 0);
   }
@@ -65,6 +77,7 @@
       materiales: aTexto(crudo.materiales),
       destacado: Boolean(crudo.destacado),
       etiquetas: Array.isArray(crudo.etiquetas) ? crudo.etiquetas.map(aTexto).filter(Boolean) : [],
+      palabrasClave: Array.isArray(crudo.palabrasClave) ? crudo.palabrasClave.map(aTexto).filter(Boolean) : [],
     };
   }
 
@@ -82,17 +95,38 @@
       });
   }
 
-  /** Filtra por categoría ("todas" = sin filtro) y por texto libre (sin tildes, por palabras). */
+  /** Raíz aproximada de una palabra: "gorros", "gorra" y "gorro" → "gorr"; "azules" → "azul". */
+  function raiz(palabra) {
+    const corta = palabra.replace(/(es|s)$/, '').replace(/[aoe]$/, '');
+    return corta.length >= 3 ? corta : palabra;
+  }
+
+  /** Todo lo que un cliente podría escribir para encontrar la pieza, incluidos sus colores y tallas. */
+  function textoBuscable(producto, nombresCategoria) {
+    return Tienda.util.normalizarTexto([
+      producto.nombre, producto.descripcion, producto.materiales, producto.categoria,
+      nombresCategoria[producto.categoria] || '',
+      ...producto.etiquetas, ...producto.palabrasClave,
+      ...producto.opciones.flatMap((o) => o.valores),
+    ].join(' '));
+  }
+
+  /**
+   * Filtra por categoría ("todas" = sin filtro) y por texto libre: sin tildes, por
+   * palabras, y sin distinguir plural ni género. `categorias` (la lista de config.js)
+   * es opcional y permite buscar por el nombre visible de la categoría.
+   */
   function filtrar(productos, criterio) {
     const categoria = (criterio && criterio.categoria) || 'todas';
     const palabras = Tienda.util.normalizarTexto((criterio && criterio.busqueda) || '').split(/\s+/).filter(Boolean);
+    const nombresCategoria = {};
+    ((criterio && criterio.categorias) || []).forEach((c) => { nombresCategoria[c.id] = c.nombre; });
     return productos.filter((p) => {
       if (categoria !== 'todas' && p.categoria !== categoria) return false;
       if (palabras.length === 0) return true;
-      const pajar = Tienda.util.normalizarTexto(
-        [p.nombre, p.descripcion, p.materiales, p.etiquetas.join(' '), p.categoria].join(' ')
-      );
-      return palabras.every((palabra) => pajar.includes(palabra));
+      const texto = textoBuscable(p, nombresCategoria);
+      const raices = new Set(texto.split(/[^a-z0-9]+/).filter(Boolean).map(raiz));
+      return palabras.every((palabra) => texto.includes(palabra) || raices.has(raiz(palabra)));
     });
   }
 
@@ -123,6 +157,27 @@
     return (producto.imagenes && producto.imagenes[0]) || '';
   }
 
+  /** Precio de lo que eligió el cliente: el del valor (una manta doble) o el del producto. */
+  function precioDeSeleccion(producto, seleccion) {
+    const elegido = seleccion || {};
+    for (const opcion of producto.opciones || []) {
+      const valor = elegido[opcion.nombre];
+      if (opcion.precios && tienePropia(opcion.precios, valor)) return opcion.precios[valor];
+    }
+    return producto.precio;
+  }
+
+  /** Precio antes de elegir: el más bajo, y si hay otros más altos ("Desde $ 320.000"). */
+  function precioInicial(producto) {
+    const conPrecios = (producto.opciones || []).find((o) => Object.keys(o.precios || {}).length);
+    if (!conPrecios) return { precio: producto.precio, varia: false };
+    const precios = conPrecios.valores
+      .map((valor) => precioDeSeleccion(producto, { [conPrecios.nombre]: valor }))
+      .filter((precio) => precio !== null);
+    const menor = Math.min(...precios);
+    return { precio: menor, varia: precios.some((precio) => precio !== menor) };
+  }
+
   function nombreDisponibilidad(clave) {
     return DISPONIBILIDADES[clave] || DISPONIBILIDADES.disponible;
   }
@@ -136,6 +191,8 @@
     destacados,
     buscarPorId,
     fotoDeSeleccion,
+    precioDeSeleccion,
+    precioInicial,
     nombreDisponibilidad,
   };
 })(window.Tienda = window.Tienda || {});
