@@ -20,7 +20,7 @@ export const HILOS = {
   camel: '#bd8a52', 'verde-oliva': '#727a3f', 'gris-perla': '#c3c8cf',
   rojo: '#c8393b', azul: '#3b6ea8', verde: '#4c8c57', amarillo: '#efc13a',
 };
-const MARCA = { mora: '#9b2d5a', crema: '#fdf3e4', tinta: '#2b1b2c' };
+const MARCA = { malva: '#96586f', mantequilla: '#f0cf94', crema: '#fdf3e4', tinta: '#2b1b2c' };
 
 /* ---------------------------------------------------------------- color */
 
@@ -294,14 +294,14 @@ function taller() {
   return lienzo('Estante del taller con ovillos de hilo', fondo, puntoBajo('w', HILOS['rosa-palo'], 20),
     estante(238) + estante(478)
     + fila(184, ['mostaza', 'terracota', 'crema', 'verde-salvia', 'vino'], 128)
-    + `<path d="M646 238 V122 a14 14 0 0 1 14 -14 h52 a14 14 0 0 1 14 14 V238 Z" fill="${MARCA.crema}"/><g stroke-width="10" stroke-linecap="round"><path d="M668 108 L656 34" stroke="${HILOS.azul}"/><path d="M686 108 V22" stroke="${MARCA.mora}"/><path d="M704 108 L720 40" stroke="${HILOS['verde-oliva']}"/></g>`
+    + `<path d="M646 238 V122 a14 14 0 0 1 14 -14 h52 a14 14 0 0 1 14 14 V238 Z" fill="${MARCA.crema}"/><g stroke-width="10" stroke-linecap="round"><path d="M668 108 L656 34" stroke="${HILOS.azul}"/><path d="M686 108 V22" stroke="${MARCA.malva}"/><path d="M704 108 L720 40" stroke="${HILOS['verde-oliva']}"/></g>`
     + `<rect x="92" y="372" width="196" height="106" rx="16" fill="url(#w)"/><rect x="104" y="320" width="172" height="58" rx="22" fill="${HILOS.crema}"/><path d="M116 349 H264" stroke="${sombra(HILOS.crema, 0.25)}" stroke-width="44" stroke-dasharray="4 11"/>`
     + fila(424, ['azul', 'camel', 'rosa-palo'], 372)
     + `<path d="M596 478 C640 520 610 566 660 572 S720 548 700 520" fill="none" stroke="${HILOS['rosa-palo']}" stroke-width="7" stroke-linecap="round"/>`, 800, 600);
 }
 
 function logo() {
-  return lienzo('Hebra', '', '', `<circle cx="256" cy="256" r="256" fill="${MARCA.mora}"/>${margarita(256, 256, 200, MARCA.crema, '#f0b429')}`, 512, 512);
+  return lienzo('Hebra', '', '', `<circle cx="256" cy="256" r="256" fill="${MARCA.malva}"/>${margarita(256, 256, 200, MARCA.crema, MARCA.mantequilla)}`, 512, 512);
 }
 
 function sinFoto() {

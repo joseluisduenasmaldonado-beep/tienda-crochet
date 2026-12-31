@@ -8,21 +8,22 @@
   color-scheme: light;
 
   /* Paleta base (se reemplaza desde config.js) */
-  --color-primario: #9b2d5a;   /* mora */
-  --color-secundario: #2c7873; /* verde petróleo */
-  --color-acento: #f0b429;     /* mostaza */
-  --color-fondo: #f7f4f8;      /* lila muy claro */
-  --color-texto: #2b1b2c;      /* ciruela */
+  --color-primario: #96586f;   /* malva */
+  --color-secundario: #55776b; /* salvia */
+  --color-acento: #f0cf94;     /* mantequilla */
+  --color-fondo: #fbf7f3;      /* crema */
+  --color-texto: #43343f;      /* ciruela suave */
 
   /* Derivados */
   --color-superficie: #ffffff;
   --color-superficie-suave: color-mix(in srgb, var(--color-fondo), var(--color-texto) 5%);
-  --color-texto-suave: color-mix(in srgb, var(--color-texto), var(--color-fondo) 30%);
+  --color-texto-suave: color-mix(in srgb, var(--color-texto), var(--color-fondo) 25%);
   --color-borde: color-mix(in srgb, var(--color-fondo), var(--color-texto) 12%);
+  --color-borde-campo: color-mix(in srgb, var(--color-fondo), var(--color-texto) 58%); /* 3:1 con el fondo */
   --color-primario-oscuro: color-mix(in srgb, var(--color-primario), #000 18%);
   --color-primario-suave: color-mix(in srgb, var(--color-primario), #fff 85%);
   --color-secundario-suave: color-mix(in srgb, var(--color-secundario), #fff 82%);
-  --color-exito: #3f8f5f;
+  --color-exito: #2f7350;
   --color-error: #b3392f;
   --color-whatsapp: #25d366;
 
