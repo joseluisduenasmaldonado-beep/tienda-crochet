@@ -300,8 +300,10 @@
   background: var(--color-whatsapp); color: #06331a;
   display: grid; place-items: center; z-index: 30;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--color-texto), transparent 72%);
-  transition: transform var(--transicion);
+  transition: transform var(--transicion), opacity var(--transicion), visibility var(--transicion);
 }
+/* Mientras se ve "Escríbeme" en la portada, el flotante sobra. */
+.whatsapp-flotante--en-espera { visibility: hidden; opacity: 0; transform: translateY(12px); }
 .whatsapp-flotante:hover { transform: scale(1.06); }
 .whatsapp-flotante svg { width: 30px; height: 30px; }
 

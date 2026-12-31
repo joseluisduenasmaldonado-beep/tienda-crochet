@@ -26,7 +26,7 @@ js/nucleo/      util, formato, catalogo,         ← dominio puro: sin DOM, sin 
                 carrito, pedido, tejido
 js/infra/       almacen (localStorage),          ← efectos: persistencia, estado observable, hash
                 estado, rutas
-js/ui/          dialogos, aviso, whatsapp,      ← DOM: pintan a partir del estado y despachan cambios
+js/ui/          dialogos, aviso, cabecera, whatsapp,      ← DOM: pintan a partir del estado y despachan cambios
                 tejido-ui, secciones, catalogo-ui,
                 producto-ui, carrito-ui
 js/app.js       composición: crea el estado y conecta módulos

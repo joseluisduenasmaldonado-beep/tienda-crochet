@@ -38,12 +38,17 @@
         <img src="imagenes/logo.svg" alt="" class="marca__logo" width="40" height="40">
         <span class="marca__nombre" data-negocio-nombre>Tienda</span>
       </a>
-      <nav class="navegacion" aria-label="Secciones de la página">
+      <nav class="navegacion" id="navegacion" aria-label="Secciones de la página">
         <a href="#catalogo">Catálogo</a>
         <a href="#como-pedir">Cómo pedir</a>
         <a href="#sobre-mi">Sobre mí</a>
+        <a href="#envios">Envíos y pagos</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
+      <button type="button" class="boton-menu" id="boton-menu" aria-expanded="false" aria-controls="navegacion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menú
+      </button>
       <button type="button" class="boton-carrito" id="boton-carrito" aria-label="Ver mi pedido">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 7h14l-1.5 9h-11z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>
@@ -330,6 +335,7 @@
   <script src="js/ui/aviso.js"></script>
   <script src="js/ui/whatsapp.js"></script>
   <script src="js/ui/tejido-ui.js"></script>
+  <script src="js/ui/cabecera.js"></script>
   <script src="js/ui/secciones.js"></script>
   <script src="js/ui/catalogo-ui.js"></script>
   <script src="js/ui/producto-ui.js"></script>

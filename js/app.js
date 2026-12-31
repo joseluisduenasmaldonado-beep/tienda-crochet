@@ -55,6 +55,7 @@
 
     const whatsapp = Tienda.whatsapp.iniciar({ config });
 
+    Tienda.cabecera.iniciar();
     Tienda.secciones.iniciar({ config, formato, whatsapp });
 
     const carritoUi = Tienda.carritoUi.iniciar({ estado, config, formato, whatsapp });

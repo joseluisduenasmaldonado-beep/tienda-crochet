@@ -17,11 +17,26 @@
   -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--color-borde);
 }
-.cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--alto-cabecera); }
+.cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--alto-cabecera); }
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
 .marca__logo { width: 40px; height: 40px; border-radius: 50%; flex: none; }
 .marca__nombre { font-family: var(--fuente-titulos); font-size: 1.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.navegacion { display: none; gap: 24px; }
+/* En el celular las secciones se despliegan debajo de la cabecera con el botón Menú. */
+.navegacion {
+  display: none; position: absolute; inset: 100% 0 auto; padding: 4px var(--espacio) 12px;
+  background: var(--color-fondo); border-bottom: 1px solid var(--color-borde);
+  box-shadow: 0 16px 24px -12px color-mix(in srgb, var(--color-texto), transparent 75%);
+}
+.navegacion--abierta { display: grid; }
+.navegacion a { padding-block: 13px; border-top: 1px solid var(--color-borde); }
+.navegacion a:first-child { border-top: 0; }
+.boton-menu {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 14px 0 11px; margin-left: auto;
+  border: 1.5px solid var(--color-borde); border-radius: var(--radio-pastilla);
+  background: var(--color-superficie); font-weight: 700; cursor: pointer;
+}
+.boton-menu:hover, .boton-menu[aria-expanded="true"] { border-color: var(--color-primario); }
+.boton-menu svg { width: 20px; height: 20px; }
 .navegacion a { text-decoration: none; font-weight: 600; color: var(--color-texto-suave); transition: color var(--transicion); }
 .navegacion a:hover { color: var(--color-primario); }
 .boton-carrito {
@@ -40,7 +55,11 @@
 }
 .boton-carrito--pulso { animation: pulso 320ms ease; }
 @keyframes pulso { 50% { transform: scale(1.14); } }
-@media (min-width: 760px) { .navegacion { display: flex; } }
+@media (min-width: 760px) {
+  .navegacion { display: flex; gap: 24px; position: static; padding: 0; background: none; border: 0; box-shadow: none; }
+  .navegacion a { padding: 0; border: 0; }
+  .boton-menu { display: none; }
+}
 
 /* ---------- Portada: el nombre de la tienda tejido en crochet filet ---------- */
 .portada {
