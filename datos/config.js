@@ -157,11 +157,13 @@ window.TIENDA_CONFIG = {
   // ----------------------------------------------------------------- COLORES
   // Usa códigos de color de 6 cifras (#rrggbb). Puedes elegirlos en https://htmlcolorcodes.com
   // El primario lleva letra blanca encima: elige uno oscuro o intenso.
+  // La portada lleva letra oscura encima: elige un tono claro. Si la borras, sale un tono claro del primario.
   colores: {
-    primario: "#96586f",    // portada, botones y precios (malva)
+    primario: "#a14f68",    // títulos de portada, botones y precios (rosa oscuro)
     secundario: "#55776b",  // detalles y etiquetas (salvia)
-    acento: "#f0cf94",      // botón principal y ofertas (mantequilla)
-    fondo: "#fbf7f3",       // fondo de la página (crema)
-    texto: "#43343f",       // color del texto (ciruela suave)
+    acento: "#f6d9a8",      // avisos y ofertas (mantequilla)
+    fondo: "#fffaf8",       // fondo de la página (blanco rosado)
+    texto: "#4a3540",       // color del texto (ciruela suave)
+    portada: "#f6dfe2",     // fondo de la portada y del pie (rosa empolvado)
   },
 };

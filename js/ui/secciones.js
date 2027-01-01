@@ -47,7 +47,7 @@
     function aplicarColores(colores) {
       if (!colores || typeof colores !== 'object') return;
       const raiz = document.documentElement;
-      ['primario', 'secundario', 'acento', 'fondo', 'texto'].forEach((clave) => {
+      ['primario', 'secundario', 'acento', 'fondo', 'texto', 'portada'].forEach((clave) => {
         const valor = String(colores[clave] || '').trim();
         if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(valor)) raiz.style.setProperty('--color-' + clave, valor);
       });

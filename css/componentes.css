@@ -18,10 +18,8 @@
 .boton--secundario { background: var(--color-superficie); color: var(--color-texto); border-color: var(--color-borde); }
 .boton--secundario:hover { border-color: var(--color-primario); color: var(--color-primario); }
 .boton--whatsapp { background: var(--color-whatsapp); color: #06331a; }
-.boton--acento { background: var(--color-acento); color: var(--color-texto); }
-.boton--acento:hover { background: color-mix(in srgb, var(--color-acento), #fff 25%); }
-.boton--claro { border-color: color-mix(in srgb, #fff, transparent 45%); color: #fff; }
-.boton--claro:hover { border-color: #fff; background: color-mix(in srgb, #fff, transparent 88%); }
+.boton--contorno { border-color: color-mix(in srgb, var(--color-texto), transparent 30%); color: var(--color-texto); }
+.boton--contorno:hover { border-color: var(--color-texto); background: color-mix(in srgb, #fff, transparent 50%); }
 .boton--whatsapp:hover { background: color-mix(in srgb, var(--color-whatsapp), #000 12%); }
 .boton--texto { background: transparent; color: var(--color-texto-suave); min-height: 44px; }
 .boton--texto:hover { color: var(--color-error); }
