@@ -4,8 +4,8 @@
   "description": "Bolsos, gorros, mantas y muñecos tejidos a mano en crochet. Elige la pieza, el color y la talla, y pide por WhatsApp.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fbf7f3",
-  "theme_color": "#96586f",
+  "background_color": "#fffaf8",
+  "theme_color": "#a14f68",
   "lang": "es",
   "icons": [
     {

@@ -70,7 +70,7 @@ Regla: **`nucleo/` no importa nada de `infra/` ni `ui/`**. Es lo que permite que
 - **Ilustración nueva**: agregar el color a la lista de su pieza en `dibujar()` y ejecutar `npm run ilustraciones`.
 - **Tienda de un cliente**: al reemplazar las piezas de muestra, borrar también `ilustraciones.mjs` y su prueba.
 - **Varias monedas / idiomas**: `formato.js` ya usa `Intl`; los textos fijos de la UI están en `index.html` y en `secciones.js` (valores por defecto).
-- **Nuevo tema visual**: los cinco colores base viven en `config.js`; el resto se deriva con `color-mix()` en `css/variables.css`.
+- **Nuevo tema visual**: los colores base viven en `config.js`; el resto se deriva con `color-mix()` en `css/variables.css`.
 
 ## Compatibilidad
 

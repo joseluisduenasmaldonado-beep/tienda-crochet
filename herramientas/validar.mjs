@@ -66,6 +66,16 @@ function cargarArchivoDeDatos(nombreRelativo, variableEsperada) {
 const esTexto = (v) => typeof v === 'string';
 const esTextoNoVacio = (v) => typeof v === 'string' && v.trim() !== '';
 const esColorHex = (v) => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(v ?? ''));
+/** Contraste WCAG entre dos colores hexadecimales: 4,5 es el mínimo para leer texto normal. */
+function contraste(a, b) {
+  const [claro, oscuro] = [a, b].map((color) => {
+    const hex = color.length === 4 ? color.replace(/[^#]/g, '$&$&') : color;
+    const [r, g, az] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * az;
+  }).sort((x, y) => y - x);
+  return (claro + 0.05) / (oscuro + 0.05);
+}
 const esUrl = (v) => /^https?:\/\/\S+$/i.test(String(v ?? ''));
 
 function validarConfig(config) {
@@ -140,6 +150,10 @@ function validarConfig(config) {
   if (config.colores && typeof config.colores === 'object') {
     for (const [clave, valor] of Object.entries(config.colores)) {
       if (!esColorHex(valor)) error(`config.js → colores.${clave}: "${valor}" no es un color válido. Usa el formato "#rrggbb", por ejemplo "#c4655a".`);
+    }
+    const { texto, portada } = config.colores;
+    if (esColorHex(texto) && esColorHex(portada) && contraste(texto, portada) < 4.5) {
+      aviso('config.js → colores.portada: el texto casi no se lee sobre ese color. Elige un tono más claro.');
     }
   }
 

@@ -1,20 +1,21 @@
 /* ============================================================
    TOKENS DE DISEÑO
-   Los cinco colores principales (primario, secundario, acento,
-   fondo, texto) se sobreescriben automáticamente desde
+   Los colores principales (primario, secundario, acento, fondo,
+   texto y portada) se sobreescriben automáticamente desde
    datos/config.js → colores. Lo demás se deriva de ellos.
    ============================================================ */
 :root {
   color-scheme: light;
 
   /* Paleta base (se reemplaza desde config.js) */
-  --color-primario: #96586f;   /* malva */
+  --color-primario: #a14f68;   /* rosa oscuro */
   --color-secundario: #55776b; /* salvia */
-  --color-acento: #f0cf94;     /* mantequilla */
-  --color-fondo: #fbf7f3;      /* crema */
-  --color-texto: #43343f;      /* ciruela suave */
+  --color-acento: #f6d9a8;     /* mantequilla */
+  --color-fondo: #fffaf8;      /* blanco rosado */
+  --color-texto: #4a3540;      /* ciruela suave */
 
   /* Derivados */
+  --color-portada: color-mix(in srgb, var(--color-primario), #fff 82%); /* config.js puede fijarlo */
   --color-superficie: #ffffff;
   --color-superficie-suave: color-mix(in srgb, var(--color-fondo), var(--color-texto) 5%);
   --color-texto-suave: color-mix(in srgb, var(--color-texto), var(--color-fondo) 25%);

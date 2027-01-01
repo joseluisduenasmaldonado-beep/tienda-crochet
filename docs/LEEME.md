@@ -65,7 +65,7 @@ o, mejor, [Visual Studio Code](https://code.visualstudio.com) que te colorea el 
    - `negocio → nombre`: el nombre de la tienda. También es el que sale tejido en la portada.
    - `whatsapp → numero`: **tu número con indicativo, sin +, sin espacios**. Colombia: `"57"` + tu celular, ej. `"573001234567"`.
    - `redes → instagram`: la dirección completa `https://www.instagram.com/tu_usuario`, o `""` si no tienes.
-   - `colores`: si quieres otros colores, cambia los códigos `#rrggbb` (elige en <https://htmlcolorcodes.com>).
+   - `colores`: si quieres otros colores, cambia los códigos `#rrggbb` (elige en <https://htmlcolorcodes.com>). `primario` debe ser oscuro y `portada`, claro.
 4. Guarda con **Ctrl + S**.
 5. Haz doble clic en **`VALIDAR.cmd`**. ✔ Debe decir `Todo en orden`. Si dice `ERROR`, te indica el archivo, la línea y qué revisar.
 6. Abre la página (`ABRIR.cmd`) o recárgala con **F5** para ver los cambios.
