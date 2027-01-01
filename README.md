@@ -75,4 +75,5 @@ Desarrollado por Jose DM (NEW TECH) como proyecto del programa ADSO, con apoyo d
 
 ## Licencia
 
-[MIT](LICENSE)
+Todos los derechos reservados. Puedes leer el código y ejecutarlo para evaluarlo; para usarlo en un
+negocio hace falta autorización por escrito. Los detalles están en [LICENSE](LICENSE).

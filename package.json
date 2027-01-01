@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Catálogo web estático de piezas de crochet con pedidos por WhatsApp.",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=18"
   },
